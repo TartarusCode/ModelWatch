@@ -20089,9 +20089,9 @@
       "pct_change": 2.5294117647058822,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-11-29T09:01:42.098464Z",
+      "settled_per_million_usd": "0.300000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -20945,7 +20945,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-11-29T08:32:00.893330Z",
+  "generated_at": "2026-11-29T09:01:45.192138Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -37347,14 +37347,14 @@
     "openai/gpt-oss-20b": {
       "completion": {
         "anchor": "0.3000000",
-        "confirmed_at": "2026-11-22T09:01:34.343628Z",
-        "confirmed_price": "0.3000000",
-        "direction": "hike",
-        "episode_start_price": "0.085000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.0375000000",
@@ -39798,7 +39798,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.063000000",
+        "anchor": "0.0765000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
