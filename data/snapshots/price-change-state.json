@@ -20055,9 +20055,9 @@
       "pct_change": 2.75,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-11-29T01:01:49.230861Z",
+      "settled_per_million_usd": "0.300000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -20072,9 +20072,9 @@
       "pct_change": 3.5454545454545454,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-11-29T01:01:49.230861Z",
+      "settled_per_million_usd": "0.500000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -20911,7 +20911,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-11-29T00:31:37.688128Z",
+  "generated_at": "2026-11-29T01:01:51.920906Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -28151,14 +28151,14 @@
     "gryphe/mythomax-l2-13b": {
       "completion": {
         "anchor": "0.5000000",
-        "confirmed_at": "2026-11-22T01:01:41.243053Z",
-        "confirmed_price": "0.5000000",
-        "direction": "hike",
-        "episode_start_price": "0.11000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.2000000",
@@ -28173,14 +28173,14 @@
       },
       "prompt": {
         "anchor": "0.3000000",
-        "confirmed_at": "2026-11-22T01:01:41.243053Z",
-        "confirmed_price": "0.3000000",
-        "direction": "hike",
-        "episode_start_price": "0.08000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "ibm-granite/granite-4.0-h-micro": {
