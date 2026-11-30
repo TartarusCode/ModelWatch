@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:01:54.174087Z",
+  "generated_at": "2026-11-30T00:31:44.713241Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -22761,12 +22761,12 @@
       "id": "tencent/hy3",
       "name": "Tencent: Hy3",
       "pricing": {
-        "completion": "0.00000033",
+        "completion": "0.000000528",
         "image": null,
-        "input_cache_read": "0.000000020625",
+        "input_cache_read": "0.000000033",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000825",
+        "prompt": "0.000000132",
         "request": null,
         "web_search": null
       },
@@ -22981,12 +22981,12 @@
       "id": "tencent/hy4-preview",
       "name": "Tencent: Hy4 preview",
       "pricing": {
-        "completion": "0.0000022509",
+        "completion": "0.000002501",
         "image": null,
-        "input_cache_read": "0.0000000378",
+        "input_cache_read": "0.000000042",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000007506",
+        "prompt": "0.000000834",
         "request": null,
         "web_search": null
       },
@@ -25054,12 +25054,12 @@
       "id": "z-ai/glm-4.7",
       "name": "Z.ai: GLM 4.7",
       "pricing": {
-        "completion": "0.0000022",
+        "completion": "0.00000175",
         "image": null,
-        "input_cache_read": "0.00000011",
+        "input_cache_read": "0.00000008",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000006",
+        "prompt": "0.0000004",
         "request": null,
         "web_search": null
       },
@@ -25085,7 +25085,7 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 204800,
+        "context_length": 202752,
         "is_moderated": false,
         "max_completion_tokens": 131072
       }
@@ -25551,12 +25551,12 @@
       "id": "z-ai/glm-5.3-flash",
       "name": "Z.ai: GLM 5.3 Flash",
       "pricing": {
-        "completion": "0.0000005",
+        "completion": "0.00000034",
         "image": null,
-        "input_cache_read": "0.00000003",
+        "input_cache_read": "0.00000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000015",
+        "prompt": "0.000000105",
         "request": null,
         "web_search": null
       },
@@ -25585,9 +25585,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048575,
-        "is_moderated": false,
-        "max_completion_tokens": 943717
+        "context_length": 1048576,
+        "is_moderated": true,
+        "max_completion_tokens": 131072
       }
     },
     "z-ai/glm-5.3-flash:batch": {
