@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T16:01:52.226252Z",
+  "generated_at": "2026-11-30T16:31:54.204736Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3581,12 +3581,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015546",
+        "completion": "0.0000015687",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000081134",
+        "prompt": "0.000000797708",
         "request": null,
         "web_search": null
       },
@@ -10474,104 +10474,6 @@
         "context_length": 32768,
         "is_moderated": false,
         "max_completion_tokens": 26214
-      }
-    },
-    "moondream/moondream3-preview": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "instruct_type": null,
-        "modality": "text+image->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Other"
-      },
-      "canonical_slug": "moondream/moondream3-preview-20261013",
-      "context_length": 32000,
-      "created": 1792102385,
-      "default_parameters": {
-        "temperature": 0.2,
-        "top_p": 0.9
-      },
-      "description": "Moondream 3 Preview is a vision-language model from Moondream with 9B total parameters and 2B active (mixture-of-experts). It handles visual question answering, captioning, OCR, and visual reasoning over images, with...",
-      "expiration_date": null,
-      "id": "moondream/moondream3-preview",
-      "name": "Moondream: Moondream 3 Preview",
-      "pricing": {
-        "completion": "0.0000025",
-        "image": null,
-        "input_cache_read": null,
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.0000003",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_completion_tokens",
-        "max_tokens",
-        "reasoning",
-        "temperature",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 32000,
-        "is_moderated": false,
-        "max_completion_tokens": 4096
-      }
-    },
-    "moondream/moondream3.1-9b-a2b": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "instruct_type": null,
-        "modality": "text+image->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Other"
-      },
-      "canonical_slug": "moondream/moondream3.1-9b-a2b-20261013",
-      "context_length": 32000,
-      "created": 1792102373,
-      "default_parameters": {
-        "temperature": 0.2,
-        "top_p": 0.9
-      },
-      "description": "Moondream 3.1 is a vision-language model from Moondream, the successor to Moondream 3 Preview, with 9B total parameters and 2B active (mixture-of-experts). It handles visual question answering, captioning, OCR, and...",
-      "expiration_date": null,
-      "id": "moondream/moondream3.1-9b-a2b",
-      "name": "Moondream: Moondream 3.1",
-      "pricing": {
-        "completion": "0.0000025",
-        "image": null,
-        "input_cache_read": null,
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.0000003",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_completion_tokens",
-        "max_tokens",
-        "reasoning",
-        "temperature",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 32000,
-        "is_moderated": false,
-        "max_completion_tokens": 4096
       }
     },
     "moonshotai/kimi-k2-0905": {
@@ -22248,6 +22150,60 @@
         "max_completion_tokens": 230400
       }
     },
+    "stepfun/step-5": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+video->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "stepfun/step-5-20261130",
+      "context_length": 1000000,
+      "created": 1796019325,
+      "default_parameters": {},
+      "description": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters. Compared with Step 5 Preview, it...",
+      "expiration_date": null,
+      "id": "stepfun/step-5",
+      "name": "StepFun: Step 5",
+      "pricing": {
+        "completion": "0.0000027",
+        "image": null,
+        "input_cache_read": "0.0000001",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.000001",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tools",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1000000,
+        "is_moderated": false,
+        "max_completion_tokens": 64000
+      }
+    },
     "stepfun/step-5-preview": {
       "architecture": {
         "input_modalities": [
@@ -22263,7 +22219,7 @@
         "tokenizer": "Other"
       },
       "canonical_slug": "stepfun/step-5-preview-20261008",
-      "context_length": 1000000,
+      "context_length": 262144,
       "created": 1791462849,
       "default_parameters": {
         "frequency_penalty": null,
@@ -22291,7 +22247,6 @@
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
-        "logprobs",
         "max_tokens",
         "min_p",
         "presence_penalty",
@@ -22306,13 +22261,12 @@
         "tool_choice",
         "tools",
         "top_k",
-        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1000000,
+        "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 64000
+        "max_completion_tokens": 32768
       }
     },
     "tencent/hy-mt2-1.8b": {
@@ -22476,12 +22430,12 @@
       "id": "tencent/hy3",
       "name": "Tencent: Hy3",
       "pricing": {
-        "completion": "0.000000528",
+        "completion": "0.00000033",
         "image": null,
-        "input_cache_read": "0.000000033",
+        "input_cache_read": "0.000000020625",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000132",
+        "prompt": "0.0000000825",
         "request": null,
         "web_search": null
       },
@@ -22637,12 +22591,12 @@
       "id": "tencent/hy4-flash",
       "name": "Tencent: Hy4 flash",
       "pricing": {
-        "completion": "0.0000001405",
+        "completion": "0.000000281",
         "image": null,
-        "input_cache_read": "0.0000000015",
+        "input_cache_read": "0.000000003",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000035",
+        "prompt": "0.00000007",
         "request": null,
         "web_search": null
       },
@@ -22696,12 +22650,12 @@
       "id": "tencent/hy4-preview",
       "name": "Tencent: Hy4 preview",
       "pricing": {
-        "completion": "0.000002501",
+        "completion": "0.0000022509",
         "image": null,
-        "input_cache_read": "0.000000042",
+        "input_cache_read": "0.0000000378",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000834",
+        "prompt": "0.0000007506",
         "request": null,
         "web_search": null
       },
