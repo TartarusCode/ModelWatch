@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:01:49.151206Z",
+  "generated_at": "2026-11-30T23:31:44.239211Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3526,7 +3526,7 @@
         "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000060347",
+        "prompt": "0.00000059164",
         "request": null,
         "web_search": null
       },
@@ -19992,12 +19992,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000117",
+        "completion": "0.000000123",
         "image": null,
-        "input_cache_read": "0.000000071",
+        "input_cache_read": "0.000000075",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000079",
+        "prompt": "0.000000083",
         "request": null,
         "web_search": null
       },
@@ -21370,10 +21370,10 @@
       "pricing": {
         "completion": "0.000001",
         "image": null,
-        "input_cache_read": "0.00000004",
+        "input_cache_read": "0.00000005",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000003",
+        "prompt": "0.00000025",
         "request": null,
         "web_search": null
       },
@@ -21403,7 +21403,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 131072
       }
     },
     "rekaai/reka-edge": {
