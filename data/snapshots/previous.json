@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T18:01:55.468375Z",
+  "generated_at": "2026-11-30T18:31:57.104846Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3521,12 +3521,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015851",
+        "completion": "0.0000015063",
         "image": null,
-        "input_cache_read": "0.0000002",
+        "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000076909",
+        "prompt": "0.00000074881",
         "request": null,
         "web_search": null
       },
@@ -7215,6 +7215,60 @@
         "context_length": 1048576,
         "is_moderated": false,
         "max_completion_tokens": 262144
+      }
+    },
+    "inclusionai/ling-3.2-air": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "inclusionai/ling-3.2-air-20261125",
+      "context_length": 262144,
+      "created": 1795589560,
+      "default_parameters": {},
+      "description": "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture...",
+      "expiration_date": null,
+      "id": "inclusionai/ling-3.2-air",
+      "name": "inclusionAI: Ling 3.2 Air",
+      "pricing": {
+        "completion": "0.000001",
+        "image": null,
+        "input_cache_read": "0.00000005",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.0000005",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "reasoning",
+        "repetition_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 262144,
+        "is_moderated": false,
+        "max_completion_tokens": 32768
       }
     },
     "inclusionai/ling-3.2-flash": {
@@ -19938,12 +19992,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000124",
+        "completion": "0.000000116",
         "image": null,
-        "input_cache_read": "0.000000076",
+        "input_cache_read": "0.000000071",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000084",
+        "prompt": "0.000000079",
         "request": null,
         "web_search": null
       },
