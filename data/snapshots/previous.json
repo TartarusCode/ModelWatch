@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T09:01:47.995707Z",
+  "generated_at": "2026-12-01T09:31:32.820452Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -24728,6 +24728,7 @@
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
+        "logprobs",
         "max_tokens",
         "presence_penalty",
         "reasoning",
@@ -24740,6 +24741,7 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
