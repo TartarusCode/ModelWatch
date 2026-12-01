@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T03:01:49.341759Z",
+  "generated_at": "2026-12-01T03:32:06.664262Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -6420,12 +6420,12 @@
       "id": "google/gemma-3-4b-it",
       "name": "Google: Gemma 3 4B",
       "pricing": {
-        "completion": "0.00000005",
+        "completion": "0.0000001",
         "image": null,
-        "input_cache_read": "0.00000002",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000004",
+        "prompt": "0.00000005",
         "request": null,
         "web_search": null
       },
@@ -6450,7 +6450,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 117964
+        "max_completion_tokens": 16384
       }
     },
     "google/gemma-4-26b-a4b-it": {
@@ -19866,12 +19866,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000121",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000074",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000082",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
