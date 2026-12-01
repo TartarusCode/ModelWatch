@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T13:01:45.231821Z",
+  "generated_at": "2026-12-01T13:31:31.823077Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3526,7 +3526,7 @@
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000086711",
+        "prompt": "0.00000085697",
         "request": null,
         "web_search": null
       },
@@ -3983,67 +3983,6 @@
         "max_completion_tokens": 943718
       }
     },
-    "google/gemini-2.5-flash": {
-      "architecture": {
-        "input_modalities": [
-          "file",
-          "image",
-          "text",
-          "audio",
-          "video"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file+audio+video->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Gemini"
-      },
-      "canonical_slug": "google/gemini-2.5-flash",
-      "context_length": 1048576,
-      "created": 1750172488,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": null,
-        "top_k": null,
-        "top_p": null
-      },
-      "description": "Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks. It includes built-in \"thinking\" capabilities, enabling it to provide responses with greater...",
-      "expiration_date": "2026-12-01",
-      "id": "google/gemini-2.5-flash",
-      "name": "Google: Gemini 2.5 Flash",
-      "pricing": {
-        "completion": "0.0000025",
-        "image": "0.0000003",
-        "input_cache_read": "0.00000003",
-        "input_cache_write": "0.0000000833333333333333",
-        "internal_reasoning": "0.0000025",
-        "prompt": "0.0000003",
-        "request": null,
-        "web_search": "0.014"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "tool_choice",
-        "tools",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 1048576,
-        "is_moderated": false,
-        "max_completion_tokens": 65535
-      }
-    },
     "google/gemini-2.5-flash-image": {
       "architecture": {
         "input_modalities": [
@@ -4152,63 +4091,6 @@
         "context_length": 1048576,
         "is_moderated": false,
         "max_completion_tokens": 65535
-      }
-    },
-    "google/gemini-2.5-pro": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "image",
-          "file",
-          "audio",
-          "video"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file+audio+video->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Gemini"
-      },
-      "canonical_slug": "google/gemini-2.5-pro",
-      "context_length": 1048576,
-      "created": 1750169544,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "temperature": null,
-        "top_p": null
-      },
-      "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through responses with enhanced accuracy...",
-      "expiration_date": "2026-12-01",
-      "id": "google/gemini-2.5-pro",
-      "name": "Google: Gemini 2.5 Pro",
-      "pricing": {
-        "completion": "0.00001",
-        "image": "0.00000125",
-        "input_cache_read": "0.000000125",
-        "input_cache_write": "0.000000375",
-        "internal_reasoning": "0.00001",
-        "prompt": "0.00000125",
-        "request": null,
-        "web_search": "0.014"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "temperature",
-        "tool_choice",
-        "tools",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 1048576,
-        "is_moderated": false,
-        "max_completion_tokens": 65536
       }
     },
     "google/gemini-2.5-pro-preview": {
@@ -5633,12 +5515,12 @@
       "id": "google/gemini-4-argon",
       "name": "Google: Gemini 4 Argon",
       "pricing": {
-        "completion": "0.00001",
-        "image": "0.000002",
-        "input_cache_read": "0.0000001",
-        "input_cache_write": "0.0000001875",
-        "internal_reasoning": "0.00001",
-        "prompt": "0.000002",
+        "completion": "0.00002",
+        "image": "0.000004",
+        "input_cache_read": "0.0000002",
+        "input_cache_write": "0.000000375",
+        "internal_reasoning": "0.00002",
+        "prompt": "0.000004",
         "request": null,
         "web_search": "0.014"
       },
@@ -5695,12 +5577,12 @@
       "id": "google/gemini-4-argon:batch",
       "name": "Google: Gemini 4 Argon (batch)",
       "pricing": {
-        "completion": "0.000005",
-        "image": "0.000001",
-        "input_cache_read": "0.00000005",
-        "input_cache_write": "0.0000001875",
-        "internal_reasoning": "0.000005",
-        "prompt": "0.000001",
+        "completion": "0.00001",
+        "image": "0.000002",
+        "input_cache_read": "0.0000001",
+        "input_cache_write": "0.000000375",
+        "internal_reasoning": "0.00001",
+        "prompt": "0.000002",
         "request": null,
         "web_search": "0.014"
       },
@@ -5757,12 +5639,12 @@
       "id": "google/gemini-4-carbon",
       "name": "Google: Gemini 4 Carbon",
       "pricing": {
-        "completion": "0.00001",
-        "image": "0.000002",
-        "input_cache_read": "0.0000001",
-        "input_cache_write": "0.0000001875",
-        "internal_reasoning": "0.00001",
-        "prompt": "0.000002",
+        "completion": "0.00002",
+        "image": "0.000004",
+        "input_cache_read": "0.0000002",
+        "input_cache_write": "0.000000375",
+        "internal_reasoning": "0.00002",
+        "prompt": "0.000004",
         "request": null,
         "web_search": "0.014"
       },
@@ -5819,12 +5701,12 @@
       "id": "google/gemini-4-carbon:batch",
       "name": "Google: Gemini 4 Carbon (batch)",
       "pricing": {
-        "completion": "0.000005",
-        "image": "0.000001",
-        "input_cache_read": "0.00000005",
-        "input_cache_write": "0.0000001875",
-        "internal_reasoning": "0.000005",
-        "prompt": "0.000001",
+        "completion": "0.00001",
+        "image": "0.000002",
+        "input_cache_read": "0.0000001",
+        "input_cache_write": "0.000000375",
+        "internal_reasoning": "0.00001",
+        "prompt": "0.000002",
         "request": null,
         "web_search": "0.014"
       },
@@ -12771,63 +12653,6 @@
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.00001",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "logprobs",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "temperature",
-        "top_logprobs",
-        "top_p",
-        "verbosity"
-      ],
-      "top_provider": {
-        "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
-      }
-    },
-    "openai/gpt-5-image-mini": {
-      "architecture": {
-        "input_modalities": [
-          "file",
-          "image",
-          "text"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text+image",
-        "output_modalities": [
-          "image",
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/gpt-5-image-mini",
-      "context_length": 400000,
-      "created": 1760624583,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "temperature": null,
-        "top_p": null
-      },
-      "description": "GPT-5 Image Mini combines OpenAI's advanced language capabilities, powered by [GPT-5 Mini](https://openrouter.ai/openai/gpt-5-mini), with GPT Image 1 Mini for efficient image generation. This natively multimodal model features superior instruction following, text...",
-      "expiration_date": "2026-12-01",
-      "id": "openai/gpt-5-image-mini",
-      "name": "OpenAI: GPT-5 Image Mini",
-      "pricing": {
-        "completion": "0.000002",
-        "image": null,
-        "input_cache_read": "0.00000025",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.0000025",
         "request": null,
         "web_search": "0.01"
       },
@@ -21786,7 +21611,7 @@
       "created": 1723507200,
       "default_parameters": {},
       "description": "Lunaris 8B is a versatile generalist and roleplaying model based on Llama 3. It's a strategic merge of multiple models, designed to balance creativity with improved logic and general knowledge....",
-      "expiration_date": "2026-12-01",
+      "expiration_date": null,
       "id": "sao10k/l3-lunaris-8b",
       "name": "Sao10K: Llama 3 8B Lunaris",
       "pricing": {
@@ -21805,7 +21630,6 @@
         "logit_bias",
         "logprobs",
         "max_tokens",
-        "min_p",
         "presence_penalty",
         "repetition_penalty",
         "response_format",
@@ -21821,57 +21645,6 @@
         "context_length": 8192,
         "is_moderated": false,
         "max_completion_tokens": 7372
-      }
-    },
-    "sao10k/l3.1-euryale-70b": {
-      "architecture": {
-        "input_modalities": [
-          "text"
-        ],
-        "instruct_type": "llama3",
-        "modality": "text->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Llama3"
-      },
-      "canonical_slug": "sao10k/l3.1-euryale-70b",
-      "context_length": 131072,
-      "created": 1724803200,
-      "default_parameters": {},
-      "description": "Euryale L3.1 70B v2.2 is a model focused on creative roleplay from [Sao10k](https://ko-fi.com/sao10k). It is the successor of [Euryale L3 70B v2.1](/models/sao10k/l3-euryale-70b).",
-      "expiration_date": "2026-12-01",
-      "id": "sao10k/l3.1-euryale-70b",
-      "name": "Sao10K: Llama 3.1 Euryale 70B v2.2",
-      "pricing": {
-        "completion": "0.00000085",
-        "image": null,
-        "input_cache_read": null,
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.00000085",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "logit_bias",
-        "max_tokens",
-        "min_p",
-        "presence_penalty",
-        "repetition_penalty",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "top_k",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 131072,
-        "is_moderated": false,
-        "max_completion_tokens": 16384
       }
     },
     "scaledown/extract": {
