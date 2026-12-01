@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T14:01:45.573332Z",
+  "generated_at": "2026-12-01T14:31:45.935129Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -14724,12 +14724,12 @@
       "id": "openai/gpt-5.6-sol",
       "name": "OpenAI: GPT-5.6 Sol",
       "pricing": {
-        "completion": "0.00002",
+        "completion": "0.00003",
         "image": null,
-        "input_cache_read": "0.0000004",
-        "input_cache_write": "0.000005",
+        "input_cache_read": "0.0000005",
+        "input_cache_write": "0.00000625",
         "internal_reasoning": null,
-        "prompt": "0.000004",
+        "prompt": "0.000005",
         "request": null,
         "web_search": "0.01"
       },
@@ -14783,12 +14783,12 @@
       "id": "openai/gpt-5.6-sol-pro",
       "name": "OpenAI: GPT-5.6 Sol Pro",
       "pricing": {
-        "completion": "0.00002",
+        "completion": "0.00003",
         "image": null,
-        "input_cache_read": "0.0000004",
-        "input_cache_write": "0.000005",
+        "input_cache_read": "0.0000005",
+        "input_cache_write": "0.00000625",
         "internal_reasoning": null,
-        "prompt": "0.000004",
+        "prompt": "0.000005",
         "request": null,
         "web_search": "0.01"
       },
@@ -14842,12 +14842,12 @@
       "id": "openai/gpt-5.6-sol-pro:batch",
       "name": "OpenAI: GPT-5.6 Sol Pro (batch)",
       "pricing": {
-        "completion": "0.00001",
+        "completion": "0.000015",
         "image": null,
-        "input_cache_read": "0.0000002",
-        "input_cache_write": "0.0000025",
+        "input_cache_read": "0.00000025",
+        "input_cache_write": "0.000003125",
         "internal_reasoning": null,
-        "prompt": "0.000002",
+        "prompt": "0.0000025",
         "request": null,
         "web_search": "0.01"
       },
@@ -14900,12 +14900,12 @@
       "id": "openai/gpt-5.6-sol:batch",
       "name": "OpenAI: GPT-5.6 Sol (batch)",
       "pricing": {
-        "completion": "0.00001",
+        "completion": "0.000015",
         "image": null,
-        "input_cache_read": "0.0000002",
-        "input_cache_write": "0.0000025",
+        "input_cache_read": "0.00000025",
+        "input_cache_write": "0.000003125",
         "internal_reasoning": null,
-        "prompt": "0.000002",
+        "prompt": "0.0000025",
         "request": null,
         "web_search": "0.01"
       },
@@ -21729,6 +21729,47 @@
         "context_length": 1000000,
         "is_moderated": false,
         "max_completion_tokens": 4000
+      }
+    },
+    "scaledown/toolcall:free": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "scaledown/toolcall-20261201",
+      "context_length": 1000000,
+      "created": 1796133865,
+      "default_parameters": {},
+      "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
+      "expiration_date": null,
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
+      "pricing": {
+        "completion": "0",
+        "image": null,
+        "input_cache_read": null,
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "tool_choice",
+        "tools"
+      ],
+      "top_provider": {
+        "context_length": 1000000,
+        "is_moderated": false,
+        "max_completion_tokens": 900000
       }
     },
     "stepfun/step-3.7-flash": {
