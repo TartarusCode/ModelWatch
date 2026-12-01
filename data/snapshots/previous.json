@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:01:49.792827Z",
+  "generated_at": "2026-12-01T22:31:56.193558Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -297,7 +297,7 @@
         "tokenizer": "Other"
       },
       "canonical_slug": "amazon/ergo-1.0-20261201",
-      "context_length": 1048568,
+      "context_length": 1048576,
       "created": 1796147413,
       "default_parameters": {},
       "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
@@ -316,15 +316,25 @@
       },
       "pricing_schedule": null,
       "supported_parameters": [
+        "frequency_penalty",
         "include_reasoning",
+        "logit_bias",
+        "logprobs",
         "max_tokens",
+        "min_p",
+        "presence_penalty",
         "reasoning",
+        "repetition_penalty",
         "response_format",
+        "seed",
         "stop",
         "structured_outputs",
+        "temperature",
         "tool_choice",
         "tools",
-        "top_k"
+        "top_k",
+        "top_logprobs",
+        "top_p"
       ],
       "top_provider": {
         "context_length": 1048568,
@@ -3574,7 +3584,7 @@
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000075557",
+        "prompt": "0.00000074543",
         "request": null,
         "web_search": null
       },
