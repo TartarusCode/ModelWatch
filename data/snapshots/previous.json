@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T05:01:48.764556Z",
+  "generated_at": "2026-12-02T05:31:48.743409Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -25111,6 +25111,70 @@
         "context_length": 1048575,
         "is_moderated": false,
         "max_completion_tokens": 943717
+      }
+    },
+    "z-ai/glm-5.4": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+video->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "z-ai/glm-5.4-20261202",
+      "context_length": 1048576,
+      "created": 1796186836,
+      "default_parameters": {
+        "temperature": 1,
+        "top_p": 0.95
+      },
+      "description": "GLM-5.4 is Z.ai's first flagship model with native vision capabilities, featuring Z.ai's first Loop Transformer architecture with enhanced reasoning and generalized coding capabilities.",
+      "expiration_date": null,
+      "id": "z-ai/glm-5.4",
+      "name": "Z.ai: GLM 5.4",
+      "pricing": {
+        "completion": "0.000002464",
+        "image": null,
+        "input_cache_read": "0.0000000744",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.0000004",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "logprobs",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1048576,
+        "is_moderated": false,
+        "max_completion_tokens": 131072
       }
     },
     "z-ai/glm-5v-turbo": {
