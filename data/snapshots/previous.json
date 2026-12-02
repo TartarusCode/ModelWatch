@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T07:01:52.473216Z",
+  "generated_at": "2026-12-02T07:31:52.789276Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -7994,12 +7994,12 @@
       "id": "meta/muse-glimmer-30b",
       "name": "Meta: Muse Glimmer 30B",
       "pricing": {
-        "completion": "0.0000012",
+        "completion": "0.0000011",
         "image": null,
-        "input_cache_read": "0.00000004",
+        "input_cache_read": "0.00000003",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000003",
+        "prompt": "0.00000025",
         "request": null,
         "web_search": null
       },
@@ -8029,7 +8029,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 16384
+        "max_completion_tokens": 117964
       }
     },
     "meta/muse-glimmer-30b:batch": {
@@ -19636,12 +19636,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000124",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000076",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000084",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
