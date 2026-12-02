@@ -21895,9 +21895,26 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.050000",
+      "detected_at": "2026-12-02T08:01:46.818784Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.300000",
+      "field": "prompt",
+      "model_id": "meta/muse-glimmer-30b",
+      "new_per_million_usd": "0.250000",
+      "old_per_million_usd": "0.300000",
+      "pct_change": -0.16666666666666666,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-02T07:31:52.789276Z",
+  "generated_at": "2026-12-02T08:01:48.881393Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -30577,15 +30594,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.3000000",
-        "confirmed_at": "2026-11-27T01:01:47.896416Z",
-        "confirmed_price": "0.3000000",
+        "anchor": "0.25000000",
+        "confirmed_at": "2026-12-02T08:01:46.818784Z",
+        "confirmed_price": "0.25000000",
         "direction": "cut",
         "episode_start_price": "0.3000000",
-        "pending_builds": 1,
-        "pending_price": "0.25000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "meta/muse-glimmer-30b:batch": {
@@ -40752,7 +40769,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.0765000000",
+        "anchor": "0.075000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,

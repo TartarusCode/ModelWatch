@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T07:31:52.789276Z",
+  "generated_at": "2026-12-02T08:01:48.881393Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -17218,61 +17218,6 @@
         "max_completion_tokens": 100000
       }
     },
-    "openai/o3-mini:batch": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/o3-mini-2025-01-31",
-      "context_length": 200000,
-      "created": 1738351721,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": null,
-        "top_k": null,
-        "top_p": null
-      },
-      "description": "OpenAI o3-mini is a cost-efficient language model optimized for STEM reasoning tasks, particularly excelling in science, mathematics, and coding. This model supports the `reasoning_effort` parameter, which can be set to...",
-      "expiration_date": null,
-      "id": "openai/o3-mini:batch",
-      "name": "OpenAI: o3 Mini (batch)",
-      "pricing": {
-        "completion": "0.0000022",
-        "image": null,
-        "input_cache_read": "0.000000275",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.00000055",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools"
-      ],
-      "top_provider": {
-        "context_length": 200000,
-        "is_moderated": true,
-        "max_completion_tokens": 100000
-      }
-    },
     "openai/o3-pro": {
       "architecture": {
         "input_modalities": [
@@ -19636,12 +19581,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000122",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000075",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000083",
         "request": null,
         "web_search": null
       },
