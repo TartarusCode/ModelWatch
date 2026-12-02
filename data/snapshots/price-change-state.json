@@ -20750,11 +20750,11 @@
       "new_per_million_usd": "0.500000",
       "old_per_million_usd": "0.350000",
       "pct_change": 0.42857142857142855,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-02T10:31:40.354129Z",
+      "recovered_per_million_usd": "0.250000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -20767,11 +20767,11 @@
       "new_per_million_usd": "1.000000",
       "old_per_million_usd": "0.700000",
       "pct_change": 0.42857142857142855,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-02T10:31:40.354129Z",
+      "recovered_per_million_usd": "0.500000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -21914,7 +21914,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-02T10:01:38.558716Z",
+  "generated_at": "2026-12-02T10:31:48.367225Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -40935,7 +40935,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.89000000",
+        "anchor": "0.9000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -40949,15 +40949,15 @@
         "anchor": "0.035000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.035000000",
+        "pending_builds": 1,
+        "pending_price": "0.108000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "prompt": {
-        "anchor": "0.1000000",
+        "anchor": "0.12000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43930,15 +43930,15 @@
     },
     "xiaomi/mimo-v2.6-flash-mopd": {
       "completion": {
-        "anchor": "1.000000",
-        "confirmed_at": "2026-11-27T10:31:35.929283Z",
-        "confirmed_price": "1.000000",
-        "direction": "hike",
-        "episode_start_price": "0.7000000",
+        "anchor": "0.5000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 1,
-        "status": "confirmed"
+        "recovery_builds": 0,
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.025000000",
@@ -43952,15 +43952,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.5000000",
-        "confirmed_at": "2026-11-27T10:31:35.929283Z",
-        "confirmed_price": "0.5000000",
-        "direction": "hike",
-        "episode_start_price": "0.35000000",
+        "anchor": "0.25000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 1,
-        "status": "confirmed"
+        "recovery_builds": 0,
+        "status": "idle"
       }
     },
     "xiaomi/mimo-v2.6-pro": {

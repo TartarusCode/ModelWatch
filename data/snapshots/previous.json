@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T10:01:38.558716Z",
+  "generated_at": "2026-12-02T10:31:48.367225Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -10522,8 +10522,10 @@
         "include_reasoning",
         "logit_bias",
         "logprobs",
+        "max_completion_tokens",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -19738,12 +19740,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.00000089",
+        "completion": "0.0000009",
         "image": null,
-        "input_cache_read": "0.000000035",
+        "input_cache_read": "0.000000108",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000001",
+        "prompt": "0.00000012",
         "request": null,
         "web_search": null
       },
@@ -19773,7 +19775,7 @@
       "top_provider": {
         "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 235929
+        "max_completion_tokens": 65536
       }
     },
     "qwen/qwen3.6-flash": {
