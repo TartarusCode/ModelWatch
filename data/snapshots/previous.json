@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:01:47.133238Z",
+  "generated_at": "2026-12-02T22:31:47.308365Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3585,7 +3585,7 @@
         "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000062206",
+        "prompt": "0.00000061192",
         "request": null,
         "web_search": null
       },
@@ -19426,12 +19426,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000122",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000074",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000083",
         "request": null,
         "web_search": null
       },
@@ -19671,12 +19671,12 @@
       "id": "qwen/qwen3.6-27b",
       "name": "Qwen: Qwen3.6 27B",
       "pricing": {
-        "completion": "0.0000032",
+        "completion": "0.000002",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.000000025",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000032",
+        "prompt": "0.00000025",
         "request": null,
         "web_search": null
       },
@@ -19705,7 +19705,7 @@
       "top_provider": {
         "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 81920
+        "max_completion_tokens": 65536
       }
     },
     "qwen/qwen3.6-35b-a3b": {
@@ -21672,7 +21672,6 @@
         "repetition_penalty",
         "seed",
         "stop",
-        "structured_outputs",
         "temperature",
         "tool_choice",
         "tools",
@@ -22671,7 +22670,6 @@
         "repetition_penalty",
         "seed",
         "stop",
-        "structured_outputs",
         "temperature",
         "top_k",
         "top_p"
@@ -23699,7 +23697,6 @@
         "repetition_penalty",
         "seed",
         "stop",
-        "structured_outputs",
         "temperature",
         "tool_choice",
         "tools",
