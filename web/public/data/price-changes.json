@@ -562,6 +562,23 @@
       "tier": null
     },
     {
+      "delta_per_million_usd": "7500.000000",
+      "detected_at": "2026-12-02T14:02:05.013164Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "2500.000000",
+      "field": "web_search",
+      "model_id": "meta/muse-ember",
+      "new_per_million_usd": "10000.000000",
+      "old_per_million_usd": "2500.000000",
+      "pct_change": 3.0,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
       "delta_per_million_usd": "-0.300000",
       "detected_at": "2026-11-27T01:01:47.896416Z",
       "direction": "cut",
@@ -23376,9 +23393,26 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "7500.000000",
+      "detected_at": "2026-12-02T14:02:05.013164Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "2500.000000",
+      "field": "web_search",
+      "model_id": "meta/muse-ember",
+      "new_per_million_usd": "10000.000000",
+      "old_per_million_usd": "2500.000000",
+      "pct_change": 3.0,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-02T13:31:32.001259Z",
+  "generated_at": "2026-12-02T14:02:09.140257Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "-0.050000",
@@ -23433,23 +23467,6 @@
     }
   ],
   "settled_changes": [
-    {
-      "delta_per_million_usd": "-0.089300",
-      "detected_at": "2026-11-24T13:31:50.957439Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.140000",
-      "field": "prompt",
-      "model_id": "deepseek/deepseek-v4.1-flash",
-      "new_per_million_usd": "0.050700",
-      "old_per_million_usd": "0.140000",
-      "pct_change": -0.6378571428571429,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-01T14:01:43.165759Z",
-      "settled_per_million_usd": "0.051000",
-      "status": "settled",
-      "tier": null
-    },
     {
       "delta_per_million_usd": "0.250000",
       "detected_at": "2026-11-24T20:31:48.012618Z",
