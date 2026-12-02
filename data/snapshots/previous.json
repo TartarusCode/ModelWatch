@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T23:01:45.910297Z",
+  "generated_at": "2026-12-02T23:31:51.283347Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3585,7 +3585,7 @@
         "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000059164",
+        "prompt": "0.0000005815",
         "request": null,
         "web_search": null
       },
@@ -3885,7 +3885,7 @@
       "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
       "expiration_date": null,
       "id": "deepseek/deepseek-v4.1-flash-1017:tee",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (tee)",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
       "pricing": {
         "completion": "0.0000012",
         "image": null,
@@ -19426,12 +19426,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000122",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000074",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000083",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
@@ -20731,7 +20731,7 @@
         "max_completion_tokens": 235929
       }
     },
-    "recursive/flint-v1.0:free": {
+    "recursive/flint-v1.1:free": {
       "architecture": {
         "input_modalities": [
           "text"
@@ -20743,14 +20743,14 @@
         ],
         "tokenizer": "Other"
       },
-      "canonical_slug": "recursive/flint-v1.0-20261021",
+      "canonical_slug": "recursive/flint-v1.1-20261202",
       "context_length": 262144,
-      "created": 1792622765,
+      "created": 1796248465,
       "default_parameters": {},
-      "description": "Flint is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 40B total, built by Recursive's autoresearch system Eureka Machine for coding agents. It is suited...",
+      "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...",
       "expiration_date": null,
-      "id": "recursive/flint-v1.0:free",
-      "name": "Recursive: Flint (free)",
+      "id": "recursive/flint-v1.1:free",
+      "name": "Recursive: Flint 1.1 (free)",
       "pricing": {
         "completion": "0",
         "image": null,
@@ -24691,7 +24691,7 @@
       "description": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
       "expiration_date": null,
       "id": "z-ai/glm-5.3-flash:tee",
-      "name": "Z.ai: GLM 5.3 Flash (tee)",
+      "name": "Z.ai: GLM 5.3 Flash (TEE)",
       "pricing": {
         "completion": "0.0000005",
         "image": null,
