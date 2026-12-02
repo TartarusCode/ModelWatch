@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T18:02:01.924199Z",
+  "generated_at": "2026-12-02T18:32:11.050746Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3111,9 +3111,9 @@
       "id": "deepseek/deepseek-r1-0528",
       "name": "DeepSeek: R1 0528",
       "pricing": {
-        "completion": "0.00000218",
+        "completion": "0.00000215",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000035",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.0000005",
@@ -3145,7 +3145,7 @@
       "top_provider": {
         "context_length": 163840,
         "is_moderated": false,
-        "max_completion_tokens": 147456
+        "max_completion_tokens": 32768
       }
     },
     "deepseek/deepseek-v3.1-terminus": {
@@ -3580,12 +3580,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015028",
+        "completion": "0.0000015181",
         "image": null,
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000075219",
+        "prompt": "0.0000007336",
         "request": null,
         "web_search": null
       },
@@ -19739,12 +19739,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.0000009",
+        "completion": "0.000000875",
         "image": null,
-        "input_cache_read": "0.000000108",
+        "input_cache_read": "0.000000105",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000012",
+        "prompt": "0.000000117",
         "request": null,
         "web_search": null
       },
@@ -22827,7 +22827,7 @@
       "description": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 35B total and 3B active parameters and a 524K context window. It is a step...",
       "expiration_date": null,
       "id": "upstage/solar-mini-4-5",
-      "name": "Upstage: Solar Mini 4.5",
+      "name": "Upstage: Solar Mini 4.5 (Preview)",
       "pricing": {
         "completion": "0.00000004",
         "image": null,
@@ -24511,7 +24511,7 @@
         "input_cache_read": "0.0000000689",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000699",
+        "prompt": "0.0000000697",
         "request": null,
         "web_search": null
       },
