@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T09:31:53.131910Z",
+  "generated_at": "2026-12-02T10:01:38.558716Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -10522,10 +10522,8 @@
         "include_reasoning",
         "logit_bias",
         "logprobs",
-        "max_completion_tokens",
         "max_tokens",
         "min_p",
-        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -23686,12 +23684,12 @@
       "id": "xiaomi/mimo-v2.6-flash-mopd",
       "name": "Xiaomi: MiMo-V2.6-Flash-MOPD",
       "pricing": {
-        "completion": "0.000001",
+        "completion": "0.0000005",
         "image": null,
-        "input_cache_read": "0.00000005",
+        "input_cache_read": "0.000000025",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000005",
+        "prompt": "0.00000025",
         "request": null,
         "web_search": null
       },
