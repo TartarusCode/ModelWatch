@@ -21912,9 +21912,26 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.073000",
+      "detected_at": "2026-12-02T11:01:53.530828Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.035000",
+      "field": "input_cache_read",
+      "model_id": "qwen/qwen3.6-35b-a3b",
+      "new_per_million_usd": "0.108000",
+      "old_per_million_usd": "0.035000",
+      "pct_change": 2.085714285714286,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-02T10:31:48.367225Z",
+  "generated_at": "2026-12-02T11:01:57.541367Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -40946,15 +40963,15 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.035000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.108000000",
+        "confirmed_at": "2026-12-02T11:01:53.530828Z",
+        "confirmed_price": "0.108000000",
         "direction": "hike",
         "episode_start_price": "0.035000000",
-        "pending_builds": 1,
-        "pending_price": "0.108000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "prompt": {
         "anchor": "0.12000000",
