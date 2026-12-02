@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T13:01:59.497672Z",
+  "generated_at": "2026-12-02T13:31:32.001259Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3579,12 +3579,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015082",
+        "completion": "0.0000015228",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000086711",
+        "prompt": "0.00000085697",
         "request": null,
         "web_search": null
       },
@@ -7940,11 +7940,11 @@
         "completion": "0.0000005",
         "image": null,
         "input_cache_read": "0.000000004",
-        "input_cache_write": "0.000000125",
+        "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.0000001",
         "request": null,
-        "web_search": "0.0025"
+        "web_search": "0.01"
       },
       "pricing_schedule": null,
       "supported_parameters": [
@@ -7964,8 +7964,8 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": true,
-        "max_completion_tokens": 943718
+        "is_moderated": false,
+        "max_completion_tokens": 524288
       }
     },
     "meta/muse-glimmer-30b": {
