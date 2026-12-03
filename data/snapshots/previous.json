@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T00:01:55.461833Z",
+  "generated_at": "2026-12-03T00:31:29.979752Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3580,12 +3580,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015239",
+        "completion": "0.0000015082",
         "image": null,
-        "input_cache_read": "0.00000022",
+        "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000589952",
+        "prompt": "0.000000888188",
         "request": null,
         "web_search": null
       },
@@ -3791,6 +3791,7 @@
         "response_format",
         "seed",
         "stop",
+        "strict_tool_schemas",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -10310,12 +10311,12 @@
       "id": "moonshotai/kimi-k2.5",
       "name": "MoonshotAI: Kimi K2.5",
       "pricing": {
-        "completion": "0.000003",
+        "completion": "0.0000025",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000006",
+        "prompt": "0.0000005",
         "request": null,
         "web_search": null
       },
@@ -10337,8 +10338,8 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": true,
-        "max_completion_tokens": 131072
+        "is_moderated": false,
+        "max_completion_tokens": 235929
       }
     },
     "moonshotai/kimi-k2.6": {
@@ -17333,6 +17334,7 @@
         "response_format",
         "seed",
         "stop",
+        "strict_tool_schemas",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -17401,6 +17403,7 @@
         "response_format",
         "seed",
         "stop",
+        "strict_tool_schemas",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -19735,12 +19738,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.000000875",
+        "completion": "0.000000833",
         "image": null,
-        "input_cache_read": "0.000000105",
+        "input_cache_read": "0.0000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000117",
+        "prompt": "0.000000111",
         "request": null,
         "web_search": null
       },
@@ -21845,12 +21848,12 @@
       "id": "tencent/hy3",
       "name": "Tencent: Hy3",
       "pricing": {
-        "completion": "0.00000033",
+        "completion": "0.000000528",
         "image": null,
-        "input_cache_read": "0.000000020625",
+        "input_cache_read": "0.000000033",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000825",
+        "prompt": "0.000000132",
         "request": null,
         "web_search": null
       },
@@ -22065,12 +22068,12 @@
       "id": "tencent/hy4-preview",
       "name": "Tencent: Hy4 preview",
       "pricing": {
-        "completion": "0.0000022509",
+        "completion": "0.000002501",
         "image": null,
-        "input_cache_read": "0.0000000378",
+        "input_cache_read": "0.000000042",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000007506",
+        "prompt": "0.000000834",
         "request": null,
         "web_search": null
       },
@@ -22731,6 +22734,7 @@
         "response_format",
         "seed",
         "stop",
+        "strict_tool_schemas",
         "structured_outputs",
         "temperature",
         "tool_choice",
