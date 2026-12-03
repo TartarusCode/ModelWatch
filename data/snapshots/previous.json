@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:01:48.470479Z",
+  "generated_at": "2026-12-03T15:31:54.566049Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3009,12 +3009,7 @@
       "supported_parameters": [
         "frequency_penalty",
         "max_tokens",
-        "min_p",
-        "presence_penalty",
-        "repetition_penalty",
         "response_format",
-        "seed",
-        "stop",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -3580,12 +3575,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.000001544",
+        "completion": "0.0000015581",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000082655",
+        "prompt": "0.00000081641",
         "request": null,
         "web_search": null
       },
@@ -3643,10 +3638,10 @@
       "pricing": {
         "completion": "0.0000044",
         "image": null,
-        "input_cache_read": "0.00000015",
+        "input_cache_read": "0.00000013",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000001485",
+        "prompt": "0.000000133",
         "request": null,
         "web_search": null
       },
@@ -8787,12 +8782,12 @@
       "id": "minimax/minimax-m3.1-flash",
       "name": "MiniMax: MiniMax M3.1 Flash",
       "pricing": {
-        "completion": "0.0000006",
+        "completion": "0.0000003",
         "image": null,
-        "input_cache_read": "0.000000015",
+        "input_cache_read": "0.0000000075",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000015",
+        "prompt": "0.000000075",
         "request": null,
         "web_search": null
       },
@@ -8936,6 +8931,56 @@
         "context_length": 524288,
         "is_moderated": false,
         "max_completion_tokens": 512000
+      }
+    },
+    "minimax/minimax-m4": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+video->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "minimax/minimax-m4-20261203",
+      "context_length": 1000000,
+      "created": 1796311489,
+      "default_parameters": {},
+      "description": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon...",
+      "expiration_date": null,
+      "id": "minimax/minimax-m4",
+      "name": "MiniMax: MiniMax M4",
+      "pricing": {
+        "completion": "0.0000031",
+        "image": null,
+        "input_cache_read": "0.00000005",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.0000008",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1000000,
+        "is_moderated": false,
+        "max_completion_tokens": 524288
       }
     },
     "mistralai/codestral-2508": {
@@ -19488,7 +19533,7 @@
       "pricing": {
         "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000076",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.000000085",
@@ -22626,57 +22671,6 @@
         "context_length": 524288,
         "is_moderated": false,
         "max_completion_tokens": 262144
-      }
-    },
-    "tngtech/deepseek-r1t2-chimera": {
-      "architecture": {
-        "input_modalities": [
-          "text"
-        ],
-        "instruct_type": null,
-        "modality": "text->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "DeepSeek"
-      },
-      "canonical_slug": "tngtech/deepseek-r1t2-chimera",
-      "context_length": 131072,
-      "created": 1751986985,
-      "default_parameters": {},
-      "description": "DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The...",
-      "expiration_date": null,
-      "id": "tngtech/deepseek-r1t2-chimera",
-      "name": "TNG: DeepSeek R1T2 Chimera",
-      "pricing": {
-        "completion": "0.000002625",
-        "image": null,
-        "input_cache_read": "0.00000002",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000001",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "include_reasoning",
-        "max_tokens",
-        "min_p",
-        "presence_penalty",
-        "reasoning",
-        "repetition_penalty",
-        "seed",
-        "stop",
-        "temperature",
-        "top_k",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 131072,
-        "is_moderated": false,
-        "max_completion_tokens": 32768
       }
     },
     "typesafe/jev-router": {
