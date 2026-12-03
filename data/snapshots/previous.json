@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:01:52.049746Z",
+  "generated_at": "2026-12-03T04:31:34.512426Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -17701,6 +17701,65 @@
         "max_completion_tokens": 943718
       }
     },
+    "particle-ai/particle-1:free": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "particle-ai/particle-1-20261027",
+      "context_length": 1048576,
+      "created": 1793207893,
+      "default_parameters": {},
+      "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
+      "expiration_date": null,
+      "id": "particle-ai/particle-1:free",
+      "name": "Particle AI: Particle-1 (free)",
+      "pricing": {
+        "completion": "0",
+        "image": null,
+        "input_cache_read": null,
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1048576,
+        "is_moderated": false,
+        "max_completion_tokens": 943718
+      }
+    },
     "perceptron/perceptron-mk1": {
       "architecture": {
         "input_modalities": [
@@ -21626,69 +21685,6 @@
         "context_length": 1000000,
         "is_moderated": false,
         "max_completion_tokens": 64000
-      }
-    },
-    "stepfun/step-5-preview": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+video->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Other"
-      },
-      "canonical_slug": "stepfun/step-5-preview-20261008",
-      "context_length": 262144,
-      "created": 1791462849,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": null,
-        "top_k": null,
-        "top_p": null
-      },
-      "description": "Step 5 Preview is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture (27B active / 600B total parameters). It performs strongly in software engineering and professional...",
-      "expiration_date": null,
-      "id": "stepfun/step-5-preview",
-      "name": "StepFun: Step 5 Preview",
-      "pricing": {
-        "completion": "0.0000027",
-        "image": null,
-        "input_cache_read": "0.0000001",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000001",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "include_reasoning",
-        "max_tokens",
-        "min_p",
-        "presence_penalty",
-        "reasoning",
-        "reasoning_effort",
-        "repetition_penalty",
-        "seed",
-        "stop",
-        "temperature",
-        "tool_choice",
-        "tools",
-        "top_k",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 262144,
-        "is_moderated": false,
-        "max_completion_tokens": 32768
       }
     },
     "tencent/hy-mt2-1.8b": {
