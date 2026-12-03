@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T08:02:02.055805Z",
+  "generated_at": "2026-12-03T08:31:41.394618Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3437,8 +3437,8 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": false,
-        "max_completion_tokens": 943718
+        "is_moderated": true,
+        "max_completion_tokens": 384000
       }
     },
     "deepseek/deepseek-v4-flash-0731:batch": {
@@ -3701,12 +3701,12 @@
       "id": "deepseek/deepseek-v4.1-flash",
       "name": "DeepSeek: DeepSeek V4.1 Flash",
       "pricing": {
-        "completion": "0.00000048",
+        "completion": "0.0000006",
         "image": null,
-        "input_cache_read": "0.000000018",
+        "input_cache_read": "0.000000008",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000051",
+        "prompt": "0.000000103",
         "request": null,
         "web_search": null
       },
@@ -3736,9 +3736,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048576,
+        "context_length": 1040000,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 393216
       }
     },
     "deepseek/deepseek-v4.1-flash-1017": {
@@ -10504,12 +10504,12 @@
       "id": "moonshotai/kimi-k3",
       "name": "MoonshotAI: Kimi K3",
       "pricing": {
-        "completion": "0.000016",
+        "completion": "0.0000122894",
         "image": null,
-        "input_cache_read": "0.000000182",
+        "input_cache_read": "0.00000014",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000192",
+        "prompt": "0.0000001453",
         "request": null,
         "web_search": null
       },
@@ -10567,12 +10567,12 @@
       "id": "moonshotai/kimi-k3.1-pro",
       "name": "MoonshotAI: Kimi K3.1 Pro",
       "pricing": {
-        "completion": "0.0000088",
+        "completion": "0.0000081523",
         "image": null,
-        "input_cache_read": "0.00000018",
+        "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000253",
+        "prompt": "0.0000002403",
         "request": null,
         "web_search": null
       },
@@ -19488,12 +19488,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000123",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000076",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000084",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
@@ -20279,12 +20279,12 @@
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen: Qwen3.8 27B",
       "pricing": {
-        "completion": "0.00000196",
+        "completion": "0.0000015",
         "image": null,
-        "input_cache_read": "0.000000059",
+        "input_cache_read": "0.0000000175",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000006",
+        "prompt": "0.000000035",
         "request": null,
         "web_search": null
       },
@@ -20317,7 +20317,7 @@
       "top_provider": {
         "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 235929
+        "max_completion_tokens": 131072
       }
     },
     "qwen/qwen3.8-27b:batch": {
@@ -20868,10 +20868,10 @@
       "pricing": {
         "completion": "0.000001",
         "image": null,
-        "input_cache_read": "0.00000005",
+        "input_cache_read": "0.00000004",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000025",
+        "prompt": "0.0000003",
         "request": null,
         "web_search": null
       },
@@ -20901,7 +20901,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 131072
+        "max_completion_tokens": 943718
       }
     },
     "rekaai/reka-edge": {
@@ -24388,12 +24388,12 @@
       "id": "z-ai/glm-5.2",
       "name": "Z.ai: GLM 5.2",
       "pricing": {
-        "completion": "0.0000058",
+        "completion": "0.00000261",
         "image": null,
-        "input_cache_read": "0.000000006",
+        "input_cache_read": "0.00000013",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000007",
+        "prompt": "0.0000000069",
         "request": null,
         "web_search": null
       },
@@ -24423,7 +24423,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 131072
       }
     },
     "z-ai/glm-5.3": {
