@@ -22237,7 +22237,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-04T22:02:00.356603Z",
+  "generated_at": "2026-12-04T22:31:52.289556Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -25825,7 +25825,7 @@
     },
     "deepseek/deepseek-v4-pro": {
       "completion": {
-        "anchor": "1.5569000000",
+        "anchor": "1.578000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -26023,6 +26023,41 @@
       },
       "prompt": {
         "anchor": "0.035000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      }
+    },
+    "deepseek/deepseek-v4.1-flash-1017:tee": {
+      "completion": {
+        "anchor": "1.2000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      },
+      "input_cache_read": {
+        "anchor": "0.006000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      },
+      "prompt": {
+        "anchor": "0.3000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -32827,15 +32862,15 @@
         "anchor": "3.41000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "3.41000000",
+        "pending_builds": 1,
+        "pending_price": "4.000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
-        "anchor": "0.15000000",
+        "anchor": "0.16000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -32849,12 +32884,12 @@
         "anchor": "0.65000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.65000000",
+        "pending_builds": 1,
+        "pending_price": "0.95000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "moonshotai/kimi-k2.7-code": {
@@ -41328,7 +41363,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.875000000",
+        "anchor": "0.9000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41350,7 +41385,7 @@
         "status": "confirmed"
       },
       "prompt": {
-        "anchor": "0.117000000",
+        "anchor": "0.12000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45011,6 +45046,41 @@
       },
       "prompt": {
         "anchor": "0.023000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      }
+    },
+    "z-ai/glm-5.3-flash:tee": {
+      "completion": {
+        "anchor": "0.5000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      },
+      "input_cache_read": {
+        "anchor": "0.012000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      },
+      "prompt": {
+        "anchor": "0.08000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
