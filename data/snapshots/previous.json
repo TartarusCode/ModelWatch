@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T20:01:59.412795Z",
+  "generated_at": "2026-12-04T20:31:57.847923Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -371,12 +371,12 @@
       "id": "amazon/nova-2-lite-v1",
       "name": "Amazon: Nova 2 Lite",
       "pricing": {
-        "completion": "0.0000025",
+        "completion": "0.00000275",
         "image": null,
         "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000003",
+        "prompt": "0.00000033",
         "request": null,
         "web_search": null
       },
@@ -3731,12 +3731,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015216",
+        "completion": "0.0000015428",
         "image": null,
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000007167",
+        "prompt": "0.00000070656",
         "request": null,
         "web_search": null
       },
@@ -10509,12 +10509,12 @@
       "id": "moonshotai/kimi-k2.5",
       "name": "MoonshotAI: Kimi K2.5",
       "pricing": {
-        "completion": "0.000003",
+        "completion": "0.0000025",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000006",
+        "prompt": "0.0000005",
         "request": null,
         "web_search": null
       },
@@ -10536,8 +10536,8 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": true,
-        "max_completion_tokens": 131072
+        "is_moderated": false,
+        "max_completion_tokens": 235929
       }
     },
     "moonshotai/kimi-k2.6": {
@@ -20053,12 +20053,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.0000009",
+        "completion": "0.000000875",
         "image": null,
-        "input_cache_read": "0.000000108",
+        "input_cache_read": "0.000000105",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000012",
+        "prompt": "0.000000117",
         "request": null,
         "web_search": null
       },
