@@ -20786,9 +20786,9 @@
       "pct_change": -0.5,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-04T20:01:53.250251Z",
+      "settled_per_million_usd": "0.150000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -20803,9 +20803,9 @@
       "pct_change": -0.5,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-04T20:01:53.250251Z",
+      "settled_per_million_usd": "0.500000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -22167,9 +22167,60 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.075000",
+      "detected_at": "2026-12-04T20:01:53.250251Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.300000",
+      "field": "completion",
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "new_per_million_usd": "0.225000",
+      "old_per_million_usd": "0.300000",
+      "pct_change": -0.25,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.100000",
+      "detected_at": "2026-12-04T20:01:53.250251Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.500000",
+      "field": "prompt",
+      "model_id": "moonshotai/kimi-k2.5",
+      "new_per_million_usd": "0.600000",
+      "old_per_million_usd": "0.500000",
+      "pct_change": 0.2,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.500000",
+      "detected_at": "2026-12-04T20:01:53.250251Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "2.500000",
+      "field": "completion",
+      "model_id": "moonshotai/kimi-k2.5",
+      "new_per_million_usd": "3.000000",
+      "old_per_million_usd": "2.500000",
+      "pct_change": 0.2,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-04T19:32:01.648502Z",
+  "generated_at": "2026-12-04T20:01:59.412795Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -29316,15 +29367,15 @@
     },
     "google/gemma-4-26b-a4b-it": {
       "completion": {
-        "anchor": "0.3000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.225000000",
+        "confirmed_at": "2026-12-04T20:01:53.250251Z",
+        "confirmed_price": "0.225000000",
         "direction": "cut",
         "episode_start_price": "0.3000000",
-        "pending_builds": 1,
-        "pending_price": "0.225000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.0375000000",
@@ -32721,15 +32772,15 @@
     },
     "moonshotai/kimi-k2.5": {
       "completion": {
-        "anchor": "2.5000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "3.000000",
+        "confirmed_at": "2026-12-04T20:01:53.250251Z",
+        "confirmed_price": "3.000000",
         "direction": "hike",
         "episode_start_price": "2.5000000",
-        "pending_builds": 1,
-        "pending_price": "3.000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.15000000",
@@ -32743,15 +32794,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.5000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.6000000",
+        "confirmed_at": "2026-12-04T20:01:53.250251Z",
+        "confirmed_price": "0.6000000",
         "direction": "hike",
         "episode_start_price": "0.5000000",
-        "pending_builds": 1,
-        "pending_price": "0.6000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "moonshotai/kimi-k2.6": {
@@ -43212,14 +43263,14 @@
     "thinkingmachines/inkling-2-small": {
       "completion": {
         "anchor": "0.5000000",
-        "confirmed_at": "2026-11-27T20:01:25.635914Z",
-        "confirmed_price": "0.5000000",
-        "direction": "cut",
-        "episode_start_price": "1.000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.03000000",
@@ -43234,14 +43285,14 @@
       },
       "prompt": {
         "anchor": "0.15000000",
-        "confirmed_at": "2026-11-27T20:01:25.635914Z",
-        "confirmed_price": "0.15000000",
-        "direction": "cut",
-        "episode_start_price": "0.3000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "thinkingmachines/inkling-small": {

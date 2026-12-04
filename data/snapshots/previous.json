@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T19:32:01.648502Z",
+  "generated_at": "2026-12-04T20:01:59.412795Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -1163,6 +1163,161 @@
         "input_cache_write": "0.0000000625",
         "internal_reasoning": null,
         "prompt": "0.00000005",
+        "request": null,
+        "web_search": "0.01"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "top_provider": {
+        "context_length": 1000000,
+        "is_moderated": true,
+        "max_completion_tokens": 128000
+      }
+    },
+    "anthropic/claude-mythos-5": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Claude"
+      },
+      "canonical_slug": "anthropic/claude-mythos-5-20260609",
+      "context_length": 1000000,
+      "created": 1793287254,
+      "default_parameters": {},
+      "description": "Claude Mythos 5 is the same model as Claude Fable 5, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+      "expiration_date": null,
+      "id": "anthropic/claude-mythos-5",
+      "name": "Anthropic: Claude Mythos 5",
+      "pricing": {
+        "completion": "0.00005",
+        "image": null,
+        "input_cache_read": "0.000001",
+        "input_cache_write": "0.0000125",
+        "internal_reasoning": null,
+        "prompt": "0.00001",
+        "request": null,
+        "web_search": "0.01"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "top_provider": {
+        "context_length": 1000000,
+        "is_moderated": true,
+        "max_completion_tokens": 128000
+      }
+    },
+    "anthropic/claude-mythos-5.1": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Claude"
+      },
+      "canonical_slug": "anthropic/claude-mythos-5.1-20260901",
+      "context_length": 1000000,
+      "created": 1793287252,
+      "default_parameters": {},
+      "description": "Claude Mythos 5.1 is the same model as Claude Fable 5.1, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+      "expiration_date": null,
+      "id": "anthropic/claude-mythos-5.1",
+      "name": "Anthropic: Claude Mythos 5.1",
+      "pricing": {
+        "completion": "0.00005",
+        "image": null,
+        "input_cache_read": "0.00000025",
+        "input_cache_write": "0.0000125",
+        "internal_reasoning": null,
+        "prompt": "0.00001",
+        "request": null,
+        "web_search": "0.01"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "top_provider": {
+        "context_length": 1000000,
+        "is_moderated": true,
+        "max_completion_tokens": 128000
+      }
+    },
+    "anthropic/claude-mythos-5.2": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Claude"
+      },
+      "canonical_slug": "anthropic/claude-mythos-5.2-20261109",
+      "context_length": 1000000,
+      "created": 1794189415,
+      "default_parameters": {},
+      "description": "Claude Mythos 5.2 is the same model as Claude Fable 5.2, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+      "expiration_date": null,
+      "id": "anthropic/claude-mythos-5.2",
+      "name": "Anthropic: Claude Mythos 5.2",
+      "pricing": {
+        "completion": "0.00004",
+        "image": null,
+        "input_cache_read": "0.0000002",
+        "input_cache_write": "0.00001",
+        "internal_reasoning": null,
+        "prompt": "0.000008",
         "request": null,
         "web_search": "0.01"
       },
@@ -3581,7 +3736,7 @@
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000072684",
+        "prompt": "0.0000007167",
         "request": null,
         "web_search": null
       },
