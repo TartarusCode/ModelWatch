@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T19:01:45.646330Z",
+  "generated_at": "2026-12-04T19:32:01.648502Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3576,12 +3576,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015005",
+        "completion": "0.0000015216",
         "image": null,
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000074712",
+        "prompt": "0.00000072684",
         "request": null,
         "web_search": null
       },
@@ -6467,12 +6467,12 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Google: Gemma 4 26B A4B ",
       "pricing": {
-        "completion": "0.0000003",
+        "completion": "0.000000225",
         "image": null,
-        "input_cache_read": "0.00000005",
+        "input_cache_read": "0.0000000375",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000009",
+        "prompt": "0.0000000675",
         "request": null,
         "web_search": null
       },
@@ -10354,12 +10354,12 @@
       "id": "moonshotai/kimi-k2.5",
       "name": "MoonshotAI: Kimi K2.5",
       "pricing": {
-        "completion": "0.0000025",
+        "completion": "0.000003",
         "image": null,
-        "input_cache_read": "0.00000015",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000005",
+        "prompt": "0.0000006",
         "request": null,
         "web_search": null
       },
@@ -10381,8 +10381,8 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": false,
-        "max_completion_tokens": 235929
+        "is_moderated": true,
+        "max_completion_tokens": 131072
       }
     },
     "moonshotai/kimi-k2.6": {
@@ -14396,6 +14396,63 @@
       ],
       "top_provider": {
         "context_length": 1050000,
+        "is_moderated": true,
+        "max_completion_tokens": 128000
+      }
+    },
+    "openai/gpt-5.6-cyber": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "canonical_slug": "openai/gpt-5.6-cyber-20260807",
+      "context_length": 400000,
+      "created": 1793287256,
+      "default_parameters": {
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null
+      },
+      "description": "GPT-5.6 Cyber is OpenAI's purpose-trained cybersecurity model for approved defenders conducting authorized vulnerability research, exploit validation, and security testing. It accepts text and image input, produces text, supports reasoning, and...",
+      "expiration_date": null,
+      "id": "openai/gpt-5.6-cyber",
+      "name": "OpenAI: GPT-5.6 Cyber",
+      "pricing": {
+        "completion": "0.000075",
+        "image": null,
+        "input_cache_read": "0.00000125",
+        "input_cache_write": "0.000015625",
+        "internal_reasoning": null,
+        "prompt": "0.0000125",
+        "request": null,
+        "web_search": "0.01"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "top_provider": {
+        "context_length": 400000,
         "is_moderated": true,
         "max_completion_tokens": 128000
       }
@@ -19532,12 +19589,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000122",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000075",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000083",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
