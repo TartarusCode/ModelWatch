@@ -20735,9 +20735,9 @@
       "pct_change": -0.2,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-04T09:31:50.840249Z",
+      "settled_per_million_usd": "0.240000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -22152,7 +22152,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-04T09:01:59.198386Z",
+  "generated_at": "2026-12-04T09:31:53.534217Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -25797,7 +25797,7 @@
         "status": "confirmed"
       },
       "prompt": {
-        "anchor": "0.2943000000",
+        "anchor": "0.2968000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41243,7 +41243,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.9000000",
+        "anchor": "0.867000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41265,7 +41265,7 @@
         "status": "confirmed"
       },
       "prompt": {
-        "anchor": "0.12000000",
+        "anchor": "0.116000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43125,14 +43125,14 @@
     "thinkingmachines/inkling-2-mini": {
       "completion": {
         "anchor": "0.24000000",
-        "confirmed_at": "2026-11-27T09:01:57.667659Z",
-        "confirmed_price": "0.24000000",
-        "direction": "cut",
-        "episode_start_price": "0.3000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.012000000",
