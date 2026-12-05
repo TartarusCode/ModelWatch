@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:01:56.722115Z",
+  "generated_at": "2026-12-05T01:31:44.704153Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3679,7 +3679,7 @@
         "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000058488",
+        "prompt": "0.00000057474",
         "request": null,
         "web_search": null
       },
@@ -8823,12 +8823,12 @@
       "id": "minimax/minimax-m3.1-flash",
       "name": "MiniMax: MiniMax M3.1 Flash",
       "pricing": {
-        "completion": "0.0000003",
+        "completion": "0.0000006",
         "image": null,
-        "input_cache_read": "0.0000000075",
+        "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000075",
+        "prompt": "0.00000015",
         "request": null,
         "web_search": null
       },
@@ -19626,12 +19626,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000122",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000075",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000083",
         "request": null,
         "web_search": null
       },
@@ -19935,12 +19935,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.0000009",
+        "completion": "0.000000875",
         "image": null,
-        "input_cache_read": "0.000000108",
+        "input_cache_read": "0.000000105",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000012",
+        "prompt": "0.000000117",
         "request": null,
         "web_search": null
       },
@@ -21768,6 +21768,59 @@
         "context_length": 1000000,
         "is_moderated": false,
         "max_completion_tokens": 900000
+      }
+    },
+    "stealth/tinsel-alpha": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "file",
+          "audio"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file+audio+video->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "stealth/tinsel-alpha",
+      "context_length": 1048576,
+      "created": 1796352012,
+      "default_parameters": {},
+      "description": "Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, and pulling key information from documents. In a larger workflow,...",
+      "expiration_date": null,
+      "id": "stealth/tinsel-alpha",
+      "name": "Tinsel Alpha",
+      "pricing": {
+        "completion": "0",
+        "image": null,
+        "input_cache_read": null,
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1048576,
+        "is_moderated": false,
+        "max_completion_tokens": 943718
       }
     },
     "stepfun/step-3.7-flash": {
