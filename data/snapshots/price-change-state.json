@@ -22390,7 +22390,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-05T16:01:45.003456Z",
+  "generated_at": "2026-12-05T16:31:52.065227Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -31941,6 +31941,41 @@
         "status": "idle"
       }
     },
+    "minimax/minimax-m4": {
+      "completion": {
+        "anchor": "3.1000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      },
+      "input_cache_read": {
+        "anchor": "0.05000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      },
+      "prompt": {
+        "anchor": "0.8000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      }
+    },
     "mistralai/codestral-2508": {
       "completion": {
         "anchor": "0.9000000",
@@ -38905,7 +38940,7 @@
         "episode_start_price": "0.3000000",
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 0,
+        "recovery_builds": 1,
         "status": "confirmed"
       },
       "input_cache_read": {
@@ -38916,7 +38951,7 @@
         "episode_start_price": "0.0375000000",
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 0,
+        "recovery_builds": 1,
         "status": "confirmed"
       },
       "prompt": {
@@ -38927,7 +38962,7 @@
         "episode_start_price": "0.075000000",
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 0,
+        "recovery_builds": 1,
         "status": "confirmed"
       }
     },
@@ -41516,7 +41551,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.71000000",
+        "anchor": "0.765000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41538,7 +41573,7 @@
         "status": "confirmed"
       },
       "prompt": {
-        "anchor": "0.095000000",
+        "anchor": "0.102000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
