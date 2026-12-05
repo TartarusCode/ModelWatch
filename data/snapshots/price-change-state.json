@@ -22271,7 +22271,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-05T00:01:52.910567Z",
+  "generated_at": "2026-12-05T00:31:52.399653Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -25636,7 +25636,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.13000000",
+        "anchor": "0.14000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -25647,7 +25647,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.26000000",
+        "anchor": "0.259000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -29550,12 +29550,12 @@
         "anchor": "0.5000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.5000000",
+        "pending_builds": 1,
+        "pending_price": "0.11000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
         "anchor": "0.2000000",
@@ -29572,12 +29572,12 @@
         "anchor": "0.3000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.3000000",
+        "pending_builds": 1,
+        "pending_price": "0.08000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "ibm-granite/granite-4.0-h-micro": {
@@ -31405,12 +31405,12 @@
         "anchor": "10000.00",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "10000.00",
+        "pending_builds": 1,
+        "pending_price": "2500.0000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "microsoft/phi-4": {
@@ -43025,15 +43025,15 @@
         "anchor": "1.2505000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "1.2505000000",
+        "pending_builds": 1,
+        "pending_price": "2.501000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
-        "anchor": "0.021000000",
+        "anchor": "0.042000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43047,12 +43047,12 @@
         "anchor": "0.417000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.417000000",
+        "pending_builds": 1,
+        "pending_price": "0.834000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "tencent/hy4-flash": {

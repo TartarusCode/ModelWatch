@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:01:52.910567Z",
+  "generated_at": "2026-12-05T00:31:52.399653Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -583,61 +583,6 @@
         "context_length": 300000,
         "is_moderated": true,
         "max_completion_tokens": 5120
-      }
-    },
-    "anthracite-org/magnum-v4-72b": {
-      "architecture": {
-        "input_modalities": [
-          "text"
-        ],
-        "instruct_type": "chatml",
-        "modality": "text->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Qwen"
-      },
-      "canonical_slug": "anthracite-org/magnum-v4-72b",
-      "context_length": 32768,
-      "created": 1729555200,
-      "default_parameters": {},
-      "description": "This is a series of models designed to replicate the prose quality of the Claude 3 models, specifically Sonnet(https://openrouter.ai/anthropic/claude-3.5-sonnet) and Opus(https://openrouter.ai/anthropic/claude-3-opus).\n\nThe model is fine-tuned on top of [Qwen2.5 72B](https://openrouter.ai/qwen/qwen-2.5-72b-instruct).",
-      "expiration_date": null,
-      "id": "anthracite-org/magnum-v4-72b",
-      "name": "Magnum v4 72B",
-      "pricing": {
-        "completion": "0.000005",
-        "image": null,
-        "input_cache_read": "0.0000025",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.0000025",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "logit_bias",
-        "logprobs",
-        "max_tokens",
-        "min_p",
-        "presence_penalty",
-        "repetition_penalty",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "top_a",
-        "top_k",
-        "top_logprobs",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 32768,
-        "is_moderated": false,
-        "max_completion_tokens": 4096
       }
     },
     "anthropic/claude-fable-5": {
@@ -3380,12 +3325,12 @@
       "id": "deepseek/deepseek-v3.2",
       "name": "DeepSeek: DeepSeek V3.2",
       "pricing": {
-        "completion": "0.00000038",
+        "completion": "0.0000008",
         "image": null,
-        "input_cache_read": "0.00000013",
+        "input_cache_read": "0.00000014",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000026",
+        "prompt": "0.000000259",
         "request": null,
         "web_search": null
       },
@@ -3520,7 +3465,6 @@
         "temperature",
         "tool_choice",
         "tools",
-        "top_a",
         "top_k",
         "top_logprobs",
         "top_p"
@@ -3581,7 +3525,6 @@
         "temperature",
         "tool_choice",
         "tools",
-        "top_a",
         "top_k",
         "top_logprobs",
         "top_p"
@@ -3736,7 +3679,7 @@
         "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000006153",
+        "prompt": "0.00000060516",
         "request": null,
         "web_search": null
       },
@@ -3881,7 +3824,6 @@
         "temperature",
         "tool_choice",
         "tools",
-        "top_a",
         "top_k",
         "top_logprobs",
         "top_p"
@@ -6958,7 +6900,7 @@
         "tokenizer": "Llama2"
       },
       "canonical_slug": "gryphe/mythomax-l2-13b",
-      "context_length": 8192,
+      "context_length": 4096,
       "created": 1688256000,
       "default_parameters": {},
       "description": "One of the highest performing and most popular fine-tunes of Llama 2 13B, with rich descriptions and roleplay. #merge",
@@ -6966,12 +6908,12 @@
       "id": "gryphe/mythomax-l2-13b",
       "name": "MythoMax 13B",
       "pricing": {
-        "completion": "0.0000005",
+        "completion": "0.00000011",
         "image": null,
-        "input_cache_read": "0.0000002",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000003",
+        "prompt": "0.00000008",
         "request": null,
         "web_search": null
       },
@@ -6981,23 +6923,20 @@
         "logit_bias",
         "logprobs",
         "max_tokens",
-        "min_p",
         "presence_penalty",
         "repetition_penalty",
-        "response_format",
         "seed",
         "stop",
         "structured_outputs",
         "temperature",
-        "top_a",
         "top_k",
         "top_logprobs",
         "top_p"
       ],
       "top_provider": {
-        "context_length": 8192,
+        "context_length": 4096,
         "is_moderated": false,
-        "max_completion_tokens": 7372
+        "max_completion_tokens": 3686
       }
     },
     "ibm-granite/granite-4.2-8b": {
@@ -7684,60 +7623,6 @@
         "context_length": 262144,
         "is_moderated": false,
         "max_completion_tokens": 8192
-      }
-    },
-    "mancer/weaver": {
-      "architecture": {
-        "input_modalities": [
-          "text"
-        ],
-        "instruct_type": "alpaca",
-        "modality": "text->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Llama2"
-      },
-      "canonical_slug": "mancer/weaver",
-      "context_length": 8000,
-      "created": 1690934400,
-      "default_parameters": {},
-      "description": "An attempt to recreate Claude-style verbosity, but don't expect the same level of coherence or memory. Meant for use in roleplay/narrative situations.",
-      "expiration_date": null,
-      "id": "mancer/weaver",
-      "name": "Mancer: Weaver (alpha)",
-      "pricing": {
-        "completion": "0.0000005",
-        "image": null,
-        "input_cache_read": "0.0000003",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.0000003",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "logit_bias",
-        "logprobs",
-        "max_tokens",
-        "min_p",
-        "presence_penalty",
-        "repetition_penalty",
-        "response_format",
-        "seed",
-        "stop",
-        "temperature",
-        "top_a",
-        "top_k",
-        "top_logprobs",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 8000,
-        "is_moderated": false,
-        "max_completion_tokens": 6000
       }
     },
     "meta-llama/llama-3.1-70b-instruct": {
@@ -8660,7 +8545,7 @@
         "internal_reasoning": null,
         "prompt": "0.000004",
         "request": null,
-        "web_search": null
+        "web_search": "0.0025"
       },
       "pricing_schedule": null,
       "supported_parameters": [
@@ -8680,7 +8565,7 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 943718
       }
     },
@@ -17594,7 +17479,6 @@
         "temperature",
         "tool_choice",
         "tools",
-        "top_a",
         "top_k",
         "top_logprobs",
         "top_p",
@@ -17663,7 +17547,6 @@
         "temperature",
         "tool_choice",
         "tools",
-        "top_a",
         "top_k",
         "top_logprobs",
         "top_p",
@@ -17884,7 +17767,6 @@
         "temperature",
         "tool_choice",
         "tools",
-        "top_a",
         "top_k",
         "top_logprobs",
         "top_p",
@@ -22171,12 +22053,12 @@
       "id": "tencent/hy3",
       "name": "Tencent: Hy3",
       "pricing": {
-        "completion": "0.00000033",
+        "completion": "0.000000528",
         "image": null,
-        "input_cache_read": "0.000000020625",
+        "input_cache_read": "0.000000033",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000825",
+        "prompt": "0.000000132",
         "request": null,
         "web_search": null
       },
@@ -22271,12 +22153,12 @@
       "id": "tencent/hy4",
       "name": "Tencent: Hy4",
       "pricing": {
-        "completion": "0.0000012505",
+        "completion": "0.000002501",
         "image": null,
-        "input_cache_read": "0.000000021",
+        "input_cache_read": "0.000000042",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000417",
+        "prompt": "0.000000834",
         "request": null,
         "web_search": null
       },
@@ -22307,7 +22189,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 943718
       }
     },
     "tencent/hy4-flash": {
@@ -22391,12 +22273,12 @@
       "id": "tencent/hy4-preview",
       "name": "Tencent: Hy4 preview",
       "pricing": {
-        "completion": "0.0000022509",
+        "completion": "0.000002501",
         "image": null,
-        "input_cache_read": "0.0000000378",
+        "input_cache_read": "0.000000042",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000007506",
+        "prompt": "0.000000834",
         "request": null,
         "web_search": null
       },
@@ -23064,7 +22946,6 @@
         "temperature",
         "tool_choice",
         "tools",
-        "top_a",
         "top_k",
         "top_logprobs",
         "top_p",
@@ -23074,61 +22955,6 @@
         "context_length": null,
         "is_moderated": false,
         "max_completion_tokens": 128000
-      }
-    },
-    "undi95/remm-slerp-l2-13b": {
-      "architecture": {
-        "input_modalities": [
-          "text"
-        ],
-        "instruct_type": "alpaca",
-        "modality": "text->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Llama2"
-      },
-      "canonical_slug": "undi95/remm-slerp-l2-13b",
-      "context_length": 6144,
-      "created": 1689984000,
-      "default_parameters": {},
-      "description": "A recreation trial of the original MythoMax-L2-B13 but with updated models. #merge",
-      "expiration_date": null,
-      "id": "undi95/remm-slerp-l2-13b",
-      "name": "ReMM SLERP 13B",
-      "pricing": {
-        "completion": "0.0000005",
-        "image": null,
-        "input_cache_read": "0.0000002",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.0000003",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "logit_bias",
-        "logprobs",
-        "max_tokens",
-        "min_p",
-        "presence_penalty",
-        "repetition_penalty",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "top_a",
-        "top_k",
-        "top_logprobs",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 6144,
-        "is_moderated": false,
-        "max_completion_tokens": 5529
       }
     },
     "upstage/solar-mini-4-5": {
@@ -24439,7 +24265,6 @@
         "temperature",
         "tool_choice",
         "tools",
-        "top_a",
         "top_k",
         "top_p"
       ],
