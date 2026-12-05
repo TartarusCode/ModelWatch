@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:01:41.169373Z",
+  "generated_at": "2026-12-05T21:31:42.068029Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -8545,7 +8545,7 @@
         "internal_reasoning": null,
         "prompt": "0.000004",
         "request": null,
-        "web_search": "0.0025"
+        "web_search": null
       },
       "pricing_schedule": null,
       "supported_parameters": [
@@ -8565,7 +8565,7 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": true,
+        "is_moderated": false,
         "max_completion_tokens": 943718
       }
     },
@@ -21779,12 +21779,12 @@
       "id": "tencent/hy4",
       "name": "Tencent: Hy4",
       "pricing": {
-        "completion": "0.0000012505",
+        "completion": "0.000002501",
         "image": null,
-        "input_cache_read": "0.000000021",
+        "input_cache_read": "0.000000042",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000417",
+        "prompt": "0.000000834",
         "request": null,
         "web_search": null
       },
@@ -21815,7 +21815,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 943718
       }
     },
     "tencent/hy4-flash": {
