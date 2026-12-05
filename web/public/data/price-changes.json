@@ -1089,23 +1089,6 @@
       "tier": null
     },
     {
-      "delta_per_million_usd": "-0.063000",
-      "detected_at": "2026-12-02T01:01:58.280298Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.250000",
-      "field": "completion",
-      "model_id": "openai/gpt-oss-120b",
-      "new_per_million_usd": "0.187000",
-      "old_per_million_usd": "0.250000",
-      "pct_change": -0.252,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
       "delta_per_million_usd": "0.060000",
       "detected_at": "2026-12-01T04:31:41.087979Z",
       "direction": "hike",
@@ -23370,11 +23353,11 @@
       "new_per_million_usd": "0.187000",
       "old_per_million_usd": "0.250000",
       "pct_change": -0.252,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-05T00:01:47.081820Z",
+      "recovered_per_million_usd": "0.360000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -23752,8 +23735,26 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-04T23:31:34.537488Z",
-  "recovered_changes": [],
+  "generated_at": "2026-12-05T00:01:52.910567Z",
+  "recovered_changes": [
+    {
+      "delta_per_million_usd": "-0.063000",
+      "detected_at": "2026-12-02T01:01:58.280298Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.250000",
+      "field": "completion",
+      "model_id": "openai/gpt-oss-120b",
+      "new_per_million_usd": "0.187000",
+      "old_per_million_usd": "0.250000",
+      "pct_change": -0.252,
+      "recovered_at": "2026-12-05T00:01:47.081820Z",
+      "recovered_per_million_usd": "0.360000",
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "recovered",
+      "tier": null
+    }
+  ],
   "settled_changes": [
     {
       "delta_per_million_usd": "-0.300000",
