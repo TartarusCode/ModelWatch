@@ -22269,9 +22269,94 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.417000",
+      "detected_at": "2026-12-05T01:01:53.047313Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.417000",
+      "field": "prompt",
+      "model_id": "tencent/hy4",
+      "new_per_million_usd": "0.834000",
+      "old_per_million_usd": "0.417000",
+      "pct_change": 1.0,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "1.250500",
+      "detected_at": "2026-12-05T01:01:53.047313Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "1.250500",
+      "field": "completion",
+      "model_id": "tencent/hy4",
+      "new_per_million_usd": "2.501000",
+      "old_per_million_usd": "1.250500",
+      "pct_change": 1.0,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-7500.000000",
+      "detected_at": "2026-12-05T01:01:53.047313Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "10000.000000",
+      "field": "web_search",
+      "model_id": "meta/muse-wonder",
+      "new_per_million_usd": "2500.000000",
+      "old_per_million_usd": "10000.000000",
+      "pct_change": -0.75,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.220000",
+      "detected_at": "2026-12-05T01:01:53.047313Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.300000",
+      "field": "prompt",
+      "model_id": "gryphe/mythomax-l2-13b",
+      "new_per_million_usd": "0.080000",
+      "old_per_million_usd": "0.300000",
+      "pct_change": -0.7333333333333333,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.390000",
+      "detected_at": "2026-12-05T01:01:53.047313Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.500000",
+      "field": "completion",
+      "model_id": "gryphe/mythomax-l2-13b",
+      "new_per_million_usd": "0.110000",
+      "old_per_million_usd": "0.500000",
+      "pct_change": -0.78,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-05T00:31:52.399653Z",
+  "generated_at": "2026-12-05T01:01:56.722115Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -25859,7 +25944,7 @@
     },
     "deepseek/deepseek-v4-pro": {
       "completion": {
-        "anchor": "1.5075000000",
+        "anchor": "1.5216000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -29547,15 +29632,15 @@
     },
     "gryphe/mythomax-l2-13b": {
       "completion": {
-        "anchor": "0.5000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.11000000",
+        "confirmed_at": "2026-12-05T01:01:53.047313Z",
+        "confirmed_price": "0.11000000",
         "direction": "cut",
         "episode_start_price": "0.5000000",
-        "pending_builds": 1,
-        "pending_price": "0.11000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.2000000",
@@ -29569,15 +29654,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.3000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.08000000",
+        "confirmed_at": "2026-12-05T01:01:53.047313Z",
+        "confirmed_price": "0.08000000",
         "direction": "cut",
         "episode_start_price": "0.3000000",
-        "pending_builds": 1,
-        "pending_price": "0.08000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "ibm-granite/granite-4.0-h-micro": {
@@ -31402,15 +31487,15 @@
         "status": "idle"
       },
       "web_search": {
-        "anchor": "10000.00",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "2500.0000",
+        "confirmed_at": "2026-12-05T01:01:53.047313Z",
+        "confirmed_price": "2500.0000",
         "direction": "cut",
         "episode_start_price": "10000.00",
-        "pending_builds": 1,
-        "pending_price": "2500.0000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "microsoft/phi-4": {
@@ -41397,7 +41482,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.875000000",
+        "anchor": "0.9000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41419,7 +41504,7 @@
         "status": "confirmed"
       },
       "prompt": {
-        "anchor": "0.117000000",
+        "anchor": "0.12000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43022,15 +43107,15 @@
     },
     "tencent/hy4": {
       "completion": {
-        "anchor": "1.2505000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "2.501000000",
+        "confirmed_at": "2026-12-05T01:01:53.047313Z",
+        "confirmed_price": "2.501000000",
         "direction": "hike",
         "episode_start_price": "1.2505000000",
-        "pending_builds": 1,
-        "pending_price": "2.501000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.042000000",
@@ -43044,15 +43129,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.417000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.834000000",
+        "confirmed_at": "2026-12-05T01:01:53.047313Z",
+        "confirmed_price": "0.834000000",
         "direction": "hike",
         "episode_start_price": "0.417000000",
-        "pending_builds": 1,
-        "pending_price": "0.834000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "tencent/hy4-flash": {
