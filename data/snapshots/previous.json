@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:02:03.756580Z",
+  "generated_at": "2026-12-05T20:31:59.632071Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -19201,12 +19201,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000122",
+        "completion": "0.000000124",
         "image": null,
-        "input_cache_read": "0.000000075",
+        "input_cache_read": "0.000000076",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000083",
+        "prompt": "0.000000084",
         "request": null,
         "web_search": null
       },
@@ -19510,12 +19510,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.000000794",
+        "completion": "0.000000755",
         "image": null,
-        "input_cache_read": "0.000000095",
+        "input_cache_read": "0.000000091",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000106",
+        "prompt": "0.000000101",
         "request": null,
         "web_search": null
       },
@@ -21779,12 +21779,12 @@
       "id": "tencent/hy4",
       "name": "Tencent: Hy4",
       "pricing": {
-        "completion": "0.000002501",
+        "completion": "0.0000012505",
         "image": null,
-        "input_cache_read": "0.000000042",
+        "input_cache_read": "0.000000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000834",
+        "prompt": "0.000000417",
         "request": null,
         "web_search": null
       },
@@ -21815,7 +21815,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 65536
       }
     },
     "tencent/hy4-flash": {
