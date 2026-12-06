@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:01:48.340857Z",
+  "generated_at": "2026-12-06T00:31:40.620442Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3042,12 +3042,12 @@
       "id": "deepseek/deepseek-chat",
       "name": "DeepSeek: DeepSeek V3",
       "pricing": {
-        "completion": "0.0000010287",
+        "completion": "0.00000089",
         "image": null,
         "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000002574",
+        "prompt": "0.00000032",
         "request": null,
         "web_search": null
       },
@@ -3070,9 +3070,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 128000,
+        "context_length": 163840,
         "is_moderated": false,
-        "max_completion_tokens": 16000
+        "max_completion_tokens": 16384
       }
     },
     "deepseek/deepseek-chat-v3-0324": {
@@ -3325,12 +3325,12 @@
       "id": "deepseek/deepseek-v3.2",
       "name": "DeepSeek: DeepSeek V3.2",
       "pricing": {
-        "completion": "0.00000042",
+        "completion": "0.0000008",
         "image": null,
-        "input_cache_read": "0.000000028",
+        "input_cache_read": "0.00000014",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000028",
+        "prompt": "0.000000259",
         "request": null,
         "web_search": null
       },
@@ -3355,9 +3355,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 131072,
+        "context_length": 163840,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 147456
       }
     },
     "deepseek/deepseek-v3.2-exp": {
@@ -3496,12 +3496,12 @@
       "id": "deepseek/deepseek-v4-flash-0731",
       "name": "DeepSeek: DeepSeek V4 Flash 0731",
       "pricing": {
-        "completion": "0.00000027",
+        "completion": "0.00000018",
         "image": null,
-        "input_cache_read": "0.000000035",
+        "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000458",
+        "prompt": "0.00000006",
         "request": null,
         "web_search": null
       },
@@ -3532,7 +3532,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 384000
       }
     },
     "deepseek/deepseek-v4-flash-0731:batch": {
@@ -8545,7 +8545,7 @@
         "internal_reasoning": null,
         "prompt": "0.000004",
         "request": null,
-        "web_search": null
+        "web_search": "0.0025"
       },
       "pricing_schedule": null,
       "supported_parameters": [
@@ -8565,7 +8565,7 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 943718
       }
     },
@@ -21679,12 +21679,12 @@
       "id": "tencent/hy3",
       "name": "Tencent: Hy3",
       "pricing": {
-        "completion": "0.00000033",
+        "completion": "0.000000528",
         "image": null,
-        "input_cache_read": "0.000000020625",
+        "input_cache_read": "0.000000033",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000825",
+        "prompt": "0.000000132",
         "request": null,
         "web_search": null
       },
@@ -21899,12 +21899,12 @@
       "id": "tencent/hy4-preview",
       "name": "Tencent: Hy4 preview",
       "pricing": {
-        "completion": "0.0000022509",
+        "completion": "0.000002501",
         "image": null,
-        "input_cache_read": "0.0000000378",
+        "input_cache_read": "0.000000042",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000007506",
+        "prompt": "0.000000834",
         "request": null,
         "web_search": null
       },
