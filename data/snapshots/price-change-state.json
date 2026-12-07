@@ -21007,9 +21007,9 @@
       "pct_change": 1.0,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-07T17:31:40.994317Z",
+      "settled_per_million_usd": "0.281000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -22662,7 +22662,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-07T17:01:42.194892Z",
+  "generated_at": "2026-12-07T17:31:43.349747Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -26421,7 +26421,7 @@
     },
     "deepseek/deepseek-v4-pro": {
       "completion": {
-        "anchor": "1.564000000",
+        "anchor": "1.5851000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -26432,7 +26432,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.2000000",
+        "anchor": "0.21000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -26467,7 +26467,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.14000000",
+        "anchor": "0.13000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -26478,7 +26478,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.1401000000",
+        "anchor": "0.1259000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43712,14 +43712,14 @@
     "tencent/hy4-flash": {
       "completion": {
         "anchor": "0.281000000",
-        "confirmed_at": "2026-11-30T17:01:46.471403Z",
-        "confirmed_price": "0.281000000",
-        "direction": "hike",
-        "episode_start_price": "0.1405000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.003000000",
