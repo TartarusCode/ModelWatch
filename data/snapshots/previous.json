@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:01:42.038619Z",
+  "generated_at": "2026-12-07T22:31:46.603344Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3677,12 +3677,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015851",
+        "completion": "0.0000015075",
         "image": null,
         "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000063558",
+        "prompt": "0.0000006153",
         "request": null,
         "web_search": null
       },
@@ -17335,6 +17335,7 @@
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
+        "logit_bias",
         "logprobs",
         "max_completion_tokens",
         "max_tokens",
@@ -17509,6 +17510,7 @@
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
+        "logit_bias",
         "logprobs",
         "max_tokens",
         "min_p",
@@ -17568,6 +17570,7 @@
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
+        "logit_bias",
         "logprobs",
         "max_tokens",
         "min_p",
@@ -19631,12 +19634,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.000000835",
+        "completion": "0.0000009",
         "image": null,
-        "input_cache_read": "0.0000001",
+        "input_cache_read": "0.000000108",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000111",
+        "prompt": "0.00000012",
         "request": null,
         "web_search": null
       },
