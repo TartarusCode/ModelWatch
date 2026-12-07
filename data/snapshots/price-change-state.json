@@ -22662,7 +22662,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-07T18:31:57.272188Z",
+  "generated_at": "2026-12-07T19:01:45.727038Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -34242,7 +34242,7 @@
     },
     "nvidia/nemotron-3-ultra-550b-a55b": {
       "completion": {
-        "anchor": "2.15000000",
+        "anchor": "2.000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -34267,12 +34267,12 @@
         "anchor": "0.5000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.5000000",
+        "pending_builds": 1,
+        "pending_price": "0.25000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "nvidia/nemotron-3-ultra-550b-a55b:batch": {
@@ -41874,7 +41874,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.122000000",
+        "anchor": "0.125000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41885,7 +41885,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.075000000",
+        "anchor": "0.0765000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41896,7 +41896,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.083000000",
+        "anchor": "0.085000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42073,7 +42073,7 @@
         "status": "confirmed"
       },
       "prompt": {
-        "anchor": "0.111000000",
+        "anchor": "0.117000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
