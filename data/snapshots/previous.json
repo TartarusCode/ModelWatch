@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T03:01:38.699066Z",
+  "generated_at": "2026-12-07T03:31:56.014639Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -21908,65 +21908,14 @@
         "request": null,
         "web_search": null
       },
-      "pricing_schedule": {
-        "minimum": {
-          "completion": "0.0000022509",
-          "input_cache_read": "0.0000000378",
-          "prompt": "0.0000007506"
-        },
-        "rates": {
-          "completion": [
-            "0.0000022509",
-            "0.000002501"
-          ],
-          "input_cache_read": [
-            "0.0000000378",
-            "0.000000042"
-          ],
-          "prompt": [
-            "0.0000007506",
-            "0.000000834"
-          ]
-        },
-        "standard": {
-          "completion": "0.000002501",
-          "input_cache_read": "0.000000042",
-          "prompt": "0.000000834"
-        },
-        "windows": [
-          {
-            "label": "Every day 00:00–16:00 UTC",
-            "rates": {
-              "completion": "0.000002501",
-              "input_cache_read": "0.000000042",
-              "prompt": "0.000000834"
-            },
-            "utc_days": null,
-            "utc_end": 1600,
-            "utc_start": 0
-          },
-          {
-            "label": "Every day 16:00–24:00 UTC",
-            "rates": {
-              "completion": "0.0000022509",
-              "input_cache_read": "0.0000000378",
-              "prompt": "0.0000007506"
-            },
-            "utc_days": null,
-            "utc_end": 0,
-            "utc_start": 1600
-          }
-        ]
-      },
+      "pricing_schedule": null,
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
-        "max_completion_tokens",
         "max_tokens",
         "reasoning",
         "reasoning_effort",
         "response_format",
-        "stop",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -21977,7 +21926,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 64000
+        "max_completion_tokens": 262144
       }
     },
     "thedrummer/cydonia-24b-v4.1": {
