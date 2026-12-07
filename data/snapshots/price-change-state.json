@@ -22660,9 +22660,26 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.250000",
+      "detected_at": "2026-12-07T19:34:24.152340Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.500000",
+      "field": "prompt",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "new_per_million_usd": "0.250000",
+      "old_per_million_usd": "0.500000",
+      "pct_change": -0.5,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-07T19:01:45.727038Z",
+  "generated_at": "2026-12-07T19:34:26.840749Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -26421,7 +26438,7 @@
     },
     "deepseek/deepseek-v4-pro": {
       "completion": {
-        "anchor": "1.5146000000",
+        "anchor": "1.5357000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30026,7 +30043,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.045000000",
+        "anchor": "0.03825000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30037,7 +30054,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.09000000",
+        "anchor": "0.0765000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -34264,15 +34281,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.5000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.25000000",
+        "confirmed_at": "2026-12-07T19:34:24.152340Z",
+        "confirmed_price": "0.25000000",
         "direction": "cut",
         "episode_start_price": "0.5000000",
-        "pending_builds": 1,
-        "pending_price": "0.25000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "nvidia/nemotron-3-ultra-550b-a55b:batch": {
@@ -42073,7 +42090,7 @@
         "status": "confirmed"
       },
       "prompt": {
-        "anchor": "0.117000000",
+        "anchor": "0.111000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
