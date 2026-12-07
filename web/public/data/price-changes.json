@@ -24058,7 +24058,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-07T06:01:49.780494Z",
+  "generated_at": "2026-12-07T06:31:55.151269Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "1.000000",
@@ -24147,40 +24147,6 @@
     }
   ],
   "settled_changes": [
-    {
-      "delta_per_million_usd": "0.100000",
-      "detected_at": "2026-11-29T06:01:45.007944Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.500000",
-      "field": "prompt",
-      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
-      "new_per_million_usd": "0.600000",
-      "old_per_million_usd": "0.500000",
-      "pct_change": 0.2,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-06T06:31:38.248039Z",
-      "settled_per_million_usd": "0.500000",
-      "status": "settled",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "0.250000",
-      "detected_at": "2026-11-29T06:01:45.007944Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "2.150000",
-      "field": "completion",
-      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
-      "new_per_million_usd": "2.400000",
-      "old_per_million_usd": "2.150000",
-      "pct_change": 0.11627906976744186,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-06T06:31:38.248039Z",
-      "settled_per_million_usd": "2.150000",
-      "status": "settled",
-      "tier": null
-    },
     {
       "delta_per_million_usd": "-0.200000",
       "detected_at": "2026-11-30T01:01:30.332854Z",
