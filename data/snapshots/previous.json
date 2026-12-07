@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:01:55.977316Z",
+  "generated_at": "2026-12-07T21:32:06.961727Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3677,12 +3677,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015639",
+        "completion": "0.0000015851",
         "image": null,
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000065586",
+        "prompt": "0.00000064572",
         "request": null,
         "web_search": null
       },
@@ -9165,7 +9165,7 @@
         "temperature": 0.3
       },
       "description": "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation.\n\n[Blog Post](https://mistral.ai/news/codestral-25-08)",
-      "expiration_date": null,
+      "expiration_date": "2026-12-31",
       "id": "mistralai/codestral-2508",
       "name": "Mistral: Codestral 2508",
       "pricing": {
@@ -9219,7 +9219,7 @@
         "temperature": 0.3
       },
       "description": "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation.\n\n[Blog Post](https://mistral.ai/news/codestral-25-08)",
-      "expiration_date": null,
+      "expiration_date": "2026-12-31",
       "id": "mistralai/codestral-2508:batch",
       "name": "Mistral: Codestral 2508 (batch)",
       "pricing": {
@@ -9667,7 +9667,7 @@
         "top_p": null
       },
       "description": "Mistral Medium 3.5 is a dense 128B instruction-following model from Mistral AI. It supports text and image inputs with text output, and is designed for agentic workflows, coding, and complex...",
-      "expiration_date": "2027-01-31",
+      "expiration_date": null,
       "id": "mistralai/mistral-medium-3-5",
       "name": "Mistral: Mistral Medium 3.5",
       "pricing": {
@@ -9729,7 +9729,7 @@
         "top_p": null
       },
       "description": "Mistral Medium 3.5 is a dense 128B instruction-following model from Mistral AI. It supports text and image inputs with text output, and is designed for agentic workflows, coding, and complex...",
-      "expiration_date": "2027-01-31",
+      "expiration_date": null,
       "id": "mistralai/mistral-medium-3-5:batch",
       "name": "Mistral: Mistral Medium 3.5 (batch)",
       "pricing": {
@@ -19322,12 +19322,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000122",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000075",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000083",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
@@ -19631,12 +19631,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.000000878",
+        "completion": "0.000000835",
         "image": null,
-        "input_cache_read": "0.000000105",
+        "input_cache_read": "0.0000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000117",
+        "prompt": "0.000000111",
         "request": null,
         "web_search": null
       },

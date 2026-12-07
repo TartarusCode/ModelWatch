@@ -22728,9 +22728,43 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.141000",
+      "detected_at": "2026-12-07T21:31:59.313208Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.240000",
+      "field": "completion",
+      "model_id": "thinkingmachines/inkling-2-mini",
+      "new_per_million_usd": "0.099000",
+      "old_per_million_usd": "0.240000",
+      "pct_change": -0.5875,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.061650",
+      "detected_at": "2026-12-07T21:31:59.313208Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.225000",
+      "field": "completion",
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "new_per_million_usd": "0.163350",
+      "old_per_million_usd": "0.225000",
+      "pct_change": -0.274,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-07T21:01:55.977316Z",
+  "generated_at": "2026-12-07T21:32:06.961727Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -26489,7 +26523,7 @@
     },
     "deepseek/deepseek-v4-pro": {
       "completion": {
-        "anchor": "1.5639000000",
+        "anchor": "1.5851000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30083,15 +30117,15 @@
     },
     "google/gemma-4-26b-a4b-it": {
       "completion": {
-        "anchor": "0.225000000",
-        "confirmed_at": "2026-12-04T20:01:53.250251Z",
-        "confirmed_price": "0.225000000",
+        "anchor": "0.16335000000",
+        "confirmed_at": "2026-12-07T21:31:59.313208Z",
+        "confirmed_price": "0.16335000000",
         "direction": "cut",
         "episode_start_price": "0.225000000",
-        "pending_builds": 1,
-        "pending_price": "0.16335000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.0125000000",
@@ -41942,7 +41976,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.122000000",
+        "anchor": "0.125000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41953,7 +41987,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.075000000",
+        "anchor": "0.0765000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -41964,7 +41998,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.083000000",
+        "anchor": "0.085000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42141,7 +42175,7 @@
         "status": "confirmed"
       },
       "prompt": {
-        "anchor": "0.117000000",
+        "anchor": "0.111000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44002,15 +44036,15 @@
     },
     "thinkingmachines/inkling-2-mini": {
       "completion": {
-        "anchor": "0.24000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.099000000",
+        "confirmed_at": "2026-12-07T21:31:59.313208Z",
+        "confirmed_price": "0.099000000",
         "direction": "cut",
         "episode_start_price": "0.24000000",
-        "pending_builds": 1,
-        "pending_price": "0.099000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.01176000000",
