@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T13:01:47.619231Z",
+  "generated_at": "2026-12-08T13:32:14.389981Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3688,7 +3688,7 @@
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000089",
+        "prompt": "0.00000087894",
         "request": null,
         "web_search": null
       },
@@ -3746,10 +3746,10 @@
       "pricing": {
         "completion": "0.0000044",
         "image": null,
-        "input_cache_read": "0.0000003",
+        "input_cache_read": "0.00000024",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000003",
+        "prompt": "0.0000002423",
         "request": null,
         "web_search": null
       },
@@ -3809,7 +3809,7 @@
         "input_cache_read": "0.000000018",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000503",
+        "prompt": "0.00000005",
         "request": null,
         "web_search": null
       },
@@ -6614,12 +6614,12 @@
       "id": "google/gemma-3-4b-it",
       "name": "Google: Gemma 3 4B",
       "pricing": {
-        "completion": "0.0000001",
+        "completion": "0.00000005",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000005",
+        "prompt": "0.00000004",
         "request": null,
         "web_search": null
       },
@@ -6644,7 +6644,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 16384
+        "max_completion_tokens": 117964
       }
     },
     "google/gemma-4-26b-a4b-it": {
@@ -6951,69 +6951,6 @@
         "context_length": 262144,
         "is_moderated": false,
         "max_completion_tokens": 32768
-      }
-    },
-    "google/gemma-4-31b-it:tee": {
-      "architecture": {
-        "input_modalities": [
-          "image",
-          "text",
-          "video"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+video->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Gemma"
-      },
-      "canonical_slug": "google/gemma-4-31b-it-20260402",
-      "context_length": 131072,
-      "created": 1775148486,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": 1,
-        "top_k": 64,
-        "top_p": 0.95
-      },
-      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
-      "expiration_date": null,
-      "id": "google/gemma-4-31b-it:tee",
-      "name": "Google: Gemma 4 31B (TEE)",
-      "pricing": {
-        "completion": "0.000000296",
-        "image": null,
-        "input_cache_read": "0.0000000096",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000000096",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "include_reasoning",
-        "max_tokens",
-        "presence_penalty",
-        "reasoning",
-        "repetition_penalty",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "tool_choice",
-        "tools",
-        "top_k",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 131072,
-        "is_moderated": false,
-        "max_completion_tokens": 65536
       }
     },
     "google/lyria-3-clip-preview": {

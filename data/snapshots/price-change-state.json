@@ -22832,7 +22832,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-08T13:01:47.619231Z",
+  "generated_at": "2026-12-08T13:32:14.389981Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -26637,7 +26637,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.3000000",
+        "anchor": "0.24000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -26648,7 +26648,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.3000000",
+        "anchor": "0.2423000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -26718,7 +26718,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.0503000000",
+        "anchor": "0.05000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30129,12 +30129,12 @@
         "anchor": "0.1000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.1000000",
+        "pending_builds": 1,
+        "pending_price": "0.05000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
         "anchor": "0.02000000",
@@ -30148,7 +30148,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.05000000",
+        "anchor": "0.04000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
