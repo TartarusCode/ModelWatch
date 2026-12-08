@@ -21041,9 +21041,9 @@
       "pct_change": 1.0,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-08T04:01:54.666555Z",
+      "settled_per_million_usd": "0.050000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -22764,7 +22764,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-08T03:31:45.552807Z",
+  "generated_at": "2026-12-08T04:01:58.498054Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -30058,15 +30058,15 @@
     },
     "google/gemma-3-4b-it": {
       "completion": {
-        "anchor": "0.1000000",
-        "confirmed_at": "2026-12-01T04:01:46.759343Z",
-        "confirmed_price": "0.1000000",
-        "direction": "hike",
-        "episode_start_price": "0.05000000",
+        "anchor": "0.05000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.02000000",
