@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T12:01:45.273050Z",
+  "generated_at": "2026-12-08T12:32:05.352334Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -340,6 +340,62 @@
       "top_provider": {
         "context_length": 1048568,
         "is_moderated": true,
+        "max_completion_tokens": 131072
+      }
+    },
+    "amazon/ergo-1.0:tee": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "amazon/ergo-1.0-20261201",
+      "context_length": 1048576,
+      "created": 1796147413,
+      "default_parameters": {},
+      "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
+      "expiration_date": null,
+      "id": "amazon/ergo-1.0:tee",
+      "name": "Amazon Ergo (TEE)",
+      "pricing": {
+        "completion": "0.000002385",
+        "image": null,
+        "input_cache_read": "0.0000000270045",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.000000765",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "reasoning",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1048576,
+        "is_moderated": false,
         "max_completion_tokens": 131072
       }
     },
@@ -19439,12 +19495,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000122",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000075",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000083",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
