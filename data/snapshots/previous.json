@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:02:03.698148Z",
+  "generated_at": "2026-12-08T08:31:44.706304Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -6558,12 +6558,12 @@
       "id": "google/gemma-3-4b-it",
       "name": "Google: Gemma 3 4B",
       "pricing": {
-        "completion": "0.00000005",
+        "completion": "0.0000001",
         "image": null,
-        "input_cache_read": "0.00000002",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000004",
+        "prompt": "0.00000005",
         "request": null,
         "web_search": null
       },
@@ -6588,7 +6588,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 117964
+        "max_completion_tokens": 16384
       }
     },
     "google/gemma-4-26b-a4b-it": {
@@ -19376,12 +19376,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000122",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000075",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000083",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
@@ -22133,7 +22133,7 @@
       "created": 1787897375,
       "default_parameters": {},
       "description": "Tencent: Hy4 preview is a mixture-of-experts model from Tencent, with 49B active parameters out of 770B total. It is designed for coding agents, complex tool-use workflows, and productivity tasks that...",
-      "expiration_date": null,
+      "expiration_date": "2026-12-09",
       "id": "tencent/hy4-preview",
       "name": "Tencent: Hy4 preview",
       "pricing": {
