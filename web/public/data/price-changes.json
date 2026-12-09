@@ -494,23 +494,6 @@
       "tier": null
     },
     {
-      "delta_per_million_usd": "-0.250000",
-      "detected_at": "2026-12-07T19:34:24.152340Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.500000",
-      "field": "prompt",
-      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
-      "new_per_million_usd": "0.250000",
-      "old_per_million_usd": "0.500000",
-      "pct_change": -0.5,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
       "delta_per_million_usd": "3.000000",
       "detected_at": "2026-12-07T01:01:30.697603Z",
       "direction": "hike",
@@ -23608,11 +23591,11 @@
       "new_per_million_usd": "0.250000",
       "old_per_million_usd": "0.500000",
       "pct_change": -0.5,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-09T02:01:39.872479Z",
+      "recovered_per_million_usd": "0.600000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -23939,8 +23922,25 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-09T01:31:29.011524Z",
+  "generated_at": "2026-12-09T02:01:44.047886Z",
   "recovered_changes": [
+    {
+      "delta_per_million_usd": "-0.250000",
+      "detected_at": "2026-12-07T19:34:24.152340Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.500000",
+      "field": "prompt",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "new_per_million_usd": "0.250000",
+      "old_per_million_usd": "0.500000",
+      "pct_change": -0.5,
+      "recovered_at": "2026-12-09T02:01:39.872479Z",
+      "recovered_per_million_usd": "0.600000",
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "recovered",
+      "tier": null
+    },
     {
       "delta_per_million_usd": "-0.550200",
       "detected_at": "2026-12-07T20:31:35.326727Z",
@@ -24062,23 +24062,6 @@
     }
   ],
   "settled_changes": [
-    {
-      "delta_per_million_usd": "0.290000",
-      "detected_at": "2026-12-01T01:01:42.050972Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.160000",
-      "field": "completion",
-      "model_id": "google/gemma-3-27b-it",
-      "new_per_million_usd": "0.450000",
-      "old_per_million_usd": "0.160000",
-      "pct_change": 1.8125,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-08T01:31:44.083553Z",
-      "settled_per_million_usd": "0.160000",
-      "status": "settled",
-      "tier": null
-    },
     {
       "delta_per_million_usd": "0.050000",
       "detected_at": "2026-12-01T04:01:46.759343Z",
