@@ -21976,9 +21976,9 @@
       "pct_change": 1.8508771929824561,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-09T23:01:43.363891Z",
+      "settled_per_million_usd": "0.060000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -22960,11 +22960,11 @@
       "new_per_million_usd": "2.200000",
       "old_per_million_usd": "2.000000",
       "pct_change": 0.1,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-09T23:01:43.363891Z",
+      "recovered_per_million_usd": "1.200000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -23238,9 +23238,60 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.300000",
+      "detected_at": "2026-12-09T23:01:43.363891Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.600000",
+      "field": "prompt",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "new_per_million_usd": "0.300000",
+      "old_per_million_usd": "0.600000",
+      "pct_change": -0.5,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.100000",
+      "detected_at": "2026-12-09T23:01:43.363891Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.200000",
+      "field": "prompt",
+      "model_id": "google/gemma-4-31b-it",
+      "new_per_million_usd": "0.100000",
+      "old_per_million_usd": "0.200000",
+      "pct_change": -0.5,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.060000",
+      "detected_at": "2026-12-09T23:01:43.363891Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.400000",
+      "field": "completion",
+      "model_id": "google/gemma-4-31b-it",
+      "new_per_million_usd": "0.340000",
+      "old_per_million_usd": "0.400000",
+      "pct_change": -0.15,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-09T22:31:46.653306Z",
+  "generated_at": "2026-12-09T23:01:47.666485Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -26951,15 +27002,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.13000000",
-        "confirmed_at": "2026-12-02T22:31:44.264268Z",
-        "confirmed_price": "0.13000000",
-        "direction": "hike",
-        "episode_start_price": "0.0456000000",
+        "anchor": "0.06000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "deepseek/deepseek-v4-flash-0731:batch": {
@@ -27080,7 +27131,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.21000000",
+        "anchor": "0.22000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30733,15 +30784,15 @@
     },
     "google/gemma-4-31b-it": {
       "completion": {
-        "anchor": "0.4000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.34000000",
+        "confirmed_at": "2026-12-09T23:01:43.363891Z",
+        "confirmed_price": "0.34000000",
         "direction": "cut",
         "episode_start_price": "0.4000000",
-        "pending_builds": 1,
-        "pending_price": "0.34000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.05000000",
@@ -30755,15 +30806,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.2000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.1000000",
+        "confirmed_at": "2026-12-09T23:01:43.363891Z",
+        "confirmed_price": "0.1000000",
         "direction": "cut",
         "episode_start_price": "0.2000000",
-        "pending_builds": 1,
-        "pending_price": "0.1000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "google/gemma-4-31b-it:batch": {
@@ -34960,15 +35011,15 @@
     },
     "nvidia/nemotron-3-ultra-550b-a55b": {
       "completion": {
-        "anchor": "2.2000000",
-        "confirmed_at": "2026-12-09T01:01:39.133332Z",
-        "confirmed_price": "2.2000000",
-        "direction": "hike",
-        "episode_start_price": "2.000000",
+        "anchor": "1.2000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 1,
-        "status": "confirmed"
+        "recovery_builds": 0,
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.06000000",
@@ -34982,15 +35033,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.6000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.3000000",
+        "confirmed_at": "2026-12-09T23:01:43.363891Z",
+        "confirmed_price": "0.3000000",
         "direction": "cut",
         "episode_start_price": "0.6000000",
-        "pending_builds": 1,
-        "pending_price": "0.3000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "nvidia/nemotron-3-ultra-550b-a55b:batch": {
@@ -42627,7 +42678,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.113000000",
+        "anchor": "0.119000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42638,7 +42689,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.069000000",
+        "anchor": "0.073000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42649,7 +42700,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.077000000",
+        "anchor": "0.081000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -46572,17 +46623,17 @@
     "z-ai/glm-5.3-flash": {
       "completion": {
         "anchor": "0.0815000000",
-        "confirmed_at": "2026-12-06T20:01:45.012190Z",
-        "confirmed_price": "0.0815000000",
-        "direction": "cut",
-        "episode_start_price": "0.0815000000",
-        "pending_builds": 1,
-        "pending_price": "0.0784000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.03000000",
+        "anchor": "0.02000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
