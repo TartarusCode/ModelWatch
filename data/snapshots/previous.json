@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T11:01:54.582585Z",
+  "generated_at": "2026-12-09T11:31:28.403759Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3749,7 +3749,7 @@
         "input_cache_read": "0.00000028",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000002787",
+        "prompt": "0.0000002765",
         "request": null,
         "web_search": null
       },
@@ -22484,57 +22484,6 @@
         "context_length": 1048576,
         "is_moderated": false,
         "max_completion_tokens": 65536
-      }
-    },
-    "tencent/hy4-preview": {
-      "architecture": {
-        "input_modalities": [
-          "text"
-        ],
-        "instruct_type": null,
-        "modality": "text->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Other"
-      },
-      "canonical_slug": "tencent/hy4-preview-20260827",
-      "context_length": 1048576,
-      "created": 1787897375,
-      "default_parameters": {},
-      "description": "Tencent: Hy4 preview is a mixture-of-experts model from Tencent, with 49B active parameters out of 770B total. It is designed for coding agents, complex tool-use workflows, and productivity tasks that...",
-      "expiration_date": "2026-12-09",
-      "id": "tencent/hy4-preview",
-      "name": "Tencent: Hy4 preview",
-      "pricing": {
-        "completion": "0.000002501",
-        "image": null,
-        "input_cache_read": "0.000000042",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000000834",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "structured_outputs",
-        "temperature",
-        "tool_choice",
-        "tools",
-        "top_k",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 1048576,
-        "is_moderated": false,
-        "max_completion_tokens": 262144
       }
     },
     "thedrummer/cydonia-24b-v4.1": {
