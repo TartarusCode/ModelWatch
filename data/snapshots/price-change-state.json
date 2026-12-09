@@ -23053,7 +23053,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-09T04:01:50.013697Z",
+  "generated_at": "2026-12-09T04:31:52.917538Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -43200,15 +43200,15 @@
         "anchor": "0.36000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.36000000",
+        "pending_builds": 1,
+        "pending_price": "0.144000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
-        "anchor": "0.003000000",
+        "anchor": "0.0012000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43219,7 +43219,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.06000000",
+        "anchor": "0.024000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,

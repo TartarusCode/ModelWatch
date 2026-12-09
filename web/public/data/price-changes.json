@@ -24024,7 +24024,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-09T04:01:50.013697Z",
+  "generated_at": "2026-12-09T04:31:52.917538Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "-0.250000",
@@ -24164,74 +24164,6 @@
     }
   ],
   "settled_changes": [
-    {
-      "delta_per_million_usd": "0.050000",
-      "detected_at": "2026-12-01T04:01:46.759343Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.050000",
-      "field": "completion",
-      "model_id": "google/gemma-3-4b-it",
-      "new_per_million_usd": "0.100000",
-      "old_per_million_usd": "0.050000",
-      "pct_change": 1.0,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-08T04:01:54.666555Z",
-      "settled_per_million_usd": "0.050000",
-      "status": "settled",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "0.095000",
-      "detected_at": "2026-12-01T04:31:41.087979Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.075000",
-      "field": "prompt",
-      "model_id": "openai/gpt-oss-safeguard-20b",
-      "new_per_million_usd": "0.170000",
-      "old_per_million_usd": "0.075000",
-      "pct_change": 1.2666666666666666,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-08T04:31:50.551686Z",
-      "settled_per_million_usd": "0.170000",
-      "status": "settled",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "0.060000",
-      "detected_at": "2026-12-01T04:31:41.087979Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.300000",
-      "field": "completion",
-      "model_id": "openai/gpt-oss-safeguard-20b",
-      "new_per_million_usd": "0.360000",
-      "old_per_million_usd": "0.300000",
-      "pct_change": 0.2,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-08T04:31:50.551686Z",
-      "settled_per_million_usd": "0.360000",
-      "status": "settled",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "0.052500",
-      "detected_at": "2026-12-01T04:31:41.087979Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.037500",
-      "field": "input_cache_read",
-      "model_id": "openai/gpt-oss-safeguard-20b",
-      "new_per_million_usd": "0.090000",
-      "old_per_million_usd": "0.037500",
-      "pct_change": 1.4,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-08T04:31:50.551686Z",
-      "settled_per_million_usd": "0.090000",
-      "status": "settled",
-      "tier": null
-    },
     {
       "delta_per_million_usd": "2.000000",
       "detected_at": "2026-12-01T14:01:43.165759Z",
