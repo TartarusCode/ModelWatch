@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T02:01:44.047886Z",
+  "generated_at": "2026-12-09T02:32:01.566709Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -6847,7 +6847,7 @@
       "pricing": {
         "completion": "0.000000159",
         "image": null,
-        "input_cache_read": "0.00000000433",
+        "input_cache_read": "0.000000011691",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.0000000433",
@@ -19917,7 +19917,7 @@
       "pricing": {
         "completion": "0.00000243",
         "image": null,
-        "input_cache_read": "0.0000000249",
+        "input_cache_read": "0.00000009462",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.000000249",
@@ -19984,7 +19984,7 @@
       "pricing": {
         "completion": "0.00000243",
         "image": null,
-        "input_cache_read": "0.0000000249",
+        "input_cache_read": "0.00000009462",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.000000249",
@@ -22849,7 +22849,7 @@
       "pricing": {
         "completion": "0.0000000965",
         "image": null,
-        "input_cache_read": "0.00000000241",
+        "input_cache_read": "0.000000006989",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.0000000241",
@@ -24779,12 +24779,12 @@
       "id": "z-ai/glm-5.1:tee",
       "name": "Z.ai: GLM 5.1 (TEE)",
       "pricing": {
-        "completion": "0.00000275",
+        "completion": "0.00000295",
         "image": null,
-        "input_cache_read": "0.000000085",
+        "input_cache_read": "0.000000141",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000085",
+        "prompt": "0.00000094",
         "request": null,
         "web_search": null
       },
@@ -24970,12 +24970,12 @@
       "id": "z-ai/glm-5.3-flash",
       "name": "Z.ai: GLM 5.3 Flash",
       "pricing": {
-        "completion": "0.00000034",
+        "completion": "0.000000184",
         "image": null,
-        "input_cache_read": "0.00000002",
+        "input_cache_read": "0.000000041",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000105",
+        "prompt": "0.000000042",
         "request": null,
         "web_search": null
       },
@@ -25005,8 +25005,8 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": true,
-        "max_completion_tokens": 131072
+        "is_moderated": false,
+        "max_completion_tokens": 943718
       }
     },
     "z-ai/glm-5.3-flash:batch": {
