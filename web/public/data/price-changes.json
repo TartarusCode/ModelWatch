@@ -1021,23 +1021,6 @@
       "tier": null
     },
     {
-      "delta_per_million_usd": "-0.418500",
-      "detected_at": "2026-12-06T20:01:45.012190Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.500000",
-      "field": "completion",
-      "model_id": "z-ai/glm-5.3-flash",
-      "new_per_million_usd": "0.081500",
-      "old_per_million_usd": "0.500000",
-      "pct_change": -0.837,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
       "delta_per_million_usd": "-0.114400",
       "detected_at": "2026-12-06T20:01:45.012190Z",
       "direction": "cut",
@@ -23540,11 +23523,11 @@
       "new_per_million_usd": "0.081500",
       "old_per_million_usd": "0.500000",
       "pct_change": -0.837,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-09T22:31:46.653306Z",
+      "recovered_per_million_usd": "0.078400",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -24296,8 +24279,25 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-09T22:01:53.626723Z",
+  "generated_at": "2026-12-09T22:31:46.653306Z",
   "recovered_changes": [
+    {
+      "delta_per_million_usd": "-0.418500",
+      "detected_at": "2026-12-06T20:01:45.012190Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.500000",
+      "field": "completion",
+      "model_id": "z-ai/glm-5.3-flash",
+      "new_per_million_usd": "0.081500",
+      "old_per_million_usd": "0.500000",
+      "pct_change": -0.837,
+      "recovered_at": "2026-12-09T22:31:46.653306Z",
+      "recovered_per_million_usd": "0.078400",
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "recovered",
+      "tier": null
+    },
     {
       "delta_per_million_usd": "-0.250000",
       "detected_at": "2026-12-07T19:34:24.152340Z",
