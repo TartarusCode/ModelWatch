@@ -23189,7 +23189,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-09T19:31:46.693957Z",
+  "generated_at": "2026-12-09T20:02:16.729576Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -23486,7 +23486,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.0256275000000",
+        "anchor": "0.0294525000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30615,15 +30615,15 @@
         "anchor": "0.2295000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.2295000000",
+        "pending_builds": 1,
+        "pending_price": "0.16335000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
-        "anchor": "0.03825000000",
+        "anchor": "0.0125000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30634,7 +30634,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.0765000000",
+        "anchor": "0.04455000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30658,7 +30658,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.011691000000",
+        "anchor": "0.013446000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -30669,7 +30669,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.0433000000",
+        "anchor": "0.0498000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42506,7 +42506,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.125000000",
+        "anchor": "0.122000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42517,7 +42517,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.0765000000",
+        "anchor": "0.075000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42528,7 +42528,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.085000000",
+        "anchor": "0.083000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
