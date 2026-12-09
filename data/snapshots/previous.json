@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:31:59.037843Z",
+  "generated_at": "2026-12-09T22:01:53.626723Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -7527,7 +7527,7 @@
         "tokenizer": "Other"
       },
       "canonical_slug": "inclusionai/ling-3.2-flash-20261113",
-      "context_length": 262144,
+      "context_length": 1048576,
       "created": 1794591958,
       "default_parameters": {},
       "description": "Ling 3.2 Flash is a hybrid reasoning model from inclusionAI that accepts text and image input, with a 1M-token context window and up to 200 images per request. Thinking can...",
@@ -7549,11 +7549,13 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
+        "logprobs",
         "max_tokens",
         "min_p",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
+        "response_format",
         "seed",
         "stop",
         "structured_outputs",
@@ -7561,6 +7563,7 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
@@ -19670,12 +19673,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000119",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000073",
+        "input_cache_read": "0.000000076",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000081",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
