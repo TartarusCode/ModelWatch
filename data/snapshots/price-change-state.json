@@ -21942,9 +21942,9 @@
       "pct_change": 3.0,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-09T14:31:42.954068Z",
+      "settled_per_million_usd": "2500.000000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23155,7 +23155,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-09T14:01:56.398865Z",
+  "generated_at": "2026-12-09T14:31:49.582086Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -32146,15 +32146,15 @@
         "status": "idle"
       },
       "web_search": {
-        "anchor": "10000.00",
-        "confirmed_at": "2026-12-02T14:02:05.013164Z",
-        "confirmed_price": "10000.00",
-        "direction": "hike",
-        "episode_start_price": "2500.0000",
+        "anchor": "2500.0000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "meta/muse-glimmer-30b": {
@@ -42437,7 +42437,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.125000000",
+        "anchor": "0.124000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42448,7 +42448,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.0765000000",
+        "anchor": "0.076000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42459,7 +42459,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.085000000",
+        "anchor": "0.084000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
