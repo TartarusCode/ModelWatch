@@ -120,23 +120,6 @@
       "tier": null
     },
     {
-      "delta_per_million_usd": "0.169100",
-      "detected_at": "2026-12-10T09:01:57.248082Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.129400",
-      "field": "prompt",
-      "model_id": "deepseek/deepseek-v4-pro-0813",
-      "new_per_million_usd": "0.298500",
-      "old_per_million_usd": "0.129400",
-      "pct_change": 1.3068006182380216,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
       "delta_per_million_usd": "0.118100",
       "detected_at": "2026-12-09T19:01:49.335912Z",
       "direction": "hike",
@@ -24424,11 +24407,11 @@
       "new_per_million_usd": "0.298500",
       "old_per_million_usd": "0.129400",
       "pct_change": 1.3068006182380216,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-10T16:01:57.783428Z",
+      "recovered_per_million_usd": "0.550000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -24449,7 +24432,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-10T15:31:57.205856Z",
+  "generated_at": "2026-12-10T16:01:57.783428Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "-0.418500",
@@ -24514,6 +24497,23 @@
       "pct_change": -0.28823529411764703,
       "recovered_at": "2026-12-10T07:01:34.582964Z",
       "recovered_per_million_usd": "0.270000",
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "recovered",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.169100",
+      "detected_at": "2026-12-10T09:01:57.248082Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.129400",
+      "field": "prompt",
+      "model_id": "deepseek/deepseek-v4-pro-0813",
+      "new_per_million_usd": "0.298500",
+      "old_per_million_usd": "0.129400",
+      "pct_change": 1.3068006182380216,
+      "recovered_at": "2026-12-10T16:01:57.783428Z",
+      "recovered_per_million_usd": "0.550000",
       "settled_at": null,
       "settled_per_million_usd": null,
       "status": "recovered",

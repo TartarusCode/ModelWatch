@@ -23351,11 +23351,11 @@
       "new_per_million_usd": "0.298500",
       "old_per_million_usd": "0.129400",
       "pct_change": 1.3068006182380216,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-10T16:01:57.783428Z",
+      "recovered_per_million_usd": "0.550000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -23376,7 +23376,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-10T15:31:57.205856Z",
+  "generated_at": "2026-12-10T16:01:57.783428Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -27205,7 +27205,7 @@
     },
     "deepseek/deepseek-v4-pro": {
       "completion": {
-        "anchor": "1.5781000000",
+        "anchor": "1.5075000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -27243,34 +27243,34 @@
         "anchor": "4.4000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "4.4000000",
+        "pending_builds": 1,
+        "pending_price": "2.000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
         "anchor": "0.12000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.12000000",
+        "pending_builds": 1,
+        "pending_price": "0.3000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "prompt": {
         "anchor": "0.2985000000",
         "confirmed_at": "2026-12-10T09:01:57.248082Z",
         "confirmed_price": "0.2985000000",
         "direction": "hike",
-        "episode_start_price": "0.1294000000",
-        "pending_builds": 0,
-        "pending_price": null,
+        "episode_start_price": "0.2985000000",
+        "pending_builds": 1,
+        "pending_price": "0.55000000",
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "pending"
       }
     },
     "deepseek/deepseek-v4-pro-0813:batch": {
@@ -42855,7 +42855,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.125000000",
+        "anchor": "0.122000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42866,7 +42866,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.0765000000",
+        "anchor": "0.075000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -42877,7 +42877,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.085000000",
+        "anchor": "0.083000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
