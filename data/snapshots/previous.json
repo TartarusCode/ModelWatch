@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:31:50.915286Z",
+  "generated_at": "2026-12-10T17:02:02.683332Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3697,7 +3697,6 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
-        "logprobs",
         "max_completion_tokens",
         "max_tokens",
         "min_p",
@@ -3713,7 +3712,6 @@
         "tool_choice",
         "tools",
         "top_k",
-        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
@@ -11941,7 +11939,7 @@
       "pricing": {
         "completion": "0.0000008",
         "image": null,
-        "input_cache_read": "0.00000005",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.0000002",
@@ -12039,7 +12037,7 @@
       "pricing": {
         "completion": "0.000004",
         "image": null,
-        "input_cache_read": "0.00000025",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.000001",
@@ -12432,7 +12430,7 @@
       "pricing": {
         "completion": "0.0000003",
         "image": null,
-        "input_cache_read": "0.0000000375",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.000000075",
@@ -12489,7 +12487,7 @@
       "pricing": {
         "completion": "0.000005",
         "image": null,
-        "input_cache_read": "0.000000625",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.00000125",
@@ -14629,7 +14627,7 @@
         "completion": "0.0000006",
         "image": null,
         "input_cache_read": "0.00000001",
-        "input_cache_write": null,
+        "input_cache_write": "0.000000125",
         "internal_reasoning": null,
         "prompt": "0.0000001",
         "request": null,
@@ -14687,7 +14685,7 @@
         "completion": "0.0000006",
         "image": null,
         "input_cache_read": "0.00000001",
-        "input_cache_write": null,
+        "input_cache_write": "0.000000125",
         "internal_reasoning": null,
         "prompt": "0.0000001",
         "request": null,
@@ -15097,7 +15095,7 @@
         "completion": "0.000006",
         "image": null,
         "input_cache_read": "0.0000001",
-        "input_cache_write": null,
+        "input_cache_write": "0.00000125",
         "internal_reasoning": null,
         "prompt": "0.000001",
         "request": null,
@@ -15155,7 +15153,7 @@
         "completion": "0.000006",
         "image": null,
         "input_cache_read": "0.0000001",
-        "input_cache_write": null,
+        "input_cache_write": "0.00000125",
         "internal_reasoning": null,
         "prompt": "0.000001",
         "request": null,
@@ -19614,12 +19612,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000122",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000075",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000083",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
