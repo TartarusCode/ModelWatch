@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T04:01:29.562721Z",
+  "generated_at": "2026-12-10T04:31:44.672509Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3688,7 +3688,7 @@
         "input_cache_read": "0.00000023",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000050376",
+        "prompt": "0.00000049362",
         "request": null,
         "web_search": null
       },
@@ -6726,12 +6726,12 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Google: Gemma 4 26B A4B ",
       "pricing": {
-        "completion": "0.00000016335",
+        "completion": "0.0000002295",
         "image": null,
-        "input_cache_read": "0.0000000125",
+        "input_cache_read": "0.00000003825",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000004455",
+        "prompt": "0.0000000765",
         "request": null,
         "web_search": null
       },
@@ -6847,10 +6847,10 @@
       "pricing": {
         "completion": "0.000000159",
         "image": null,
-        "input_cache_read": "0.000000013446",
+        "input_cache_read": "0.000000011691",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000498",
+        "prompt": "0.0000000433",
         "request": null,
         "web_search": null
       },
@@ -6910,12 +6910,12 @@
       "id": "google/gemma-4-31b-it",
       "name": "Google: Gemma 4 31B",
       "pricing": {
-        "completion": "0.00000034",
+        "completion": "0.0000004",
         "image": null,
-        "input_cache_read": "0.0000001",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000001",
+        "prompt": "0.0000002",
         "request": null,
         "web_search": null
       },
@@ -6943,9 +6943,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 65536,
+        "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 65024
+        "max_completion_tokens": 16384
       }
     },
     "google/gemma-4-31b-it:free": {
@@ -7037,10 +7037,10 @@
       "pricing": {
         "completion": "0.000000296",
         "image": null,
-        "input_cache_read": "0.000000065136",
+        "input_cache_read": "0.00000005664",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000001104",
+        "prompt": "0.000000096",
         "request": null,
         "web_search": null
       },
