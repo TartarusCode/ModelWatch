@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:02:00.266056Z",
+  "generated_at": "2026-12-11T02:31:59.002643Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3685,10 +3685,10 @@
       "pricing": {
         "completion": "0.0000015721",
         "image": null,
-        "input_cache_read": "0.00000022",
+        "input_cache_read": "0.00000023",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000052235",
+        "prompt": "0.00000050207",
         "request": null,
         "web_search": null
       },
@@ -11580,12 +11580,12 @@
       "id": "nvidia/nemotron-3.5-lightning",
       "name": "NVIDIA: Nemotron 3.5 Lightning",
       "pricing": {
-        "completion": "0.0000001",
+        "completion": "0.00000016",
         "image": null,
-        "input_cache_read": "0.000000005",
+        "input_cache_read": "0.00000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000025",
+        "prompt": "0.00000005",
         "request": null,
         "web_search": null
       },
@@ -11612,9 +11612,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 262144,
+        "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 235929
+        "max_completion_tokens": 943718
       }
     },
     "nvidia/nemotron-3.5-lightning:free": {
