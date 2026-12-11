@@ -22248,9 +22248,9 @@
       "pct_change": 0.46153846153846156,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T23:31:54.534968Z",
+      "settled_per_million_usd": "0.650000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -22265,9 +22265,9 @@
       "pct_change": 0.17302052785923755,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T23:31:54.534968Z",
+      "settled_per_million_usd": "3.410000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23563,7 +23563,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-11T23:01:51.072907Z",
+  "generated_at": "2026-12-11T23:31:58.431559Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -34658,15 +34658,15 @@
     },
     "moonshotai/kimi-k2.6": {
       "completion": {
-        "anchor": "4.000000",
-        "confirmed_at": "2026-12-04T23:01:58.977117Z",
-        "confirmed_price": "4.000000",
-        "direction": "hike",
-        "episode_start_price": "3.41000000",
+        "anchor": "3.41000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.15000000",
@@ -34680,15 +34680,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.95000000",
-        "confirmed_at": "2026-12-04T23:01:58.977117Z",
-        "confirmed_price": "0.95000000",
-        "direction": "hike",
-        "episode_start_price": "0.65000000",
+        "anchor": "0.65000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "moonshotai/kimi-k2.7-code": {
@@ -43077,7 +43077,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.125000000",
+        "anchor": "0.122000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43088,7 +43088,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.0765000000",
+        "anchor": "0.075000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43099,7 +43099,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.085000000",
+        "anchor": "0.083000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
