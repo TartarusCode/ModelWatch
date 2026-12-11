@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T13:01:46.625174Z",
+  "generated_at": "2026-12-11T13:31:55.936842Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015793",
+        "completion": "0.0000015087",
         "image": null,
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000076571",
+        "prompt": "0.00000074543",
         "request": null,
         "web_search": null
       },
@@ -12546,7 +12546,7 @@
         "top_p": null
       },
       "description": "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and accuracy...",
-      "expiration_date": "2026-12-11",
+      "expiration_date": null,
       "id": "openai/gpt-5",
       "name": "OpenAI: GPT-5",
       "pricing": {
@@ -12557,13 +12557,12 @@
         "internal_reasoning": null,
         "prompt": "0.00000125",
         "request": null,
-        "web_search": "0.01"
+        "web_search": null
       },
       "pricing_schedule": null,
       "supported_parameters": [
         "include_reasoning",
         "max_completion_tokens",
-        "max_tokens",
         "reasoning",
         "reasoning_effort",
         "response_format",
@@ -12575,64 +12574,7 @@
       ],
       "top_provider": {
         "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
-      }
-    },
-    "openai/gpt-5-image": {
-      "architecture": {
-        "input_modalities": [
-          "image",
-          "text",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text+image",
-        "output_modalities": [
-          "image",
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/gpt-5-image",
-      "context_length": 400000,
-      "created": 1760447986,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "temperature": null,
-        "top_p": null
-      },
-      "description": "[GPT-5](https://openrouter.ai/openai/gpt-5) Image combines OpenAI's GPT-5 model with state-of-the-art image generation capabilities. It offers major improvements in reasoning, code quality, and user experience while incorporating GPT Image 1's superior instruction following,...",
-      "expiration_date": "2026-12-11",
-      "id": "openai/gpt-5-image",
-      "name": "OpenAI: GPT-5 Image",
-      "pricing": {
-        "completion": "0.00001",
-        "image": null,
-        "input_cache_read": "0.00000125",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.00001",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "logprobs",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "temperature",
-        "top_logprobs",
-        "top_p",
-        "verbosity"
-      ],
-      "top_provider": {
-        "context_length": 400000,
-        "is_moderated": true,
+        "is_moderated": false,
         "max_completion_tokens": 128000
       }
     },
@@ -12662,24 +12604,23 @@
         "top_p": null
       },
       "description": "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks. It provides the same instruction-following and safety-tuning benefits as GPT-5, but with reduced latency and cost....",
-      "expiration_date": "2026-12-11",
+      "expiration_date": null,
       "id": "openai/gpt-5-mini",
       "name": "OpenAI: GPT-5 Mini",
       "pricing": {
         "completion": "0.000002",
         "image": null,
-        "input_cache_read": "0.000000025",
+        "input_cache_read": "0.00000003",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.00000025",
         "request": null,
-        "web_search": "0.01"
+        "web_search": null
       },
       "pricing_schedule": null,
       "supported_parameters": [
         "include_reasoning",
         "max_completion_tokens",
-        "max_tokens",
         "reasoning",
         "reasoning_effort",
         "response_format",
@@ -12691,66 +12632,8 @@
       ],
       "top_provider": {
         "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
-      }
-    },
-    "openai/gpt-5-mini:batch": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "image",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/gpt-5-mini-2025-08-07",
-      "context_length": 400000,
-      "created": 1754587407,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": null,
-        "top_k": null,
-        "top_p": null
-      },
-      "description": "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks. It provides the same instruction-following and safety-tuning benefits as GPT-5, but with reduced latency and cost....",
-      "expiration_date": "2026-12-11",
-      "id": "openai/gpt-5-mini:batch",
-      "name": "OpenAI: GPT-5 Mini (batch)",
-      "pricing": {
-        "completion": "0.000001",
-        "image": null,
-        "input_cache_read": "0.0000000125",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000000125",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools",
-        "verbosity"
-      ],
-      "top_provider": {
-        "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
+        "is_moderated": false,
+        "max_completion_tokens": 360000
       }
     },
     "openai/gpt-5-nano": {
@@ -12779,24 +12662,23 @@
         "top_p": null
       },
       "description": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments. While limited in reasoning depth compared to its larger...",
-      "expiration_date": "2026-12-11",
+      "expiration_date": null,
       "id": "openai/gpt-5-nano",
       "name": "OpenAI: GPT-5 Nano",
       "pricing": {
         "completion": "0.0000004",
         "image": null,
-        "input_cache_read": "0.000000005",
+        "input_cache_read": "0.00000001",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.00000005",
         "request": null,
-        "web_search": "0.01"
+        "web_search": null
       },
       "pricing_schedule": null,
       "supported_parameters": [
         "include_reasoning",
         "max_completion_tokens",
-        "max_tokens",
         "reasoning",
         "reasoning_effort",
         "response_format",
@@ -12808,176 +12690,8 @@
       ],
       "top_provider": {
         "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
-      }
-    },
-    "openai/gpt-5-nano:batch": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "image",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/gpt-5-nano-2025-08-07",
-      "context_length": 400000,
-      "created": 1754587402,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": null,
-        "top_k": null,
-        "top_p": null
-      },
-      "description": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments. While limited in reasoning depth compared to its larger...",
-      "expiration_date": "2026-12-11",
-      "id": "openai/gpt-5-nano:batch",
-      "name": "OpenAI: GPT-5 Nano (batch)",
-      "pricing": {
-        "completion": "0.0000002",
-        "image": null,
-        "input_cache_read": "0.0000000025",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000000025",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools",
-        "verbosity"
-      ],
-      "top_provider": {
-        "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
-      }
-    },
-    "openai/gpt-5-pro": {
-      "architecture": {
-        "input_modalities": [
-          "image",
-          "text",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/gpt-5-pro-2025-10-06",
-      "context_length": 400000,
-      "created": 1759776663,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "temperature": null,
-        "top_p": null
-      },
-      "description": "GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and...",
-      "expiration_date": "2026-12-11",
-      "id": "openai/gpt-5-pro",
-      "name": "OpenAI: GPT-5 Pro",
-      "pricing": {
-        "completion": "0.00012",
-        "image": null,
-        "input_cache_read": null,
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000015",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools",
-        "verbosity"
-      ],
-      "top_provider": {
-        "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
-      }
-    },
-    "openai/gpt-5-pro:batch": {
-      "architecture": {
-        "input_modalities": [
-          "image",
-          "text",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/gpt-5-pro-2025-10-06",
-      "context_length": 400000,
-      "created": 1759776663,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "temperature": null,
-        "top_p": null
-      },
-      "description": "GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and...",
-      "expiration_date": "2026-12-11",
-      "id": "openai/gpt-5-pro:batch",
-      "name": "OpenAI: GPT-5 Pro (batch)",
-      "pricing": {
-        "completion": "0.00006",
-        "image": null,
-        "input_cache_read": null,
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.0000075",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools",
-        "verbosity"
-      ],
-      "top_provider": {
-        "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
+        "is_moderated": false,
+        "max_completion_tokens": 360000
       }
     },
     "openai/gpt-5.1": {
@@ -15179,64 +14893,6 @@
         "max_completion_tokens": 128000
       }
     },
-    "openai/gpt-5:batch": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "image",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/gpt-5-2025-08-07",
-      "context_length": 400000,
-      "created": 1754587413,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": null,
-        "top_k": null,
-        "top_p": null
-      },
-      "description": "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and accuracy...",
-      "expiration_date": "2026-12-11",
-      "id": "openai/gpt-5:batch",
-      "name": "OpenAI: GPT-5 (batch)",
-      "pricing": {
-        "completion": "0.000005",
-        "image": null,
-        "input_cache_read": "0.0000000625",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000000625",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools",
-        "verbosity"
-      ],
-      "top_provider": {
-        "context_length": 400000,
-        "is_moderated": true,
-        "max_completion_tokens": 128000
-      }
-    },
     "openai/gpt-6-astra": {
       "architecture": {
         "input_modalities": [
@@ -17034,12 +16690,12 @@
       "id": "openai/gpt-oss-20b",
       "name": "OpenAI: gpt-oss-20b",
       "pricing": {
-        "completion": "0.00000009",
+        "completion": "0.00000013",
         "image": null,
-        "input_cache_read": "0.000000009",
+        "input_cache_read": "0.00000003",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000018",
+        "prompt": "0.00000003",
         "request": null,
         "web_search": null
       },
@@ -17182,157 +16838,6 @@
         "context_length": 131072,
         "is_moderated": false,
         "max_completion_tokens": 65536
-      }
-    },
-    "openai/o3": {
-      "architecture": {
-        "input_modalities": [
-          "image",
-          "text",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/o3-2025-04-16",
-      "context_length": 200000,
-      "created": 1744823457,
-      "default_parameters": {},
-      "description": "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks. It also excels at technical writing and instruction-following....",
-      "expiration_date": "2026-12-11",
-      "id": "openai/o3",
-      "name": "OpenAI: o3",
-      "pricing": {
-        "completion": "0.000008",
-        "image": null,
-        "input_cache_read": "0.0000005",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000002",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools"
-      ],
-      "top_provider": {
-        "context_length": 200000,
-        "is_moderated": true,
-        "max_completion_tokens": 100000
-      }
-    },
-    "openai/o3-pro": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "file",
-          "image"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/o3-pro-2025-06-10",
-      "context_length": 200000,
-      "created": 1749598352,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "temperature": null,
-        "top_p": null
-      },
-      "description": "The o-series of models are trained with reinforcement learning to think before they answer and perform complex reasoning. The o3-pro model uses more compute to think harder and provide consistently...",
-      "expiration_date": "2026-12-11",
-      "id": "openai/o3-pro",
-      "name": "OpenAI: o3 Pro",
-      "pricing": {
-        "completion": "0.00008",
-        "image": null,
-        "input_cache_read": null,
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.00002",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools"
-      ],
-      "top_provider": {
-        "context_length": 200000,
-        "is_moderated": true,
-        "max_completion_tokens": 100000
-      }
-    },
-    "openai/o3:batch": {
-      "architecture": {
-        "input_modalities": [
-          "image",
-          "text",
-          "file"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+file->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "GPT"
-      },
-      "canonical_slug": "openai/o3-2025-04-16",
-      "context_length": 200000,
-      "created": 1744823457,
-      "default_parameters": {},
-      "description": "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks. It also excels at technical writing and instruction-following....",
-      "expiration_date": "2026-12-11",
-      "id": "openai/o3:batch",
-      "name": "OpenAI: o3 (batch)",
-      "pricing": {
-        "completion": "0.000004",
-        "image": null,
-        "input_cache_read": null,
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000001",
-        "request": null,
-        "web_search": "0.01"
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "seed",
-        "structured_outputs",
-        "tool_choice",
-        "tools"
-      ],
-      "top_provider": {
-        "context_length": 200000,
-        "is_moderated": true,
-        "max_completion_tokens": 100000
       }
     },
     "openrouter/auto": {
@@ -18172,6 +17677,68 @@
         "context_length": 128000,
         "is_moderated": false,
         "max_completion_tokens": 115200
+      }
+    },
+    "prism-ml/ternary-bonsai-2-27b": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Qwen"
+      },
+      "canonical_slug": "prism-ml/ternary-bonsai-2-27b-20260918",
+      "context_length": 262144,
+      "created": 1789754046,
+      "default_parameters": {
+        "temperature": 1,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "description": "Bonsai 2 27B is a 27B-parameter reasoning model from PrismML derived from Qwen3.8-27B. It supports coding, mathematics, tool calling, and image understanding with a 262K-token context window. Ternary compression shrinks...",
+      "expiration_date": null,
+      "id": "prism-ml/ternary-bonsai-2-27b",
+      "name": "PrismML: Ternary Bonsai 2 27B",
+      "pricing": {
+        "completion": "0.0000005",
+        "image": null,
+        "input_cache_read": "0.0000000375",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.000000075",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 262144,
+        "is_moderated": false,
+        "max_completion_tokens": 32768
       }
     },
     "prism-ml/ternary-bonsai-2-9b": {
@@ -19551,12 +19118,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000122",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000075",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000083",
         "request": null,
         "web_search": null
       },
