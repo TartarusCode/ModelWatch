@@ -23181,11 +23181,11 @@
       "new_per_million_usd": "0.120000",
       "old_per_million_usd": "0.001900",
       "pct_change": 62.1578947368421,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-11T16:31:57.119108Z",
+      "recovered_per_million_usd": "0.180000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -23504,11 +23504,11 @@
       "new_per_million_usd": "0.199200",
       "old_per_million_usd": "0.480000",
       "pct_change": -0.585,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-11T16:31:57.119108Z",
+      "recovered_per_million_usd": "0.720000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -23529,7 +23529,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-11T16:02:03.453003Z",
+  "generated_at": "2026-12-11T16:31:57.119108Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -27463,18 +27463,18 @@
     },
     "deepseek/deepseek-v4.1-flash": {
       "completion": {
-        "anchor": "0.1992000000",
-        "confirmed_at": "2026-12-11T02:01:54.633513Z",
-        "confirmed_price": "0.1992000000",
-        "direction": "cut",
-        "episode_start_price": "0.48000000",
+        "anchor": "0.72000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.0024000000",
+        "anchor": "0.0036000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -27485,15 +27485,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.12000000",
-        "confirmed_at": "2026-12-09T19:01:49.335912Z",
-        "confirmed_price": "0.12000000",
-        "direction": "hike",
-        "episode_start_price": "0.0019000000",
+        "anchor": "0.18000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "deepseek/deepseek-v4.1-flash-1017": {
