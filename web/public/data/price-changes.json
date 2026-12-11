@@ -341,40 +341,6 @@
       "tier": null
     },
     {
-      "delta_per_million_usd": "0.500000",
-      "detected_at": "2026-12-04T20:01:53.250251Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "2.500000",
-      "field": "completion",
-      "model_id": "moonshotai/kimi-k2.5",
-      "new_per_million_usd": "3.000000",
-      "old_per_million_usd": "2.500000",
-      "pct_change": 0.2,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "0.100000",
-      "detected_at": "2026-12-04T20:01:53.250251Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.500000",
-      "field": "prompt",
-      "model_id": "moonshotai/kimi-k2.5",
-      "new_per_million_usd": "0.600000",
-      "old_per_million_usd": "0.500000",
-      "pct_change": 0.2,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
       "delta_per_million_usd": "0.590000",
       "detected_at": "2026-12-04T23:01:58.977117Z",
       "direction": "hike",
@@ -23219,9 +23185,9 @@
       "pct_change": 0.2,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T20:02:14.269036Z",
+      "settled_per_million_usd": "0.500000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23236,9 +23202,9 @@
       "pct_change": 0.2,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T20:02:14.269036Z",
+      "settled_per_million_usd": "2.500000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24551,7 +24517,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-11T19:31:58.147459Z",
+  "generated_at": "2026-12-11T20:02:19.018609Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "0.118100",
@@ -24688,6 +24654,40 @@
       "recovered_per_million_usd": null,
       "settled_at": "2026-12-11T12:01:49.467301Z",
       "settled_per_million_usd": "0.420000",
+      "status": "settled",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.100000",
+      "detected_at": "2026-12-04T20:01:53.250251Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.500000",
+      "field": "prompt",
+      "model_id": "moonshotai/kimi-k2.5",
+      "new_per_million_usd": "0.600000",
+      "old_per_million_usd": "0.500000",
+      "pct_change": 0.2,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": "2026-12-11T20:02:14.269036Z",
+      "settled_per_million_usd": "0.500000",
+      "status": "settled",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.500000",
+      "detected_at": "2026-12-04T20:01:53.250251Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "2.500000",
+      "field": "completion",
+      "model_id": "moonshotai/kimi-k2.5",
+      "new_per_million_usd": "3.000000",
+      "old_per_million_usd": "2.500000",
+      "pct_change": 0.2,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": "2026-12-11T20:02:14.269036Z",
+      "settled_per_million_usd": "2.500000",
       "status": "settled",
       "tier": null
     }
