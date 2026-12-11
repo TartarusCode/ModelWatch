@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T19:02:04.677467Z",
+  "generated_at": "2026-12-11T19:31:58.147459Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -1768,7 +1768,7 @@
       ],
       "top_provider": {
         "context_length": 1000000,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 128000
       }
     },
@@ -3688,7 +3688,7 @@
         "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000059333",
+        "prompt": "0.00000058319",
         "request": null,
         "web_search": null
       },
@@ -6726,12 +6726,12 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Google: Gemma 4 26B A4B ",
       "pricing": {
-        "completion": "0.00000027",
+        "completion": "0.0000002025",
         "image": null,
-        "input_cache_read": "0.000000045",
+        "input_cache_read": "0.00000003375",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000009",
+        "prompt": "0.0000000675",
         "request": null,
         "web_search": null
       },
@@ -11580,12 +11580,12 @@
       "id": "nvidia/nemotron-3.5-lightning",
       "name": "NVIDIA: Nemotron 3.5 Lightning",
       "pricing": {
-        "completion": "0.0000001",
+        "completion": "0.00000016",
         "image": null,
-        "input_cache_read": "0.000000005",
+        "input_cache_read": "0.00000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000025",
+        "prompt": "0.00000005",
         "request": null,
         "web_search": null
       },
@@ -11612,9 +11612,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 262144,
+        "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 235929
+        "max_completion_tokens": 943718
       }
     },
     "nvidia/nemotron-3.5-lightning:free": {
@@ -16417,6 +16417,108 @@
         "max_completion_tokens": 128000
       }
     },
+    "openai/gpt-6.3-astra": {
+      "architecture": {
+        "input_modalities": [
+          "file",
+          "image",
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "canonical_slug": "openai/gpt-6.3-astra-20261211",
+      "context_length": 1050000,
+      "created": 1796996550,
+      "default_parameters": {},
+      "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+      "expiration_date": null,
+      "id": "openai/gpt-6.3-astra",
+      "name": "OpenAI: GPT-6.3 Astra",
+      "pricing": {
+        "completion": "0.00004",
+        "image": null,
+        "input_cache_read": "0.0000004",
+        "input_cache_write": "0.00001",
+        "internal_reasoning": null,
+        "prompt": "0.000008",
+        "request": null,
+        "web_search": "0.01"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "top_provider": {
+        "context_length": 1050000,
+        "is_moderated": true,
+        "max_completion_tokens": 128000
+      }
+    },
+    "openai/gpt-6.3-astra:batch": {
+      "architecture": {
+        "input_modalities": [
+          "file",
+          "image",
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "canonical_slug": "openai/gpt-6.3-astra-20261211",
+      "context_length": 1050000,
+      "created": 1796996550,
+      "default_parameters": {},
+      "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+      "expiration_date": null,
+      "id": "openai/gpt-6.3-astra:batch",
+      "name": "OpenAI: GPT-6.3 Astra (batch)",
+      "pricing": {
+        "completion": "0.00002",
+        "image": null,
+        "input_cache_read": "0.0000002",
+        "input_cache_write": "0.000005",
+        "internal_reasoning": null,
+        "prompt": "0.000004",
+        "request": null,
+        "web_search": "0.01"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "top_provider": {
+        "context_length": 1050000,
+        "is_moderated": true,
+        "max_completion_tokens": 128000
+      }
+    },
     "openai/gpt-audio": {
       "architecture": {
         "input_modalities": [
@@ -19491,12 +19593,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.000000848",
+        "completion": "0.0000009",
         "image": null,
-        "input_cache_read": "0.000000102",
+        "input_cache_read": "0.000000108",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000113",
+        "prompt": "0.00000012",
         "request": null,
         "web_search": null
       },
