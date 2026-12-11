@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:31:59.002643Z",
+  "generated_at": "2026-12-11T03:02:00.918232Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015721",
+        "completion": "0.0000015016",
         "image": null,
         "input_cache_read": "0.00000023",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000050207",
+        "prompt": "0.00000049193",
         "request": null,
         "web_search": null
       },
@@ -3697,6 +3697,7 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
+        "logprobs",
         "max_completion_tokens",
         "max_tokens",
         "min_p",
@@ -3712,6 +3713,7 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "top_provider": {

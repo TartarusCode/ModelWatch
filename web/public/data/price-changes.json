@@ -324,40 +324,6 @@
       "tier": null
     },
     {
-      "delta_per_million_usd": "0.675000",
-      "detected_at": "2026-12-04T03:01:52.866674Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.225000",
-      "field": "completion",
-      "model_id": "inclusionai/ling-3.1-flash",
-      "new_per_million_usd": "0.900000",
-      "old_per_million_usd": "0.225000",
-      "pct_change": 3.0,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "0.225000",
-      "detected_at": "2026-12-04T03:01:52.866674Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.075000",
-      "field": "prompt",
-      "model_id": "inclusionai/ling-3.1-flash",
-      "new_per_million_usd": "0.300000",
-      "old_per_million_usd": "0.075000",
-      "pct_change": 3.0,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
       "delta_per_million_usd": "0.180000",
       "detected_at": "2026-12-07T12:02:05.959594Z",
       "direction": "hike",
@@ -23236,9 +23202,9 @@
       "pct_change": 3.0,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T03:01:56.458233Z",
+      "settled_per_million_usd": "0.300000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23253,9 +23219,9 @@
       "pct_change": 3.0,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T03:01:56.458233Z",
+      "settled_per_million_usd": "0.900000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24653,7 +24619,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-11T02:31:59.002643Z",
+  "generated_at": "2026-12-11T03:02:00.918232Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "-0.066150",
@@ -24790,6 +24756,40 @@
       "recovered_per_million_usd": null,
       "settled_at": "2026-12-10T16:31:45.182540Z",
       "settled_per_million_usd": "0.300000",
+      "status": "settled",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.225000",
+      "detected_at": "2026-12-04T03:01:52.866674Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.075000",
+      "field": "prompt",
+      "model_id": "inclusionai/ling-3.1-flash",
+      "new_per_million_usd": "0.300000",
+      "old_per_million_usd": "0.075000",
+      "pct_change": 3.0,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": "2026-12-11T03:01:56.458233Z",
+      "settled_per_million_usd": "0.300000",
+      "status": "settled",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.675000",
+      "detected_at": "2026-12-04T03:01:52.866674Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.225000",
+      "field": "completion",
+      "model_id": "inclusionai/ling-3.1-flash",
+      "new_per_million_usd": "0.900000",
+      "old_per_million_usd": "0.225000",
+      "pct_change": 3.0,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": "2026-12-11T03:01:56.458233Z",
+      "settled_per_million_usd": "0.900000",
       "status": "settled",
       "tier": null
     }
