@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T06:01:53.211503Z",
+  "generated_at": "2026-12-11T06:31:50.328811Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3688,7 +3688,7 @@
         "input_cache_read": "0.00000023",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000040067",
+        "prompt": "0.00000038039",
         "request": null,
         "web_search": null
       },
@@ -11582,12 +11582,12 @@
       "id": "nvidia/nemotron-3.5-lightning",
       "name": "NVIDIA: Nemotron 3.5 Lightning",
       "pricing": {
-        "completion": "0.00000016",
+        "completion": "0.0000001",
         "image": null,
-        "input_cache_read": "0.00000001",
+        "input_cache_read": "0.000000005",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000005",
+        "prompt": "0.000000025",
         "request": null,
         "web_search": null
       },
@@ -11614,9 +11614,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048576,
+        "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 235929
       }
     },
     "nvidia/nemotron-3.5-lightning:free": {
@@ -19613,12 +19613,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000121",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000074",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000082",
         "request": null,
         "web_search": null
       },
