@@ -22129,9 +22129,9 @@
       "pct_change": 1.0,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T04:01:46.162559Z",
+      "settled_per_million_usd": "0.200000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -22146,9 +22146,9 @@
       "pct_change": 1.0,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T04:01:46.162559Z",
+      "settled_per_million_usd": "0.600000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23512,7 +23512,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-11T03:31:55.536627Z",
+  "generated_at": "2026-12-11T04:01:51.302022Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -27341,7 +27341,7 @@
     },
     "deepseek/deepseek-v4-pro": {
       "completion": {
-        "anchor": "1.5016000000",
+        "anchor": "1.5227000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44241,14 +44241,14 @@
     "ricursiveai/ripple-65b-preview": {
       "completion": {
         "anchor": "0.6000000",
-        "confirmed_at": "2026-12-04T04:01:41.152667Z",
-        "confirmed_price": "0.6000000",
-        "direction": "hike",
-        "episode_start_price": "0.3000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.02000000",
@@ -44263,14 +44263,14 @@
       },
       "prompt": {
         "anchor": "0.2000000",
-        "confirmed_at": "2026-12-04T04:01:41.152667Z",
-        "confirmed_price": "0.2000000",
-        "direction": "hike",
-        "episode_start_price": "0.1000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "sakana/fugu-max": {
