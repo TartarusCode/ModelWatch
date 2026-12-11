@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T07:31:29.156337Z",
+  "generated_at": "2026-12-11T08:02:00.181274Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015015",
+        "completion": "0.0000015227",
         "image": null,
         "input_cache_read": "0.00000024",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000034997",
+        "prompt": "0.00000033983",
         "request": null,
         "web_search": null
       },
@@ -19613,12 +19613,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000111",
+        "completion": "0.000000119",
         "image": null,
-        "input_cache_read": "0.000000068",
+        "input_cache_read": "0.000000073",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000075",
+        "prompt": "0.000000081",
         "request": null,
         "web_search": null
       },
@@ -22202,112 +22202,6 @@
         "context_length": 8192,
         "is_moderated": false,
         "max_completion_tokens": 4096
-      }
-    },
-    "tencent/hy3": {
-      "architecture": {
-        "input_modalities": [
-          "text"
-        ],
-        "instruct_type": null,
-        "modality": "text->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Other"
-      },
-      "canonical_slug": "tencent/hy3-20260706",
-      "context_length": 262144,
-      "created": 1783344048,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": 0.9,
-        "top_k": null,
-        "top_p": 1
-      },
-      "description": "Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for reasoning, agentic workflows, and real-world production use. It supports a configurable reasoning effort:...",
-      "expiration_date": null,
-      "id": "tencent/hy3",
-      "name": "Tencent: Hy3",
-      "pricing": {
-        "completion": "0.000000528",
-        "image": null,
-        "input_cache_read": "0.000000033",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000000132",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": {
-        "minimum": {
-          "completion": "0.00000033",
-          "input_cache_read": "0.000000020625",
-          "prompt": "0.0000000825"
-        },
-        "rates": {
-          "completion": [
-            "0.00000033",
-            "0.000000528"
-          ],
-          "input_cache_read": [
-            "0.000000020625",
-            "0.000000033"
-          ],
-          "prompt": [
-            "0.0000000825",
-            "0.000000132"
-          ]
-        },
-        "standard": {
-          "completion": "0.000000528",
-          "input_cache_read": "0.000000033",
-          "prompt": "0.000000132"
-        },
-        "windows": [
-          {
-            "label": "Every day 00:00–16:00 UTC",
-            "rates": {
-              "completion": "0.000000528",
-              "input_cache_read": "0.000000033",
-              "prompt": "0.000000132"
-            },
-            "utc_days": null,
-            "utc_end": 1600,
-            "utc_start": 0
-          },
-          {
-            "label": "Every day 16:00–24:00 UTC",
-            "rates": {
-              "completion": "0.00000033",
-              "input_cache_read": "0.000000020625",
-              "prompt": "0.0000000825"
-            },
-            "utc_days": null,
-            "utc_end": 0,
-            "utc_start": 1600
-          }
-        ]
-      },
-      "supported_parameters": [
-        "include_reasoning",
-        "max_completion_tokens",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "tool_choice",
-        "tools"
-      ],
-      "top_provider": {
-        "context_length": 262144,
-        "is_moderated": false,
-        "max_completion_tokens": 128000
       }
     },
     "tencent/hy4": {
