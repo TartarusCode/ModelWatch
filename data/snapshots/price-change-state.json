@@ -22231,9 +22231,9 @@
       "pct_change": 0.1,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-11T21:31:43.197612Z",
+      "settled_per_million_usd": "2.750000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23529,7 +23529,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-11T21:01:31.143060Z",
+  "generated_at": "2026-12-11T21:31:47.870286Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -23851,14 +23851,14 @@
     "amazon/nova-2-lite-v1": {
       "completion": {
         "anchor": "2.75000000",
-        "confirmed_at": "2026-12-04T21:02:09.373910Z",
-        "confirmed_price": "2.75000000",
-        "direction": "hike",
-        "episode_start_price": "2.5000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "prompt": {
         "anchor": "0.33000000",
@@ -43266,7 +43266,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.108000000",
+        "anchor": "0.102000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43277,7 +43277,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.12000000",
+        "anchor": "0.113000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
