@@ -1,6 +1,40 @@
 {
   "active_changes": [
     {
+      "delta_per_million_usd": "-0.397500",
+      "detected_at": "2026-12-12T18:01:51.569615Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "2.385000",
+      "field": "completion",
+      "model_id": "amazon/ergo-1.0:tee",
+      "new_per_million_usd": "1.987500",
+      "old_per_million_usd": "2.385000",
+      "pct_change": -0.16666666666666666,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.127500",
+      "detected_at": "2026-12-12T18:01:51.569615Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.765000",
+      "field": "prompt",
+      "model_id": "amazon/ergo-1.0:tee",
+      "new_per_million_usd": "0.637500",
+      "old_per_million_usd": "0.765000",
+      "pct_change": -0.16666666666666666,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
       "delta_per_million_usd": "-0.138700",
       "detected_at": "2026-12-06T01:01:42.909873Z",
       "direction": "cut",
@@ -24617,9 +24651,43 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.127500",
+      "detected_at": "2026-12-12T18:01:51.569615Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.765000",
+      "field": "prompt",
+      "model_id": "amazon/ergo-1.0:tee",
+      "new_per_million_usd": "0.637500",
+      "old_per_million_usd": "0.765000",
+      "pct_change": -0.16666666666666666,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.397500",
+      "detected_at": "2026-12-12T18:01:51.569615Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "2.385000",
+      "field": "completion",
+      "model_id": "amazon/ergo-1.0:tee",
+      "new_per_million_usd": "1.987500",
+      "old_per_million_usd": "2.385000",
+      "pct_change": -0.16666666666666666,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-12T17:31:52.645419Z",
+  "generated_at": "2026-12-12T18:01:55.753636Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "0.130000",
