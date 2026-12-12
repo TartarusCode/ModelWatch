@@ -23733,7 +23733,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-12T20:31:54.569005Z",
+  "generated_at": "2026-12-12T21:01:58.652755Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -24007,6 +24007,17 @@
       },
       "prompt": {
         "anchor": "1.000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      },
+      "web_search": {
+        "anchor": "12000.000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
