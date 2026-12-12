@@ -69,23 +69,6 @@
       "tier": null
     },
     {
-      "delta_per_million_usd": "0.629600",
-      "detected_at": "2026-12-05T14:01:42.027605Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.260400",
-      "field": "prompt",
-      "model_id": "deepseek/deepseek-v4-pro",
-      "new_per_million_usd": "0.890000",
-      "old_per_million_usd": "0.260400",
-      "pct_change": 2.4178187403993854,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
       "delta_per_million_usd": "-2.400000",
       "detected_at": "2026-12-10T16:31:45.182540Z",
       "direction": "cut",
@@ -23321,9 +23304,9 @@
       "pct_change": 2.4178187403993854,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-12T14:31:34.900926Z",
+      "settled_per_million_usd": "0.890000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24585,7 +24568,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-12T14:01:50.539084Z",
+  "generated_at": "2026-12-12T14:31:38.831143Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "0.130000",
@@ -24790,6 +24773,23 @@
       "recovered_per_million_usd": null,
       "settled_at": "2026-12-12T01:01:57.878217Z",
       "settled_per_million_usd": "0.110000",
+      "status": "settled",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.629600",
+      "detected_at": "2026-12-05T14:01:42.027605Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.260400",
+      "field": "prompt",
+      "model_id": "deepseek/deepseek-v4-pro",
+      "new_per_million_usd": "0.890000",
+      "old_per_million_usd": "0.260400",
+      "pct_change": 2.4178187403993854,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": "2026-12-12T14:31:34.900926Z",
+      "settled_per_million_usd": "0.890000",
       "status": "settled",
       "tier": null
     }
