@@ -23436,11 +23436,11 @@
       "new_per_million_usd": "0.450000",
       "old_per_million_usd": "0.500000",
       "pct_change": -0.1,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-13T15:01:46.770881Z",
+      "recovered_per_million_usd": "0.600000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -23901,9 +23901,26 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.100000",
+      "detected_at": "2026-12-13T15:01:46.770881Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.220000",
+      "field": "input_cache_read",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "new_per_million_usd": "0.120000",
+      "old_per_million_usd": "0.220000",
+      "pct_change": -0.45454545454545453,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-13T14:31:52.041783Z",
+  "generated_at": "2026-12-13T15:01:52.459066Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -43481,26 +43498,26 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.22000000",
-        "confirmed_at": "2026-12-10T19:01:35.625484Z",
-        "confirmed_price": "0.22000000",
+        "anchor": "0.12000000",
+        "confirmed_at": "2026-12-13T15:01:46.770881Z",
+        "confirmed_price": "0.12000000",
         "direction": "cut",
         "episode_start_price": "0.22000000",
-        "pending_builds": 1,
-        "pending_price": "0.12000000",
-        "recovery_builds": 0,
-        "status": "pending"
-      },
-      "prompt": {
-        "anchor": "0.45000000",
-        "confirmed_at": "2026-12-10T19:01:35.625484Z",
-        "confirmed_price": "0.45000000",
-        "direction": "cut",
-        "episode_start_price": "0.5000000",
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 1,
+        "recovery_builds": 0,
         "status": "confirmed"
+      },
+      "prompt": {
+        "anchor": "0.6000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
       }
     },
     "qwen/qwen3.5-9b": {
