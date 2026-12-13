@@ -1053,23 +1053,6 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
-    },
-    {
-      "delta_per_million_usd": "-0.114400",
-      "detected_at": "2026-12-06T20:01:45.012190Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.150000",
-      "field": "prompt",
-      "model_id": "z-ai/glm-5.3-flash",
-      "new_per_million_usd": "0.035600",
-      "old_per_million_usd": "0.150000",
-      "pct_change": -0.7626666666666667,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
     }
   ],
   "episodes": [
@@ -23542,9 +23525,9 @@
       "pct_change": -0.7626666666666667,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-13T20:01:45.142858Z",
+      "settled_per_million_usd": "0.074000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24993,7 +24976,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-13T19:31:46.444419Z",
+  "generated_at": "2026-12-13T20:01:49.257162Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "-0.050000",
@@ -25024,23 +25007,6 @@
       "pct_change": -0.26666666666666666,
       "recovered_at": "2026-12-13T14:31:52.041783Z",
       "recovered_per_million_usd": "0.120000",
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "recovered",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "-0.060000",
-      "detected_at": "2026-12-12T15:01:38.454270Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.480000",
-      "field": "completion",
-      "model_id": "deepseek/deepseek-v4.1-flash",
-      "new_per_million_usd": "0.420000",
-      "old_per_million_usd": "0.480000",
-      "pct_change": -0.125,
-      "recovered_at": "2026-12-12T19:31:46.935960Z",
-      "recovered_per_million_usd": "0.200000",
       "settled_at": null,
       "settled_per_million_usd": null,
       "status": "recovered",
@@ -25130,6 +25096,23 @@
       "recovered_per_million_usd": null,
       "settled_at": "2026-12-13T01:01:58.653473Z",
       "settled_per_million_usd": "0.890000",
+      "status": "settled",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.114400",
+      "detected_at": "2026-12-06T20:01:45.012190Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.150000",
+      "field": "prompt",
+      "model_id": "z-ai/glm-5.3-flash",
+      "new_per_million_usd": "0.035600",
+      "old_per_million_usd": "0.150000",
+      "pct_change": -0.7626666666666667,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": "2026-12-13T20:01:45.142858Z",
+      "settled_per_million_usd": "0.074000",
       "status": "settled",
       "tier": null
     }

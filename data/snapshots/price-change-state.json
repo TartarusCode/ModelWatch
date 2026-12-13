@@ -22469,9 +22469,9 @@
       "pct_change": -0.7626666666666667,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-13T20:01:45.142858Z",
+      "settled_per_million_usd": "0.074000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23920,7 +23920,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-13T19:31:46.444419Z",
+  "generated_at": "2026-12-13T20:01:49.257162Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -47488,15 +47488,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.0356000000",
-        "confirmed_at": "2026-12-06T20:01:45.012190Z",
-        "confirmed_price": "0.0356000000",
-        "direction": "cut",
-        "episode_start_price": "0.15000000",
+        "anchor": "0.074000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "z-ai/glm-5.3-flash:batch": {
