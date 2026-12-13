@@ -2,17 +2,6 @@
   "model_id": "qwen/qwen3.5-9b",
   "points": [
     {
-      "completion_per_million": "0.08000000",
-      "image_per_million": null,
-      "input_cache_read_per_million": "0.049000000",
-      "input_cache_write_per_million": null,
-      "internal_reasoning_per_million": null,
-      "prompt_per_million": "0.054000000",
-      "recorded_at": "2026-11-13T15:01:46.328045Z",
-      "request_per_million": null,
-      "web_search_per_million": null
-    },
-    {
       "completion_per_million": "0.076000000",
       "image_per_million": null,
       "input_cache_read_per_million": "0.046000000",
@@ -5498,6 +5487,17 @@
       "internal_reasoning_per_million": null,
       "prompt_per_million": "0.085000000",
       "recorded_at": "2026-12-13T06:31:43.317807Z",
+      "request_per_million": null,
+      "web_search_per_million": null
+    },
+    {
+      "completion_per_million": "0.121000000",
+      "image_per_million": null,
+      "input_cache_read_per_million": "0.074000000",
+      "input_cache_write_per_million": null,
+      "internal_reasoning_per_million": null,
+      "prompt_per_million": "0.082000000",
+      "recorded_at": "2026-12-13T08:31:47.273085Z",
       "request_per_million": null,
       "web_search_per_million": null
     }
