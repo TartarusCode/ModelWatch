@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T13:02:03.389242Z",
+  "generated_at": "2026-12-13T13:31:53.185527Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -13889,7 +13889,7 @@
         "internal_reasoning": null,
         "prompt": "0.00003",
         "request": null,
-        "web_search": null
+        "web_search": "0.01"
       },
       "pricing_schedule": null,
       "supported_parameters": [
@@ -13907,7 +13907,7 @@
       ],
       "top_provider": {
         "context_length": 1050000,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 128000
       }
     },
