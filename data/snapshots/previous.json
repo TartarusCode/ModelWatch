@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:31:35.854331Z",
+  "generated_at": "2026-12-14T14:02:21.509259Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3688,7 +3688,7 @@
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000008012",
+        "prompt": "0.000000789356",
         "request": null,
         "web_search": null
       },
@@ -4180,18 +4180,23 @@
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
+        "logit_bias",
         "logprobs",
         "max_tokens",
+        "min_p",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
+        "repetition_penalty",
         "response_format",
+        "seed",
         "stop",
         "strict_tool_schemas",
         "structured_outputs",
         "temperature",
         "tool_choice",
         "tools",
+        "top_k",
         "top_logprobs",
         "top_p"
       ],
@@ -19405,12 +19410,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000116",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000071",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000079",
         "request": null,
         "web_search": null
       },
