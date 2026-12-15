@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T01:01:54.263914Z",
+  "generated_at": "2026-12-15T01:31:47.693556Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -1317,7 +1317,7 @@
         "top_p": null
       },
       "description": "Claude Opus 4.1 is an updated version of Anthropic’s flagship model, offering improved performance in coding, reasoning, and agentic tasks. It achieves 74.5% on SWE-bench Verified and shows notable gains...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-08",
       "id": "anthropic/claude-opus-4.1",
       "name": "Anthropic: Claude Opus 4.1",
       "pricing": {
@@ -1374,7 +1374,7 @@
         "top_p": null
       },
       "description": "Claude Opus 4.1 is an updated version of Anthropic’s flagship model, offering improved performance in coding, reasoning, and agentic tasks. It achieves 74.5% on SWE-bench Verified and shows notable gains...",
-      "expiration_date": null,
+      "expiration_date": "2026-12-28",
       "id": "anthropic/claude-opus-4.1:batch",
       "name": "Anthropic: Claude Opus 4.1 (batch)",
       "pricing": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015777",
+        "completion": "0.0000015013",
         "image": null,
-        "input_cache_read": "0.00000029",
+        "input_cache_read": "0.0000003",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000728456",
+        "prompt": "0.00000071839",
         "request": null,
         "web_search": null
       },
@@ -4388,7 +4388,7 @@
       "created": 1749137257,
       "default_parameters": {},
       "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through responses with enhanced accuracy...",
-      "expiration_date": null,
+      "expiration_date": "2026-12-28",
       "id": "google/gemini-2.5-pro-preview",
       "name": "Google: Gemini 2.5 Pro Preview 06-05",
       "pricing": {
@@ -4620,7 +4620,7 @@
         "top_p": null
       },
       "description": "Nano Banana Pro is Google’s most advanced image-generation and editing model, built on Gemini 3 Pro. It extends the original Nano Banana with significantly improved multimodal reasoning, real-world grounding, and...",
-      "expiration_date": null,
+      "expiration_date": "2026-12-28",
       "id": "google/gemini-3-pro-image-preview",
       "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
       "pricing": {
@@ -4727,7 +4727,7 @@
         "top_p": null
       },
       "description": "Gemini 3.1 Flash Image Preview, a.k.a. \"Nano Banana 2,\" is Google’s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed. It combines...",
-      "expiration_date": null,
+      "expiration_date": "2026-12-28",
       "id": "google/gemini-3.1-flash-image-preview",
       "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
       "pricing": {
@@ -4946,7 +4946,7 @@
         "top_p": null
       },
       "description": "Gemini 3.1 Flash Lite Preview is Google's high-efficiency model optimized for high-volume use cases. It outperforms Gemini 2.5 Flash Lite on overall quality and approaches Gemini 2.5 Flash performance across...",
-      "expiration_date": null,
+      "expiration_date": "2026-12-28",
       "id": "google/gemini-3.1-flash-lite-preview",
       "name": "Google: Gemini 3.1 Flash Lite Preview",
       "pricing": {
@@ -5497,7 +5497,7 @@
         "top_p": null
       },
       "description": "Gemini 3.6 Flash is a high-efficiency model from Google for coding, agentic workflows, and web and app development. It is designed to produce polished outputs with fewer unnecessary edits and...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-28",
       "id": "google/gemini-3.6-flash",
       "name": "Google: Gemini 3.6 Flash",
       "pricing": {
@@ -5559,7 +5559,7 @@
         "top_p": null
       },
       "description": "Gemini 3.6 Flash is a high-efficiency model from Google for coding, agentic workflows, and web and app development. It is designed to produce polished outputs with fewer unnecessary edits and...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-28",
       "id": "google/gemini-3.6-flash:batch",
       "name": "Google: Gemini 3.6 Flash (batch)",
       "pricing": {
@@ -5612,7 +5612,7 @@
       "created": 1786640581,
       "default_parameters": {},
       "description": "Gemini 3.7 Flash is a multimodal model from Google for fast agentic workflows, coding, and complex multi-step reasoning. It is designed for tasks that require responsive performance and reliable multi-step...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-28",
       "id": "google/gemini-3.7-flash",
       "name": "Google: Gemini 3.7 Flash",
       "pricing": {
@@ -5667,7 +5667,7 @@
       "created": 1786640581,
       "default_parameters": {},
       "description": "Gemini 3.7 Flash is a multimodal model from Google for fast agentic workflows, coding, and complex multi-step reasoning. It is designed for tasks that require responsive performance and reliable multi-step...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-28",
       "id": "google/gemini-3.7-flash:batch",
       "name": "Google: Gemini 3.7 Flash (batch)",
       "pricing": {
@@ -7168,7 +7168,7 @@
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0",
-        "request": null,
+        "request": "0.04",
         "web_search": null
       },
       "pricing_schedule": null,
@@ -7221,7 +7221,7 @@
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0",
-        "request": null,
+        "request": "0.08",
         "web_search": null
       },
       "pricing_schedule": null,
@@ -9287,12 +9287,12 @@
       "id": "minimax/minimax-m3.1-flash",
       "name": "MiniMax: MiniMax M3.1 Flash",
       "pricing": {
-        "completion": "0.0000003",
+        "completion": "0.0000006",
         "image": null,
-        "input_cache_read": "0.0000000075",
+        "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000075",
+        "prompt": "0.00000015",
         "request": null,
         "web_search": null
       },
@@ -11946,7 +11946,7 @@
       "created": 1744651381,
       "default_parameters": {},
       "description": "GPT-4.1 Mini is a mid-sized model delivering performance competitive with GPT-4o at substantially lower latency and cost. It retains a 1 million token context window and scores 45.1% on hard...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-14",
       "id": "openai/gpt-4.1-mini",
       "name": "OpenAI: GPT-4.1 Mini",
       "pricing": {
@@ -11996,7 +11996,7 @@
       "created": 1744651381,
       "default_parameters": {},
       "description": "GPT-4.1 Mini is a mid-sized model delivering performance competitive with GPT-4o at substantially lower latency and cost. It retains a 1 million token context window and scores 45.1% on hard...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-14",
       "id": "openai/gpt-4.1-mini:batch",
       "name": "OpenAI: GPT-4.1 Mini (batch)",
       "pricing": {
@@ -12608,7 +12608,7 @@
         "top_p": null
       },
       "description": "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and accuracy...",
-      "expiration_date": null,
+      "expiration_date": "2027-02-09",
       "id": "openai/gpt-5",
       "name": "OpenAI: GPT-5",
       "pricing": {
@@ -12724,7 +12724,7 @@
         "top_p": null
       },
       "description": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments. While limited in reasoning depth compared to its larger...",
-      "expiration_date": null,
+      "expiration_date": "2027-02-09",
       "id": "openai/gpt-5-nano",
       "name": "OpenAI: GPT-5 Nano",
       "pricing": {
@@ -16611,7 +16611,7 @@
         "top_p": null
       },
       "description": "The gpt-audio model is OpenAI's first generally available audio model. The new snapshot features an upgraded decoder for more natural sounding voices and maintains better voice consistency. Audio is priced...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-20",
       "id": "openai/gpt-audio",
       "name": "OpenAI: GPT Audio",
       "pricing": {
@@ -16670,7 +16670,7 @@
         "top_p": null
       },
       "description": "A cost-efficient version of GPT Audio. The new snapshot features an upgraded decoder for more natural sounding voices and maintains better voice consistency. Input is priced at $0.60 per million...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-20",
       "id": "openai/gpt-audio-mini",
       "name": "OpenAI: GPT Audio Mini",
       "pricing": {
