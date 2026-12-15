@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T16:01:52.651023Z",
+  "generated_at": "2026-12-15T16:31:56.120091Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015228",
+        "completion": "0.0000015369",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000084683",
+        "prompt": "0.00000083669",
         "request": null,
         "web_search": null
       },
@@ -24554,12 +24554,12 @@
       "id": "z-ai/glm-5.3-flash",
       "name": "Z.ai: GLM 5.3 Flash",
       "pricing": {
-        "completion": "0.000000184",
+        "completion": "0.00000024",
         "image": null,
-        "input_cache_read": "0.000000041",
+        "input_cache_read": "0.00000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000042",
+        "prompt": "0.000000074",
         "request": null,
         "web_search": null
       },
@@ -24589,8 +24589,8 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": false,
-        "max_completion_tokens": 943718
+        "is_moderated": true,
+        "max_completion_tokens": 131072
       }
     },
     "z-ai/glm-5.3-flash:batch": {
