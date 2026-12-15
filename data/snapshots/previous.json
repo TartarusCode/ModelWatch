@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:01:52.708187Z",
+  "generated_at": "2026-12-15T10:31:38.694484Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -11585,12 +11585,12 @@
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
       "name": "NVIDIA: Nemotron 3 Ultra",
       "pricing": {
-        "completion": "0.0000012",
+        "completion": "0.0000022",
         "image": null,
-        "input_cache_read": "0.00000006",
+        "input_cache_read": "0.0000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000003",
+        "prompt": "0.0000005",
         "request": null,
         "web_search": null
       },
@@ -11620,7 +11620,7 @@
       "top_provider": {
         "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 235929
+        "max_completion_tokens": 16384
       }
     },
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
