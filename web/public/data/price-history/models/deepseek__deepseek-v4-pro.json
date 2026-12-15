@@ -2,17 +2,6 @@
   "model_id": "deepseek/deepseek-v4-pro",
   "points": [
     {
-      "completion_per_million": "0.503208000000",
-      "image_per_million": null,
-      "input_cache_read_per_million": "0.020967000000",
-      "input_cache_write_per_million": null,
-      "internal_reasoning_per_million": null,
-      "prompt_per_million": "0.251604000000",
-      "recorded_at": "2026-11-08T13:01:43.443350Z",
-      "request_per_million": null,
-      "web_search_per_million": null
-    },
-    {
       "completion_per_million": "0.482676000000",
       "image_per_million": null,
       "input_cache_read_per_million": "0.0201115000000",
@@ -5498,6 +5487,17 @@
       "internal_reasoning_per_million": null,
       "prompt_per_million": "0.76571000000",
       "recorded_at": "2026-12-15T19:02:05.473068Z",
+      "request_per_million": null,
+      "web_search_per_million": null
+    },
+    {
+      "completion_per_million": "1.5863000000",
+      "image_per_million": null,
+      "input_cache_read_per_million": "0.21000000",
+      "input_cache_write_per_million": null,
+      "internal_reasoning_per_million": null,
+      "prompt_per_million": "0.74543000000",
+      "recorded_at": "2026-12-15T19:31:53.059653Z",
       "request_per_million": null,
       "web_search_per_million": null
     }
