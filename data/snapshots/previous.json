@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T15:01:53.117021Z",
+  "generated_at": "2026-12-15T15:32:00.068888Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3334,12 +3334,12 @@
       "id": "deepseek/deepseek-v3.2",
       "name": "DeepSeek: DeepSeek V3.2",
       "pricing": {
-        "completion": "0.00000042",
+        "completion": "0.00000038",
         "image": null,
-        "input_cache_read": "0.000000028",
+        "input_cache_read": "0.00000013",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000028",
+        "prompt": "0.00000026",
         "request": null,
         "web_search": null
       },
@@ -3364,9 +3364,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 131072,
+        "context_length": 163840,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 147456
       }
     },
     "deepseek/deepseek-v3.2-exp": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015075",
+        "completion": "0.0000015228",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000087725",
+        "prompt": "0.00000086711",
         "request": null,
         "web_search": null
       },
@@ -9407,12 +9407,12 @@
       "id": "minimax/minimax-m3.1-flash",
       "name": "MiniMax: MiniMax M3.1 Flash",
       "pricing": {
-        "completion": "0.0000006",
+        "completion": "0.0000003",
         "image": null,
-        "input_cache_read": "0.000000015",
+        "input_cache_read": "0.0000000075",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000015",
+        "prompt": "0.000000075",
         "request": null,
         "web_search": null
       },
@@ -19779,12 +19779,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.000000878",
+        "completion": "0.000000835",
         "image": null,
-        "input_cache_read": "0.000000105",
+        "input_cache_read": "0.0000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000117",
+        "prompt": "0.000000111",
         "request": null,
         "web_search": null
       },
