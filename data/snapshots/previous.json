@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:01:49.783360Z",
+  "generated_at": "2026-12-16T16:31:59.812025Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015228",
+        "completion": "0.0000015369",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000084683",
+        "prompt": "0.00000083669",
         "request": null,
         "web_search": null
       },
@@ -19040,10 +19040,10 @@
       "pricing": {
         "completion": "0.0000011",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000007",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000009",
+        "prompt": "0.0000001",
         "request": null,
         "web_search": null
       },
@@ -19070,7 +19070,7 @@
       "top_provider": {
         "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 16384
+        "max_completion_tokens": 235929
       }
     },
     "qwen/qwen3-vl-235b-a22b-instruct": {
@@ -19099,12 +19099,12 @@
       "id": "qwen/qwen3-vl-235b-a22b-instruct",
       "name": "Qwen: Qwen3 VL 235B A22B Instruct",
       "pricing": {
-        "completion": "0.00000088",
+        "completion": "0.0000019",
         "image": null,
-        "input_cache_read": "0.00000011",
+        "input_cache_read": "0.0000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000002",
+        "prompt": "0.00000021",
         "request": null,
         "web_search": null
       },
@@ -19129,9 +19129,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 262144,
+        "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 16384
+        "max_completion_tokens": 32768
       }
     },
     "qwen/qwen3-vl-30b-a3b-instruct": {
@@ -24609,12 +24609,12 @@
       "id": "z-ai/glm-5.1",
       "name": "Z.ai: GLM 5.1",
       "pricing": {
-        "completion": "0.0000044",
+        "completion": "0.0000029524",
         "image": null,
-        "input_cache_read": "0.00000026",
+        "input_cache_read": "0.00000017446",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000014",
+        "prompt": "0.0000009394",
         "request": null,
         "web_search": null
       },
