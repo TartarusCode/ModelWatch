@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:02:06.187812Z",
+  "generated_at": "2026-12-16T08:32:12.105898Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015027",
+        "completion": "0.0000015082",
         "image": null,
-        "input_cache_read": "0.00000022",
+        "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000559502",
+        "prompt": "0.000000888188",
         "request": null,
         "web_search": null
       },
@@ -8788,7 +8788,7 @@
         "max_completion_tokens": 524288
       }
     },
-    "meta/muse-ember-1.1:free": {
+    "meta/muse-ember-1.1": {
       "architecture": {
         "input_modalities": [
           "text",
@@ -8809,16 +8809,16 @@
       "created": 1796741635,
       "default_parameters": {},
       "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
-      "expiration_date": "2026-12-16",
-      "id": "meta/muse-ember-1.1:free",
-      "name": "Meta: Muse Ember 1.1 (free)",
+      "expiration_date": null,
+      "id": "meta/muse-ember-1.1",
+      "name": "Meta: Muse Ember 1.1",
       "pricing": {
-        "completion": "0",
+        "completion": "0.00000035",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.000000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0",
+        "prompt": "0.00000007",
         "request": null,
         "web_search": null
       },
@@ -8840,8 +8840,8 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": false,
-        "max_completion_tokens": 524288
+        "is_moderated": true,
+        "max_completion_tokens": 943718
       }
     },
     "meta/muse-glimmer-30b": {
