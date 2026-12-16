@@ -24311,7 +24311,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-16T11:02:02.713918Z",
+  "generated_at": "2026-12-16T11:31:49.846447Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -44028,15 +44028,15 @@
         "anchor": "1.000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "1.000000",
+        "pending_builds": 1,
+        "pending_price": "0.75000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
-        "anchor": "0.05000000",
+        "anchor": "0.0325000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44050,12 +44050,12 @@
         "anchor": "0.15000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.15000000",
+        "pending_builds": 1,
+        "pending_price": "0.065000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "qwen/qwen3.5-397b-a17b": {
