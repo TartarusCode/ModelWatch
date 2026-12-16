@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T21:01:49.416326Z",
+  "generated_at": "2026-12-16T21:31:48.767049Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3688,7 +3688,7 @@
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000071501",
+        "prompt": "0.00000070487",
         "request": null,
         "web_search": null
       },
@@ -22505,22 +22505,14 @@
       },
       "pricing_schedule": null,
       "supported_parameters": [
-        "frequency_penalty",
         "include_reasoning",
-        "logit_bias",
-        "logprobs",
         "max_tokens",
-        "min_p",
-        "presence_penalty",
         "reasoning",
         "reasoning_effort",
-        "repetition_penalty",
         "stop",
         "temperature",
         "tool_choice",
         "tools",
-        "top_k",
-        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
