@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:31:41.321338Z",
+  "generated_at": "2026-12-16T19:02:04.786174Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3685,10 +3685,10 @@
       "pricing": {
         "completion": "0.0000015793",
         "image": null,
-        "input_cache_read": "0.0000002",
+        "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000077585",
+        "prompt": "0.00000076571",
         "request": null,
         "web_search": null
       },
@@ -4167,12 +4167,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1214",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
       "pricing": {
-        "completion": "0.0000005",
+        "completion": "0.00000022",
         "image": null,
-        "input_cache_read": "0.00000001",
+        "input_cache_read": "0.000000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000036",
+        "prompt": "0.000000035",
         "request": null,
         "web_search": null
       },
@@ -4205,7 +4205,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 131072
       }
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
@@ -7977,12 +7977,12 @@
       "id": "juice/juice-1",
       "name": "MagicPath: Juice 1",
       "pricing": {
-        "completion": "0.000022",
+        "completion": "0.0000176",
         "image": null,
         "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000004",
+        "prompt": "0.0000032",
         "request": null,
         "web_search": null
       },
@@ -17674,6 +17674,7 @@
         "logprobs",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -19490,12 +19491,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000098",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.00000006",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000067",
         "request": null,
         "web_search": null
       },
