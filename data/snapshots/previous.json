@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:02:04.786174Z",
+  "generated_at": "2026-12-16T19:31:32.689632Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015793",
+        "completion": "0.0000015087",
         "image": null,
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000076571",
+        "prompt": "0.00000075557",
         "request": null,
         "web_search": null
       },
@@ -6965,12 +6965,12 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Google: Gemma 4 26B A4B ",
       "pricing": {
-        "completion": "0.00000027",
+        "completion": "0.0000002295",
         "image": null,
-        "input_cache_read": "0.000000045",
+        "input_cache_read": "0.00000003825",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000009",
+        "prompt": "0.0000000765",
         "request": null,
         "web_search": null
       },
@@ -16722,6 +16722,7 @@
       "pricing_schedule": null,
       "supported_parameters": [
         "include_reasoning",
+        "max_completion_tokens",
         "max_tokens",
         "reasoning",
         "reasoning_effort",
@@ -17232,7 +17233,7 @@
       "context_length": 2000000,
       "created": 1793885889,
       "default_parameters": {},
-      "description": "Auto is OpenRouter’s flagship model router, built for general-purpose usage. It adapts to each request, choosing cost-optimal models and adjusting reasoning effort. It balances task difficulty, benchmark results, live prices,...",
+      "description": "Auto is OpenRouter’s flagship model router, built for general-purpose usage. Each request bills at the routed model's rate (API pricing shows -1). It adapts to each request, choosing cost-optimal models...",
       "expiration_date": null,
       "id": "openrouter/auto",
       "name": "Auto Router",
@@ -17300,7 +17301,7 @@
       "context_length": 2000000,
       "created": 1784311165,
       "default_parameters": {},
-      "description": "The experimental version of our Auto Router where we test new improvements. Use it to get the latest and greatest version of our general purpose auto router, but expect beta...",
+      "description": "The experimental version of our Auto Router where we test new improvements. Each request bills at the routed model's rate (API pricing shows -1). Use it to get the latest...",
       "expiration_date": null,
       "id": "openrouter/auto-beta",
       "name": "Auto Router (Beta)",
@@ -17368,7 +17369,7 @@
       "context_length": 2000000,
       "created": 1793884321,
       "default_parameters": {},
-      "description": "Auto Code is OpenRouter’s router built specifically for coding agents and harnesses. It uses the same routing engine as the [Auto Router](https://openrouter.ai/openrouter/auto), with every request treated as part of an...",
+      "description": "Auto Code is OpenRouter’s router built specifically for coding agents and harnesses. Each request bills at the routed model's rate (API pricing shows -1). It uses the same routing engine...",
       "expiration_date": null,
       "id": "openrouter/auto-code",
       "name": "Auto Code",
@@ -17544,7 +17545,7 @@
         "top_k": null,
         "top_p": null
       },
-      "description": "Fusion turns your prompt into a small multi-model deliberation. A panel of expert models (see below) analyzes your prompt in parallel with web search and web fetch enabled, then a...",
+      "description": "Fusion turns your prompt into a small multi-model deliberation. Each request bills at the rates of the models it calls (API pricing shows -1). A panel of expert models (see...",
       "expiration_date": null,
       "id": "openrouter/fusion",
       "name": "OpenRouter: Fusion",
@@ -17589,7 +17590,7 @@
         "top_k": null,
         "top_p": null
       },
-      "description": "The Pareto Router maintains a tiered shortlist of strong coding models, ranked by [Artificial Analysis](https://artificialanalysis.ai/) coding percentiles. Set min_coding_score between 0 and 1 on the [pareto-router plugin](https://openrouter.ai/docs/guides/routing/routers/pareto-router#the-min_coding_score-parameter) to control how...",
+      "description": "The Pareto Router maintains a tiered shortlist of strong coding models, ranked by [Artificial Analysis](https://artificialanalysis.ai/) coding percentiles. Each request bills at the routed model's rate (API pricing shows -1). Set...",
       "expiration_date": null,
       "id": "openrouter/pareto-code",
       "name": "Pareto Code Router",
@@ -19491,12 +19492,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000098",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.00000006",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000067",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
