@@ -25469,7 +25469,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-17T23:01:36.080049Z",
+  "generated_at": "2026-12-17T23:31:46.123996Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "-0.050000",
@@ -25507,57 +25507,6 @@
     }
   ],
   "settled_changes": [
-    {
-      "delta_per_million_usd": "-0.300000",
-      "detected_at": "2026-12-09T23:01:43.363891Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.600000",
-      "field": "prompt",
-      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
-      "new_per_million_usd": "0.300000",
-      "old_per_million_usd": "0.600000",
-      "pct_change": -0.5,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-16T23:01:45.847557Z",
-      "settled_per_million_usd": "0.500000",
-      "status": "settled",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "-0.100000",
-      "detected_at": "2026-12-09T23:01:43.363891Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.200000",
-      "field": "prompt",
-      "model_id": "google/gemma-4-31b-it",
-      "new_per_million_usd": "0.100000",
-      "old_per_million_usd": "0.200000",
-      "pct_change": -0.5,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-16T23:01:45.847557Z",
-      "settled_per_million_usd": "0.200000",
-      "status": "settled",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "-0.060000",
-      "detected_at": "2026-12-09T23:01:43.363891Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.400000",
-      "field": "completion",
-      "model_id": "google/gemma-4-31b-it",
-      "new_per_million_usd": "0.340000",
-      "old_per_million_usd": "0.400000",
-      "pct_change": -0.15,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-16T23:01:45.847557Z",
-      "settled_per_million_usd": "0.400000",
-      "status": "settled",
-      "tier": null
-    },
     {
       "delta_per_million_usd": "-0.190000",
       "detected_at": "2026-12-10T07:31:41.485850Z",
