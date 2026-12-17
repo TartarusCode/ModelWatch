@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T00:01:51.795267Z",
+  "generated_at": "2026-12-17T00:31:54.705775Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3685,10 +3685,10 @@
       "pricing": {
         "completion": "0.0000015804",
         "image": null,
-        "input_cache_read": "0.00000021",
+        "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000064403",
+        "prompt": "0.0000006322",
         "request": null,
         "web_search": null
       },
@@ -15334,7 +15334,7 @@
       ],
       "top_provider": {
         "context_length": 1050000,
-        "is_moderated": true,
+        "is_moderated": false,
         "max_completion_tokens": 128000
       }
     },
@@ -19551,12 +19551,12 @@
       "id": "qwen/qwen3.5-397b-a17b",
       "name": "Qwen: Qwen3.5 397B A17B",
       "pricing": {
-        "completion": "0.0000036",
+        "completion": "0.000003",
         "image": null,
-        "input_cache_read": "0.00000012",
+        "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000006",
+        "prompt": "0.00000045",
         "request": null,
         "web_search": null
       },
@@ -19583,9 +19583,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 256000,
+        "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 64000
+        "max_completion_tokens": 81920
       }
     },
     "qwen/qwen3.5-9b": {
@@ -20474,12 +20474,12 @@
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen: Qwen3.8 27B",
       "pricing": {
-        "completion": "0.000003",
+        "completion": "0.0000015",
         "image": null,
-        "input_cache_read": "0.0000001",
+        "input_cache_read": "0.0000000175",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000045",
+        "prompt": "0.000000035",
         "request": null,
         "web_search": null
       },
@@ -20510,9 +20510,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1000000,
+        "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 900000
+        "max_completion_tokens": 131072
       }
     },
     "qwen/qwen3.8-27b:batch": {
@@ -24616,7 +24616,6 @@
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
-        "logit_bias",
         "logprobs",
         "max_tokens",
         "presence_penalty",
