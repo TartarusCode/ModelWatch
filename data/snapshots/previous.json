@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:01:51.509930Z",
+  "generated_at": "2026-12-17T04:32:00.321466Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3746,12 +3746,12 @@
       "id": "deepseek/deepseek-v4-pro-0813",
       "name": "DeepSeek: DeepSeek V4 Pro 0813",
       "pricing": {
-        "completion": "0.00000396",
+        "completion": "0.00000198",
         "image": null,
-        "input_cache_read": "0.000000044",
+        "input_cache_read": "0.000000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000132",
+        "prompt": "0.00000066",
         "request": null,
         "web_search": null
       },
@@ -9037,7 +9037,7 @@
         "internal_reasoning": null,
         "prompt": "0.00000125",
         "request": null,
-        "web_search": null
+        "web_search": "0.0025"
       },
       "pricing_schedule": null,
       "supported_parameters": [
@@ -9057,7 +9057,7 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 943718
       }
     },
@@ -19492,12 +19492,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000109",
+        "completion": "0.000000115",
         "image": null,
-        "input_cache_read": "0.000000067",
+        "input_cache_read": "0.00000007",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000074",
+        "prompt": "0.000000078",
         "request": null,
         "web_search": null
       },
