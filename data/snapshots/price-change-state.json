@@ -24498,7 +24498,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-17T14:31:42.358600Z",
+  "generated_at": "2026-12-17T15:02:02.216581Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -44511,7 +44511,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.878000000",
+        "anchor": "0.9000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44522,7 +44522,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.105000000",
+        "anchor": "0.108000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44533,7 +44533,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.117000000",
+        "anchor": "0.12000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45350,15 +45350,15 @@
         "anchor": "1.875000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "1.875000000",
+        "pending_builds": 1,
+        "pending_price": "2.5000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
-        "anchor": "0.0375000000",
+        "anchor": "0.05000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45372,12 +45372,12 @@
         "anchor": "0.15000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.15000000",
+        "pending_builds": 1,
+        "pending_price": "0.2000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "reflection/beam-1.0-501b-a23b": {
