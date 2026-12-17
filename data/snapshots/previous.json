@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T11:01:43.179131Z",
+  "generated_at": "2026-12-17T11:31:59.779931Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3334,12 +3334,12 @@
       "id": "deepseek/deepseek-v3.2",
       "name": "DeepSeek: DeepSeek V3.2",
       "pricing": {
-        "completion": "0.00000042",
+        "completion": "0.00000038",
         "image": null,
-        "input_cache_read": "0.000000028",
+        "input_cache_read": "0.00000013",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000028",
+        "prompt": "0.00000026",
         "request": null,
         "web_search": null
       },
@@ -3364,9 +3364,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 131072,
+        "context_length": 163840,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 147456
       }
     },
     "deepseek/deepseek-v3.2-exp": {
