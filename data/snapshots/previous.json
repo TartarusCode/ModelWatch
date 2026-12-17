@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:01:53.013520Z",
+  "generated_at": "2026-12-17T08:31:57.993337Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -19492,12 +19492,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000116",
+        "completion": "0.000000114",
         "image": null,
-        "input_cache_read": "0.000000071",
+        "input_cache_read": "0.00000007",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000079",
+        "prompt": "0.000000078",
         "request": null,
         "web_search": null
       },
@@ -21126,12 +21126,12 @@
       "id": "reflection/beam-1.0-501b-a23b",
       "name": "Reflection: Beam 1.0 501B A23B",
       "pricing": {
-        "completion": "0.000001",
+        "completion": "0.0000004",
         "image": null,
-        "input_cache_read": "0.00000004",
+        "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000026",
+        "prompt": "0.000000125",
         "request": null,
         "web_search": null
       },
@@ -21161,7 +21161,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 131072
       }
     },
     "rekaai/reka-edge": {
