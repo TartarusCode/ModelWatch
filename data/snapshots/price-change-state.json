@@ -24496,9 +24496,43 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.050000",
+      "detected_at": "2026-12-17T15:31:31.629625Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.150000",
+      "field": "prompt",
+      "model_id": "radixark/daisyrose-27b",
+      "new_per_million_usd": "0.200000",
+      "old_per_million_usd": "0.150000",
+      "pct_change": 0.3333333333333333,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.625000",
+      "detected_at": "2026-12-17T15:31:31.629625Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "1.875000",
+      "field": "completion",
+      "model_id": "radixark/daisyrose-27b",
+      "new_per_million_usd": "2.500000",
+      "old_per_million_usd": "1.875000",
+      "pct_change": 0.3333333333333333,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-17T15:02:02.216581Z",
+  "generated_at": "2026-12-17T15:31:34.680602Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -28338,7 +28372,7 @@
     },
     "deepseek/deepseek-v4-pro": {
       "completion": {
-        "anchor": "1.5082000000",
+        "anchor": "1.5228000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45347,15 +45381,15 @@
     },
     "radixark/daisyrose-27b": {
       "completion": {
-        "anchor": "1.875000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "2.5000000",
+        "confirmed_at": "2026-12-17T15:31:31.629625Z",
+        "confirmed_price": "2.5000000",
         "direction": "hike",
         "episode_start_price": "1.875000000",
-        "pending_builds": 1,
-        "pending_price": "2.5000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.05000000",
@@ -45369,15 +45403,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.15000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.2000000",
+        "confirmed_at": "2026-12-17T15:31:31.629625Z",
+        "confirmed_price": "0.2000000",
         "direction": "hike",
         "episode_start_price": "0.15000000",
-        "pending_builds": 1,
-        "pending_price": "0.2000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "reflection/beam-1.0-501b-a23b": {
