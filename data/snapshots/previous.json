@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:32:00.846482Z",
+  "generated_at": "2026-12-17T18:02:11.211498Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3993,12 +3993,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1017",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
       "pricing": {
-        "completion": "0.00000025",
+        "completion": "0.0000004",
         "image": null,
-        "input_cache_read": "0.0000000025",
+        "input_cache_read": "0.000000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000045",
+        "prompt": "0.0000001",
         "request": null,
         "web_search": null
       },
@@ -9655,7 +9655,7 @@
         "tokenizer": "Other"
       },
       "canonical_slug": "minimax/minimax-m4-20261203",
-      "context_length": 1000000,
+      "context_length": 1048576,
       "created": 1796311489,
       "default_parameters": {},
       "description": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon...",
@@ -9674,14 +9674,23 @@
       },
       "pricing_schedule": null,
       "supported_parameters": [
+        "frequency_penalty",
         "include_reasoning",
+        "logit_bias",
+        "logprobs",
         "max_tokens",
+        "presence_penalty",
         "reasoning",
         "reasoning_effort",
+        "repetition_penalty",
         "response_format",
+        "stop",
+        "structured_outputs",
         "temperature",
         "tool_choice",
         "tools",
+        "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
@@ -19558,12 +19567,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000112",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000069",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000076",
         "request": null,
         "web_search": null
       },
