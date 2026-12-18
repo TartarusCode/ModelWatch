@@ -24751,9 +24751,43 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.100000",
+      "detected_at": "2026-12-18T14:01:53.732479Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.200000",
+      "field": "prompt",
+      "model_id": "google/gemma-4-31b-it",
+      "new_per_million_usd": "0.100000",
+      "old_per_million_usd": "0.200000",
+      "pct_change": -0.5,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.060000",
+      "detected_at": "2026-12-18T14:01:53.732479Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.400000",
+      "field": "completion",
+      "model_id": "google/gemma-4-31b-it",
+      "new_per_million_usd": "0.340000",
+      "old_per_million_usd": "0.400000",
+      "pct_change": -0.15,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-18T13:31:25.856814Z",
+  "generated_at": "2026-12-18T14:01:59.958219Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -32476,15 +32510,15 @@
     },
     "google/gemma-4-31b-it": {
       "completion": {
-        "anchor": "0.4000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.34000000",
+        "confirmed_at": "2026-12-18T14:01:53.732479Z",
+        "confirmed_price": "0.34000000",
         "direction": "cut",
         "episode_start_price": "0.4000000",
-        "pending_builds": 1,
-        "pending_price": "0.34000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.05000000",
@@ -32498,15 +32532,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.2000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.1000000",
+        "confirmed_at": "2026-12-18T14:01:53.732479Z",
+        "confirmed_price": "0.1000000",
         "direction": "cut",
         "episode_start_price": "0.2000000",
-        "pending_builds": 1,
-        "pending_price": "0.1000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "google/gemma-4-31b-it:batch": {
@@ -44626,7 +44660,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.111000000",
+        "anchor": "0.125000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44637,7 +44671,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.068000000",
+        "anchor": "0.0765000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44648,7 +44682,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.075000000",
+        "anchor": "0.085000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44838,7 +44872,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.878000000",
+        "anchor": "0.9000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44849,7 +44883,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.105000000",
+        "anchor": "0.108000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44860,7 +44894,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.117000000",
+        "anchor": "0.12000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
