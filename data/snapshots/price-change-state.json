@@ -24566,7 +24566,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-18T01:01:40.328069Z",
+  "generated_at": "2026-12-18T01:32:00.199323Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -32397,6 +32397,19 @@
     "google/lyria-3-pro-preview": {
       "request": {
         "anchor": "80000.00",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
+        "pending_builds": 0,
+        "pending_price": null,
+        "recovery_builds": 0,
+        "status": "idle"
+      }
+    },
+    "google/lyria-4": {
+      "request": {
+        "anchor": "100000.0",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44391,7 +44404,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.125000000",
+        "anchor": "0.112000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44402,7 +44415,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.0765000000",
+        "anchor": "0.068000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44413,7 +44426,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.085000000",
+        "anchor": "0.076000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -48346,7 +48359,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.041000000",
+        "anchor": "0.02000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -48357,7 +48370,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.042000000",
+        "anchor": "0.074000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
