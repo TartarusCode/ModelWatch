@@ -477,6 +477,23 @@
       "tier": null
     },
     {
+      "delta_per_million_usd": "-0.054000",
+      "detected_at": "2026-12-18T17:31:42.666776Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.150000",
+      "field": "completion",
+      "model_id": "nvidia/nemotron-3.5-lightning",
+      "new_per_million_usd": "0.096000",
+      "old_per_million_usd": "0.150000",
+      "pct_change": -0.36,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
       "delta_per_million_usd": "-1.020000",
       "detected_at": "2026-12-13T01:01:58.653473Z",
       "direction": "cut",
@@ -25841,9 +25858,26 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.054000",
+      "detected_at": "2026-12-18T17:31:42.666776Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.150000",
+      "field": "completion",
+      "model_id": "nvidia/nemotron-3.5-lightning",
+      "new_per_million_usd": "0.096000",
+      "old_per_million_usd": "0.150000",
+      "pct_change": -0.36,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-18T17:01:39.983565Z",
+  "generated_at": "2026-12-18T17:31:56.424945Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "-0.127500",
