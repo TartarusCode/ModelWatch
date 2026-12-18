@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T18:01:55.903066Z",
+  "generated_at": "2026-12-18T18:31:40.355267Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -6566,6 +6566,7 @@
         "reasoning_effort",
         "response_format",
         "seed",
+        "stop",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -19627,12 +19628,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000107",
+        "completion": "0.000000075",
         "image": null,
-        "input_cache_read": "0.000000065",
+        "input_cache_read": "0.000000046",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000073",
+        "prompt": "0.000000051",
         "request": null,
         "web_search": null
       },
