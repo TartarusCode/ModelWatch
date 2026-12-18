@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T03:01:55.445767Z",
+  "generated_at": "2026-12-18T03:31:49.752383Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -364,12 +364,12 @@
       "id": "amazon/ergo-1.0:tee",
       "name": "Amazon Ergo (TEE)",
       "pricing": {
-        "completion": "0.0000019875",
+        "completion": "0.00000265",
         "image": null,
-        "input_cache_read": "0.00000002135625",
+        "input_cache_read": "0.000000028475",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000006375",
+        "prompt": "0.00000085",
         "request": null,
         "web_search": null
       },
@@ -7324,12 +7324,12 @@
       "id": "google/gemma-4-31b-it:tee",
       "name": "Google: Gemma 4 31B (TEE)",
       "pricing": {
-        "completion": "0.000000296",
+        "completion": "0.00000037",
         "image": null,
-        "input_cache_read": "0.00000005664",
+        "input_cache_read": "0.0000000708",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000096",
+        "prompt": "0.00000012",
         "request": null,
         "web_search": null
       },
@@ -9991,12 +9991,12 @@
       "id": "mistralai/mistral-5-flash",
       "name": "Mistral: Mistral 5 Flash",
       "pricing": {
-        "completion": "0.0000003",
+        "completion": "0.00000024",
         "image": null,
-        "input_cache_read": "0.0000000125",
+        "input_cache_read": "0.00000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000105",
+        "prompt": "0.000000084",
         "request": null,
         "web_search": null
       },
@@ -10046,12 +10046,12 @@
       "id": "mistralai/mistral-5-nano",
       "name": "Mistral: Mistral 5 Nano",
       "pricing": {
-        "completion": "0.00000015",
+        "completion": "0.00000012",
         "image": null,
-        "input_cache_read": "0.00000000625",
+        "input_cache_read": "0.000000005",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000525",
+        "prompt": "0.000000042",
         "request": null,
         "web_search": null
       },
@@ -19308,12 +19308,12 @@
       "id": "qwen/qwen3.5-27b:tee",
       "name": "Qwen: Qwen3.5-27B (TEE)",
       "pricing": {
-        "completion": "0.0000015",
+        "completion": "0.00000188",
         "image": null,
-        "input_cache_read": "0.000000045",
+        "input_cache_read": "0.00000005625",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000018",
+        "prompt": "0.000000225",
         "request": null,
         "web_search": null
       },
@@ -20363,12 +20363,12 @@
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen: Qwen3.8 27B",
       "pricing": {
-        "completion": "0.000003",
+        "completion": "0.00000135",
         "image": null,
-        "input_cache_read": "0.0000001",
+        "input_cache_read": "0.000000018",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000045",
+        "prompt": "0.00000004",
         "request": null,
         "web_search": null
       },
@@ -20399,9 +20399,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1000000,
+        "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 900000
+        "max_completion_tokens": 65536
       }
     },
     "qwen/qwen3.8-27b:batch": {
