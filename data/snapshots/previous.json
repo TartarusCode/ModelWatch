@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:32:06.249920Z",
+  "generated_at": "2026-12-18T17:01:39.983565Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -6643,6 +6643,67 @@
         "max_completion_tokens": 943718
       }
     },
+    "google/gemini-helium": {
+      "architecture": {
+        "input_modalities": [
+          "audio",
+          "file",
+          "image",
+          "text",
+          "video"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file+audio+video->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Gemini"
+      },
+      "canonical_slug": "google/gemini-helium-20261218",
+      "context_length": 1048576,
+      "created": 1797612338,
+      "default_parameters": {
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null
+      },
+      "description": "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search.",
+      "expiration_date": null,
+      "id": "google/gemini-helium",
+      "name": "Google: Gemini Helium",
+      "pricing": {
+        "completion": "0.0000075",
+        "image": "0.0000015",
+        "input_cache_read": "0.000000075",
+        "input_cache_write": null,
+        "internal_reasoning": "0.0000075",
+        "prompt": "0.0000015",
+        "request": null,
+        "web_search": "0.014"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1048576,
+        "is_moderated": false,
+        "max_completion_tokens": 65536
+      }
+    },
     "google/gemini-nano-banana-2.1": {
       "architecture": {
         "input_modalities": [
@@ -8922,12 +8983,12 @@
       "id": "meta/muse-glimmer-30b",
       "name": "Meta: Muse Glimmer 30B",
       "pricing": {
-        "completion": "0.0000009",
+        "completion": "0.0000012",
         "image": null,
-        "input_cache_read": "0.00000002",
+        "input_cache_read": "0.00000004",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000013",
+        "prompt": "0.0000003",
         "request": null,
         "web_search": null
       },
@@ -8957,7 +9018,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 117964
+        "max_completion_tokens": 16384
       }
     },
     "meta/muse-glimmer-30b:batch": {
@@ -11985,7 +12046,7 @@
         "tokenizer": "Other"
       },
       "canonical_slug": "nvidia/nemotron-3.5-lightning-20260807",
-      "context_length": 1048576,
+      "context_length": 262144,
       "created": 1786452751,
       "default_parameters": {},
       "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
@@ -11993,12 +12054,12 @@
       "id": "nvidia/nemotron-3.5-lightning",
       "name": "NVIDIA: Nemotron 3.5 Lightning",
       "pricing": {
-        "completion": "0.00000015",
+        "completion": "0.000000096",
         "image": null,
-        "input_cache_read": "0.000000006",
+        "input_cache_read": "0.00000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000003",
+        "prompt": "0.00000002",
         "request": null,
         "web_search": null
       },
@@ -12025,9 +12086,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048576,
+        "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 65536
       }
     },
     "nvidia/nemotron-3.5-lightning:free": {
@@ -19636,12 +19697,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000104",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000064",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000071",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
