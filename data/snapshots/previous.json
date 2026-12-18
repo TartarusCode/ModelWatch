@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T03:31:49.752383Z",
+  "generated_at": "2026-12-18T04:01:51.045080Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -305,14 +305,14 @@
       "id": "amazon/ergo-1.0",
       "name": "Amazon Ergo",
       "pricing": {
-        "completion": "0.000003",
+        "completion": "0.00000234",
         "image": null,
-        "input_cache_read": "0.00000003",
+        "input_cache_read": "0.00000002574",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000001",
+        "prompt": "0.00000078",
         "request": null,
-        "web_search": "0.012"
+        "web_search": null
       },
       "pricing_schedule": null,
       "supported_parameters": [
@@ -338,8 +338,8 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048568,
-        "is_moderated": true,
+        "context_length": 1048576,
+        "is_moderated": false,
         "max_completion_tokens": 131072
       }
     },
@@ -7015,12 +7015,12 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Google: Gemma 4 26B A4B ",
       "pricing": {
-        "completion": "0.0000002295",
+        "completion": "0.000000120553",
         "image": null,
-        "input_cache_read": "0.00000003825",
+        "input_cache_read": "0.000000009225",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000765",
+        "prompt": "0.000000032878",
         "request": null,
         "web_search": null
       },
@@ -7134,12 +7134,12 @@
       "id": "google/gemma-4-26b-a4b-it:tee",
       "name": "Google: Gemma 4 26B A4B  (TEE)",
       "pricing": {
-        "completion": "0.000000117",
+        "completion": "0.000000146",
         "image": null,
-        "input_cache_read": "0.00000000864",
+        "input_cache_read": "0.0000000108",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000032",
+        "prompt": "0.00000004",
         "request": null,
         "web_search": null
       },
@@ -19507,12 +19507,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000107",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000065",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000072",
         "request": null,
         "web_search": null
       },
@@ -19819,12 +19819,12 @@
       "id": "qwen/qwen3.6-27b:tee",
       "name": "Qwen: Qwen3.6 27B (TEE)",
       "pricing": {
-        "completion": "0.00000243",
+        "completion": "0.00000304",
         "image": null,
-        "input_cache_read": "0.00000009462",
+        "input_cache_read": "0.0000001178",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000249",
+        "prompt": "0.00000031",
         "request": null,
         "web_search": null
       },
@@ -20495,12 +20495,12 @@
       "id": "qwen/qwen3.8-27b:tee",
       "name": "Qwen: Qwen3.8 27B (TEE)",
       "pricing": {
-        "completion": "0.00000125",
+        "completion": "0.00000156",
         "image": null,
-        "input_cache_read": "0.00000001632",
+        "input_cache_read": "0.0000000204",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000006",
+        "prompt": "0.000000075",
         "request": null,
         "web_search": null
       },
@@ -20914,12 +20914,12 @@
       "id": "qwen/qwen4-35b-a3b:tee",
       "name": "Qwen: Qwen4 35B A3B (TEE)",
       "pricing": {
-        "completion": "0.000000175",
+        "completion": "0.00000022",
         "image": null,
-        "input_cache_read": "0.00000000145",
+        "input_cache_read": "0.0000000018",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000029",
+        "prompt": "0.000000036",
         "request": null,
         "web_search": null
       },
@@ -22499,12 +22499,12 @@
       "id": "thinkingmachines/inkling-2-mini",
       "name": "Thinking Machines: Inkling 2 Mini",
       "pricing": {
-        "completion": "0.00000024",
+        "completion": "0.000000099",
         "image": null,
-        "input_cache_read": "0.000000012",
+        "input_cache_read": "0.00000001176",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000006",
+        "prompt": "0.00000002475",
         "request": null,
         "web_search": null
       },
@@ -22561,12 +22561,12 @@
       "id": "thinkingmachines/inkling-2-mini:tee",
       "name": "Thinking Machines: Inkling 2 Mini (TEE)",
       "pricing": {
-        "completion": "0.0000000965",
+        "completion": "0.00000024",
         "image": null,
-        "input_cache_read": "0.0000000113993",
+        "input_cache_read": "0.00000002838",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000000241",
+        "prompt": "0.00000006",
         "request": null,
         "web_search": null
       },
