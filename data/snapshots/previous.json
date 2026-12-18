@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:31:57.293996Z",
+  "generated_at": "2026-12-18T23:31:40.910998Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3701,6 +3701,7 @@
         "max_completion_tokens",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -3889,6 +3890,7 @@
         "logprobs",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -4356,12 +4358,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1214:batch",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
       "pricing": {
-        "completion": "0.00000019",
+        "completion": "0.000000152",
         "image": null,
-        "input_cache_read": "0.000000002",
+        "input_cache_read": "0.000000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000018",
+        "prompt": "0.000000014",
         "request": null,
         "web_search": null
       },
@@ -7274,12 +7276,12 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Google: Gemma 4 26B A4B ",
       "pricing": {
-        "completion": "0.000000120553",
+        "completion": "0.00000016875",
         "image": null,
-        "input_cache_read": "0.000000009225",
+        "input_cache_read": "0.000000028125",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000032878",
+        "prompt": "0.00000005625",
         "request": null,
         "web_search": null
       },
@@ -7568,7 +7570,7 @@
         "tokenizer": "Gemma"
       },
       "canonical_slug": "google/gemma-4-31b-it-20260402",
-      "context_length": 131072,
+      "context_length": 262144,
       "created": 1775148486,
       "default_parameters": {
         "frequency_penalty": null,
@@ -7583,12 +7585,12 @@
       "id": "google/gemma-4-31b-it:tee",
       "name": "Google: Gemma 4 31B (TEE)",
       "pricing": {
-        "completion": "0.00000037",
+        "completion": "0.000000296",
         "image": null,
-        "input_cache_read": "0.0000000708",
+        "input_cache_read": "0.00000005664",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000012",
+        "prompt": "0.000000096",
         "request": null,
         "web_search": null
       },
@@ -7604,6 +7606,7 @@
         "response_format",
         "seed",
         "stop",
+        "strict_tool_schemas",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -7613,9 +7616,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 131072,
-        "is_moderated": false,
-        "max_completion_tokens": 65536
+        "context_length": 262144,
+        "is_moderated": true,
+        "max_completion_tokens": 235929
       }
     },
     "google/lyria-3-clip-preview": {
@@ -17674,7 +17677,7 @@
       "top_provider": {
         "context_length": null,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 128000
       }
     },
     "openrouter/auto-beta": {
@@ -17742,7 +17745,7 @@
       "top_provider": {
         "context_length": null,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 128000
       }
     },
     "openrouter/auto-code": {
@@ -17810,7 +17813,7 @@
       "top_provider": {
         "context_length": null,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 128000
       }
     },
     "openrouter/bodybuilder": {
@@ -19889,12 +19892,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000099",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.00000006",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.000000067",
         "request": null,
         "web_search": null
       },
@@ -20263,12 +20266,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.0000009",
+        "completion": "0.000000878",
         "image": null,
-        "input_cache_read": "0.000000108",
+        "input_cache_read": "0.000000105",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000012",
+        "prompt": "0.000000117",
         "request": null,
         "web_search": null
       },
@@ -21230,12 +21233,12 @@
       "id": "qwen/qwen4-35b-a3b",
       "name": "Qwen: Qwen4 35B A3B",
       "pricing": {
-        "completion": "0.00000036",
+        "completion": "0.00000015",
         "image": null,
-        "input_cache_read": "0.000000003",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000006",
+        "prompt": "0.00000002",
         "request": null,
         "web_search": null
       },
@@ -21264,7 +21267,7 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048576,
+        "context_length": 500000,
         "is_moderated": false,
         "max_completion_tokens": 65536
       }
@@ -21296,12 +21299,12 @@
       "id": "qwen/qwen4-35b-a3b:tee",
       "name": "Qwen: Qwen4 35B A3B (TEE)",
       "pricing": {
-        "completion": "0.00000022",
+        "completion": "0.000000175",
         "image": null,
-        "input_cache_read": "0.0000000018",
+        "input_cache_read": "0.00000000145",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000036",
+        "prompt": "0.000000029",
         "request": null,
         "web_search": null
       },
@@ -21318,6 +21321,7 @@
         "response_format",
         "seed",
         "stop",
+        "strict_tool_schemas",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -21327,9 +21331,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048576,
-        "is_moderated": false,
-        "max_completion_tokens": 65536
+        "context_length": 262144,
+        "is_moderated": true,
+        "max_completion_tokens": 235929
       }
     },
     "qwen/qwen4-max": {
@@ -23291,7 +23295,7 @@
       "top_provider": {
         "context_length": null,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 128000
       }
     },
     "upstage/solar-mini-4-5": {
