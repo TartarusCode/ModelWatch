@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T18:31:40.355267Z",
+  "generated_at": "2026-12-18T19:02:01.264214Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -6555,6 +6555,68 @@
         "input_cache_write": null,
         "internal_reasoning": "0.0000075",
         "prompt": "0.0000015",
+        "request": null,
+        "web_search": "0.014"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1048576,
+        "is_moderated": false,
+        "max_completion_tokens": 65536
+      }
+    },
+    "google/gemini-helium:batch": {
+      "architecture": {
+        "input_modalities": [
+          "audio",
+          "file",
+          "image",
+          "text",
+          "video"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file+audio+video->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Gemini"
+      },
+      "canonical_slug": "google/gemini-helium-20261218",
+      "context_length": 1048576,
+      "created": 1797612338,
+      "default_parameters": {
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null
+      },
+      "description": "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search.",
+      "expiration_date": null,
+      "id": "google/gemini-helium:batch",
+      "name": "Google: Gemini Helium (batch)",
+      "pricing": {
+        "completion": "0.00000375",
+        "image": "0.00000075",
+        "input_cache_read": "0.0000000375",
+        "input_cache_write": null,
+        "internal_reasoning": "0.00000375",
+        "prompt": "0.00000075",
         "request": null,
         "web_search": "0.014"
       },
@@ -19628,12 +19690,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000075",
+        "completion": "0.000000063",
         "image": null,
-        "input_cache_read": "0.000000046",
+        "input_cache_read": "0.000000038",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000051",
+        "prompt": "0.000000043",
         "request": null,
         "web_search": null
       },
