@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T00:31:54.135008Z",
+  "generated_at": "2026-12-18T01:01:40.328069Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3683,12 +3683,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015381",
+        "completion": "0.0000015082",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000084347",
+        "prompt": "0.000000888188",
         "request": null,
         "web_search": null
       },
@@ -4260,6 +4260,56 @@
         "context_length": 1048576,
         "is_moderated": false,
         "max_completion_tokens": 384000
+      }
+    },
+    "deepseek/deepseek-v4.1-flash-1214:tee": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "DeepSeek"
+      },
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-20261214",
+      "context_length": 1048576,
+      "created": 1797250980,
+      "default_parameters": {},
+      "description": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. It can call tools in parallel, so an agent can gather results from independent tasks...",
+      "expiration_date": null,
+      "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
+      "pricing": {
+        "completion": "0.00000145",
+        "image": null,
+        "input_cache_read": "0.00000001",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.0000006",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "top_logprobs"
+      ],
+      "top_provider": {
+        "context_length": 1048576,
+        "is_moderated": false,
+        "max_completion_tokens": 943718
       }
     },
     "deepseek/deepseek-v4.1-flash:batch": {
@@ -19457,12 +19507,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000112",
+        "completion": "0.000000125",
         "image": null,
-        "input_cache_read": "0.000000068",
+        "input_cache_read": "0.0000000765",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000076",
+        "prompt": "0.000000085",
         "request": null,
         "web_search": null
       },
@@ -20313,12 +20363,12 @@
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen: Qwen3.8 27B",
       "pricing": {
-        "completion": "0.000003",
+        "completion": "0.00000135",
         "image": null,
-        "input_cache_read": "0.0000001",
+        "input_cache_read": "0.000000018",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000045",
+        "prompt": "0.00000004",
         "request": null,
         "web_search": null
       },
@@ -20349,9 +20399,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1000000,
+        "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 900000
+        "max_completion_tokens": 65536
       }
     },
     "qwen/qwen3.8-27b:batch": {
