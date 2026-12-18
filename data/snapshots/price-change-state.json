@@ -24753,7 +24753,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-18T13:01:42.508876Z",
+  "generated_at": "2026-12-18T13:31:25.856814Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -32479,12 +32479,12 @@
         "anchor": "0.4000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.4000000",
+        "pending_builds": 1,
+        "pending_price": "0.34000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
         "anchor": "0.05000000",
@@ -32501,12 +32501,12 @@
         "anchor": "0.2000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.2000000",
+        "pending_builds": 1,
+        "pending_price": "0.1000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "google/gemma-4-31b-it:batch": {
@@ -44626,7 +44626,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.107000000",
+        "anchor": "0.111000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44637,7 +44637,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.065000000",
+        "anchor": "0.068000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44648,7 +44648,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.072000000",
+        "anchor": "0.075000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44838,7 +44838,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.9000000",
+        "anchor": "0.878000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44849,7 +44849,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.108000000",
+        "anchor": "0.105000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44860,7 +44860,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.12000000",
+        "anchor": "0.117000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
