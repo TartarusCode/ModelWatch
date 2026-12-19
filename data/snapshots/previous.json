@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T00:01:56.195303Z",
+  "generated_at": "2026-12-19T00:31:47.471384Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -335,6 +335,59 @@
         "tools",
         "top_k",
         "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 1048576,
+        "is_moderated": false,
+        "max_completion_tokens": 131072
+      }
+    },
+    "amazon/ergo-1.0:batch": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "amazon/ergo-1.0-20261201",
+      "context_length": 1048576,
+      "created": 1796147413,
+      "default_parameters": {},
+      "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
+      "expiration_date": null,
+      "id": "amazon/ergo-1.0:batch",
+      "name": "Amazon Ergo (batch)",
+      "pricing": {
+        "completion": "0.0000015",
+        "image": null,
+        "input_cache_read": "0.000000015",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.0000005",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "max_tokens",
+        "min_p",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "reasoning",
+        "repetition_penalty",
+        "seed",
+        "stop",
+        "temperature",
+        "top_k",
         "top_p"
       ],
       "top_provider": {
@@ -1768,7 +1821,7 @@
       ],
       "top_provider": {
         "context_length": 1000000,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 128000
       }
     },
@@ -3048,12 +3101,12 @@
       "id": "deepseek/deepseek-chat",
       "name": "DeepSeek: DeepSeek V3",
       "pricing": {
-        "completion": "0.0000010287",
+        "completion": "0.00000089",
         "image": null,
         "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000002574",
+        "prompt": "0.00000032",
         "request": null,
         "web_search": null
       },
@@ -3076,9 +3129,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 128000,
+        "context_length": 163840,
         "is_moderated": false,
-        "max_completion_tokens": 16000
+        "max_completion_tokens": 16384
       }
     },
     "deepseek/deepseek-chat-v3-0324": {
@@ -7033,9 +7086,9 @@
       "id": "google/gemma-3-27b-it",
       "name": "Google: Gemma 3 27B",
       "pricing": {
-        "completion": "0.00000016",
+        "completion": "0.00000045",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000004",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.00000008",
@@ -7065,7 +7118,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 16384
+        "max_completion_tokens": 117964
       }
     },
     "google/gemma-3-4b-it": {
@@ -11253,12 +11306,12 @@
       "id": "moonshotai/kimi-k3.1-pro",
       "name": "MoonshotAI: Kimi K3.1 Pro",
       "pricing": {
-        "completion": "0.0000081",
+        "completion": "0.00000675",
         "image": null,
-        "input_cache_read": "0.000000155",
+        "input_cache_read": "0.000000135",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000207",
+        "prompt": "0.00000135",
         "request": null,
         "web_search": null
       },
@@ -11288,9 +11341,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 770000,
+        "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 693000
+        "max_completion_tokens": 943718
       }
     },
     "moonshotai/kimi-k3.1-pro:batch": {
@@ -19766,12 +19819,12 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
       "pricing": {
-        "completion": "0.000000125",
+        "completion": "0.000000088",
         "image": null,
-        "input_cache_read": "0.0000000765",
+        "input_cache_read": "0.000000054",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000085",
+        "prompt": "0.00000006",
         "request": null,
         "web_search": null
       },
@@ -20622,12 +20675,12 @@
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen: Qwen3.8 27B",
       "pricing": {
-        "completion": "0.00000135",
+        "completion": "0.00000196",
         "image": null,
-        "input_cache_read": "0.000000018",
+        "input_cache_read": "0.000000059",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000004",
+        "prompt": "0.00000006",
         "request": null,
         "web_search": null
       },
@@ -20660,7 +20713,7 @@
       "top_provider": {
         "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 235929
       }
     },
     "qwen/qwen3.8-27b:batch": {
