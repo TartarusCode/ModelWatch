@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T14:01:38.927582Z",
+  "generated_at": "2026-12-20T14:31:38.948996Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -24835,12 +24835,12 @@
       "id": "z-ai/glm-5.1",
       "name": "Z.ai: GLM 5.1",
       "pricing": {
-        "completion": "0.00000295",
+        "completion": "0.000003036",
         "image": null,
-        "input_cache_read": "0.00000017014",
+        "input_cache_read": "0.0000001794",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000094",
+        "prompt": "0.000000966",
         "request": null,
         "web_search": null
       },
@@ -24865,9 +24865,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 202752,
+        "context_length": 200000,
         "is_moderated": false,
-        "max_completion_tokens": 65535
+        "max_completion_tokens": 128000
       }
     },
     "z-ai/glm-5.1:tee": {
@@ -24898,12 +24898,12 @@
       "id": "z-ai/glm-5.1:tee",
       "name": "Z.ai: GLM 5.1 (TEE)",
       "pricing": {
-        "completion": "0.00000295",
+        "completion": "0.000004",
         "image": null,
-        "input_cache_read": "0.00000017014",
+        "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000094",
+        "prompt": "0.00000125",
         "request": null,
         "web_search": null
       },
