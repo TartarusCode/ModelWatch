@@ -25074,9 +25074,43 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.050000",
+      "detected_at": "2026-12-20T16:01:55.641710Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "0.150000",
+      "field": "completion",
+      "model_id": "deepseek/deepseek-v4.1-flash-1214:batch",
+      "new_per_million_usd": "0.200000",
+      "old_per_million_usd": "0.150000",
+      "pct_change": 0.3333333333333333,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.050000",
+      "detected_at": "2026-12-20T16:01:55.641710Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.100000",
+      "field": "completion",
+      "model_id": "google/gemma-3-4b-it",
+      "new_per_million_usd": "0.050000",
+      "old_per_million_usd": "0.100000",
+      "pct_change": -0.5,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-20T15:42:57.904656Z",
+  "generated_at": "2026-12-20T16:02:00.816194Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -29229,15 +29263,15 @@
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
       "completion": {
-        "anchor": "0.15000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.2000000",
+        "confirmed_at": "2026-12-20T16:01:55.641710Z",
+        "confirmed_price": "0.2000000",
         "direction": "hike",
         "episode_start_price": "0.15000000",
-        "pending_builds": 1,
-        "pending_price": "0.2000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.002000000",
@@ -32716,15 +32750,15 @@
     },
     "google/gemma-3-4b-it": {
       "completion": {
-        "anchor": "0.1000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.05000000",
+        "confirmed_at": "2026-12-20T16:01:55.641710Z",
+        "confirmed_price": "0.05000000",
         "direction": "cut",
         "episode_start_price": "0.1000000",
-        "pending_builds": 1,
-        "pending_price": "0.05000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.02000000",
