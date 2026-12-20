@@ -23846,9 +23846,9 @@
       "pct_change": 0.4114285714285714,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-20T03:01:54.486909Z",
+      "settled_per_million_usd": "0.630000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23863,9 +23863,9 @@
       "pct_change": 0.22857142857142856,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-20T03:01:54.486909Z",
+      "settled_per_million_usd": "3.500000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -23880,9 +23880,9 @@
       "pct_change": 0.3993333333333333,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-20T03:01:54.486909Z",
+      "settled_per_million_usd": "0.150000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -25042,7 +25042,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-20T02:31:48.256651Z",
+  "generated_at": "2026-12-20T03:01:58.354684Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -36489,37 +36489,37 @@
     },
     "moonshotai/kimi-k2.7-code": {
       "completion": {
-        "anchor": "4.3000000",
-        "confirmed_at": "2026-12-13T03:01:41.248992Z",
-        "confirmed_price": "4.3000000",
-        "direction": "hike",
-        "episode_start_price": "3.5000000",
+        "anchor": "3.5000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.2099000000",
-        "confirmed_at": "2026-12-13T03:01:41.248992Z",
-        "confirmed_price": "0.2099000000",
-        "direction": "hike",
-        "episode_start_price": "0.15000000",
+        "anchor": "0.15000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "prompt": {
-        "anchor": "0.8892000000",
-        "confirmed_at": "2026-12-13T03:01:41.248992Z",
-        "confirmed_price": "0.8892000000",
-        "direction": "hike",
-        "episode_start_price": "0.63000000",
+        "anchor": "0.63000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "moonshotai/kimi-k2.7-code:batch": {
@@ -45042,7 +45042,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.0765000000",
+        "anchor": "0.054000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45053,7 +45053,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.085000000",
+        "anchor": "0.06000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45243,7 +45243,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.9000000",
+        "anchor": "0.878000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45254,7 +45254,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.108000000",
+        "anchor": "0.105000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45265,7 +45265,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.12000000",
+        "anchor": "0.117000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
