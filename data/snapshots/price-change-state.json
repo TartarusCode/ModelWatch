@@ -25110,7 +25110,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-21T00:02:00.128611Z",
+  "generated_at": "2026-12-21T00:31:52.162507Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -29263,7 +29263,7 @@
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
       "completion": {
-        "anchor": "0.14000000",
+        "anchor": "0.151000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -32908,7 +32908,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.04000000",
+        "anchor": "0.05000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -36637,12 +36637,12 @@
         "anchor": "0.15000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.15000000",
+        "pending_builds": 1,
+        "pending_price": "0.1000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "prompt": {
         "anchor": "0.6000000",
@@ -37585,7 +37585,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.01000000",
+        "anchor": "0.005000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -37596,7 +37596,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.02000000",
+        "anchor": "0.025000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -44449,12 +44449,12 @@
         "anchor": "0.55000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.55000000",
+        "pending_builds": 1,
+        "pending_price": "0.8000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
         "anchor": "0.05000000",
@@ -44471,12 +44471,12 @@
         "anchor": "0.09000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.09000000",
+        "pending_builds": 1,
+        "pending_price": "0.14000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "qwen/qwen3-235b-a22b-thinking-2507": {
@@ -45305,7 +45305,7 @@
     },
     "qwen/qwen3.5-9b": {
       "completion": {
-        "anchor": "0.125000000",
+        "anchor": "0.11000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45316,7 +45316,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.0765000000",
+        "anchor": "0.067000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45327,7 +45327,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.085000000",
+        "anchor": "0.075000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45517,7 +45517,7 @@
     },
     "qwen/qwen3.6-35b-a3b": {
       "completion": {
-        "anchor": "0.878000000",
+        "anchor": "0.835000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45528,7 +45528,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.105000000",
+        "anchor": "0.1000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -45539,7 +45539,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.117000000",
+        "anchor": "0.111000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
