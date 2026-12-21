@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T18:31:37.309467Z",
+  "generated_at": "2026-12-21T19:01:35.864635Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3745,7 +3745,7 @@
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000083669",
+        "prompt": "0.00000082655",
         "request": null,
         "web_search": null
       },
@@ -22621,6 +22621,61 @@
         "max_completion_tokens": 64000
       }
     },
+    "subquadratic/subq-savant-1.5": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "subquadratic/subq-savant-1.5-20261221",
+      "context_length": 4194304,
+      "created": 1797869677,
+      "default_parameters": {},
+      "description": "SubQ Savant 1.5 is a long-context reasoning model from Subquadratic. It can trace dependencies across a codebase, answer questions about large document collections, and call tools over multiple steps to...",
+      "expiration_date": null,
+      "id": "subquadratic/subq-savant-1.5",
+      "name": "Subquadratic: SubQ Savant 1.5",
+      "pricing": {
+        "completion": "0.00000025",
+        "image": null,
+        "input_cache_read": "0.000000005",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.00000005",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "max_tokens",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 4194304,
+        "is_moderated": false,
+        "max_completion_tokens": 32768
+      }
+    },
     "tencent/hy-mt2-1.8b": {
       "architecture": {
         "input_modalities": [
@@ -24357,7 +24412,6 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
-        "logprobs",
         "max_tokens",
         "min_p",
         "presence_penalty",
@@ -24372,7 +24426,6 @@
         "tool_choice",
         "tools",
         "top_k",
-        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
