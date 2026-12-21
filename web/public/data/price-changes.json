@@ -1021,6 +1021,23 @@
       "tier": null
     },
     {
+      "delta_per_million_usd": "0.154000",
+      "detected_at": "2026-12-21T08:01:59.831655Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "1.400000",
+      "field": "completion",
+      "model_id": "z-ai/glm-5.3",
+      "new_per_million_usd": "1.554000",
+      "old_per_million_usd": "1.400000",
+      "pct_change": 0.11,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
       "delta_per_million_usd": "-0.056000",
       "detected_at": "2026-12-14T19:31:31.916387Z",
       "direction": "cut",
@@ -26232,27 +26249,27 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
-    }
-  ],
-  "generated_at": "2026-12-21T07:31:34.337239Z",
-  "recovered_changes": [
+    },
     {
-      "delta_per_million_usd": "-0.057000",
-      "detected_at": "2026-12-19T16:01:54.646533Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.125000",
+      "delta_per_million_usd": "0.154000",
+      "detected_at": "2026-12-21T08:01:59.831655Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "1.400000",
       "field": "completion",
-      "model_id": "qwen/qwen3.5-9b",
-      "new_per_million_usd": "0.068000",
-      "old_per_million_usd": "0.125000",
-      "pct_change": -0.456,
-      "recovered_at": "2026-12-20T08:01:48.481391Z",
-      "recovered_per_million_usd": "0.063000",
+      "model_id": "z-ai/glm-5.3",
+      "new_per_million_usd": "1.554000",
+      "old_per_million_usd": "1.400000",
+      "pct_change": 0.11,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "recovered",
+      "status": "active",
       "tier": null
-    },
+    }
+  ],
+  "generated_at": "2026-12-21T08:02:02.436173Z",
+  "recovered_changes": [
     {
       "delta_per_million_usd": "0.050000",
       "detected_at": "2026-12-20T16:01:55.641710Z",
