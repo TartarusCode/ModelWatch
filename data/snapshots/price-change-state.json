@@ -25212,7 +25212,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-21T16:02:06.940720Z",
+  "generated_at": "2026-12-21T16:31:59.396725Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -36868,34 +36868,34 @@
         "anchor": "3.5000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "3.5000000",
+        "pending_builds": 1,
+        "pending_price": "4.3000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
         "anchor": "0.15000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.15000000",
+        "pending_builds": 1,
+        "pending_price": "0.2099000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "prompt": {
         "anchor": "0.63000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "hike",
+        "episode_start_price": "0.63000000",
+        "pending_builds": 1,
+        "pending_price": "0.8892000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       }
     },
     "moonshotai/kimi-k2.7-code:batch": {
