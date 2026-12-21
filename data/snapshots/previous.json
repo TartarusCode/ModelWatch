@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:32:11.619036Z",
+  "generated_at": "2026-12-21T21:01:43.040763Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -2053,7 +2053,7 @@
       "context_length": 1000000,
       "created": 1797877359,
       "default_parameters": {},
-      "description": "Claude Opus 5.6 is a multimodal reasoning model from Anthropic for complex software engineering, document analysis, vision and spatial reasoning.",
+      "description": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price. Anthropic reports a large jump in coding,...",
       "expiration_date": null,
       "id": "anthropic/claude-opus-5.6",
       "name": "Anthropic: Claude Opus 5.6",
@@ -2477,7 +2477,7 @@
       "context_length": 1000000,
       "created": 1797877358,
       "default_parameters": {},
-      "description": "Claude Sonnet 5.6 is a multimodal reasoning model from Anthropic for coding and agentic workflows.",
+      "description": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price. Anthropic reports it is more intelligent...",
       "expiration_date": null,
       "id": "anthropic/claude-sonnet-5.6",
       "name": "Anthropic: Claude Sonnet 5.6",
@@ -3842,12 +3842,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015652",
+        "completion": "0.0000015863",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000078599",
+        "prompt": "0.00000077585",
         "request": null,
         "web_search": null
       },
@@ -20533,12 +20533,12 @@
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "pricing": {
-        "completion": "0.000000878",
+        "completion": "0.0000009",
         "image": null,
-        "input_cache_read": "0.000000105",
+        "input_cache_read": "0.000000108",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000117",
+        "prompt": "0.00000012",
         "request": null,
         "web_search": null
       },
