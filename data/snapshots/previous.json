@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:32:02.350248Z",
+  "generated_at": "2026-12-22T18:01:53.577682Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -364,12 +364,12 @@
       "id": "amazon/ergo-1.0:batch",
       "name": "Amazon Ergo (batch)",
       "pricing": {
-        "completion": "0.000001423",
+        "completion": "0.000001315",
         "image": null,
         "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000471",
+        "prompt": "0.000000435",
         "request": null,
         "web_search": null
       },
@@ -3844,12 +3844,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015381",
+        "completion": "0.0000015581",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000081641",
+        "prompt": "0.000000814586",
         "request": null,
         "web_search": null
       },
@@ -20672,6 +20672,7 @@
         "max_completion_tokens",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -25223,12 +25224,12 @@
       "id": "z-ai/glm-5.1",
       "name": "Z.ai: GLM 5.1",
       "pricing": {
-        "completion": "0.000003036",
+        "completion": "0.000004",
         "image": null,
-        "input_cache_read": "0.0000001794",
+        "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000966",
+        "prompt": "0.00000125",
         "request": null,
         "web_search": null
       },
@@ -25253,9 +25254,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 200000,
+        "context_length": 202752,
         "is_moderated": false,
-        "max_completion_tokens": 128000
+        "max_completion_tokens": 65535
       }
     },
     "z-ai/glm-5.1:tee": {
