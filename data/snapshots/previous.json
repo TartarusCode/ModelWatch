@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:01:53.577682Z",
+  "generated_at": "2026-12-22T18:31:54.252183Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -364,12 +364,12 @@
       "id": "amazon/ergo-1.0:batch",
       "name": "Amazon Ergo (batch)",
       "pricing": {
-        "completion": "0.000001315",
+        "completion": "0.000001412",
         "image": null,
         "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000435",
+        "prompt": "0.000000467",
         "request": null,
         "web_search": null
       },
@@ -3849,7 +3849,7 @@
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000814586",
+        "prompt": "0.000000802754",
         "request": null,
         "web_search": null
       },
@@ -4519,7 +4519,7 @@
       "id": "deepseek/deepseek-v4.1-flash-1214:batch",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
       "pricing": {
-        "completion": "0.000000122",
+        "completion": "0.000000134",
         "image": null,
         "input_cache_read": "0.000000002",
         "input_cache_write": null,
@@ -7324,9 +7324,9 @@
       "id": "google/gemma-3-27b-it",
       "name": "Google: Gemma 3 27B",
       "pricing": {
-        "completion": "0.00000016",
+        "completion": "0.00000045",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000004",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.00000008",
@@ -7356,7 +7356,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 16384
+        "max_completion_tokens": 117964
       }
     },
     "google/gemma-3-4b-it": {
@@ -8049,61 +8049,6 @@
         "context_length": 131072,
         "is_moderated": false,
         "max_completion_tokens": 117964
-      }
-    },
-    "inclusionai/ling-3.0-flash": {
-      "architecture": {
-        "input_modalities": [
-          "text"
-        ],
-        "instruct_type": null,
-        "modality": "text->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Other"
-      },
-      "canonical_slug": "inclusionai/ling-3.0-flash-20260723",
-      "context_length": 262144,
-      "created": 1784818580,
-      "default_parameters": {},
-      "description": "*Ling-3.0-flash* is a *124B-parameter Mixture-of-Experts (MoE) model*, with approximately *5.1B parameters activated per token*. The model is designed with *token efficiency and production-scale agentic inference* as key priorities, enabling developers...",
-      "expiration_date": null,
-      "id": "inclusionai/ling-3.0-flash",
-      "name": "inclusionAI: Ling 3.0 Flash",
-      "pricing": {
-        "completion": "0.000000063",
-        "image": null,
-        "input_cache_read": "0.0000000042",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.000000021",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "include_reasoning",
-        "logprobs",
-        "max_tokens",
-        "presence_penalty",
-        "reasoning",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "tool_choice",
-        "tools",
-        "top_k",
-        "top_logprobs",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 262144,
-        "is_moderated": false,
-        "max_completion_tokens": 32768
       }
     },
     "inclusionai/ling-3.1-flash": {
