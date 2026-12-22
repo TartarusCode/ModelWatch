@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:31:54.252183Z",
+  "generated_at": "2026-12-22T19:02:03.802009Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -364,12 +364,12 @@
       "id": "amazon/ergo-1.0:batch",
       "name": "Amazon Ergo (batch)",
       "pricing": {
-        "completion": "0.000001412",
+        "completion": "0.000001467",
         "image": null,
         "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000467",
+        "prompt": "0.00000047",
         "request": null,
         "web_search": null
       },
@@ -2087,6 +2087,57 @@
         "max_completion_tokens": 128000
       }
     },
+    "anthropic/claude-opus-5.6:batch": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Claude"
+      },
+      "canonical_slug": "anthropic/claude-opus-5.6-20261221",
+      "context_length": 1000000,
+      "created": 1797877359,
+      "default_parameters": {},
+      "description": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price. Anthropic reports a large jump in coding,...",
+      "expiration_date": null,
+      "id": "anthropic/claude-opus-5.6:batch",
+      "name": "Anthropic: Claude Opus 5.6 (batch)",
+      "pricing": {
+        "completion": "0.00001",
+        "image": null,
+        "input_cache_read": "0.0000001",
+        "input_cache_write": "0.0000025",
+        "internal_reasoning": null,
+        "prompt": "0.000002",
+        "request": null,
+        "web_search": "0.01"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "top_provider": {
+        "context_length": 1000000,
+        "is_moderated": true,
+        "max_completion_tokens": 128000
+      }
+    },
     "anthropic/claude-opus-5:batch": {
       "architecture": {
         "input_modalities": [
@@ -2496,6 +2547,57 @@
       "supported_parameters": [
         "include_reasoning",
         "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "top_provider": {
+        "context_length": 1000000,
+        "is_moderated": true,
+        "max_completion_tokens": 128000
+      }
+    },
+    "anthropic/claude-sonnet-5.6:batch": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+file->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Claude"
+      },
+      "canonical_slug": "anthropic/claude-sonnet-5.6-20261221",
+      "context_length": 1000000,
+      "created": 1797877358,
+      "default_parameters": {},
+      "description": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price. Anthropic reports it is more intelligent...",
+      "expiration_date": null,
+      "id": "anthropic/claude-sonnet-5.6:batch",
+      "name": "Anthropic: Claude Sonnet 5.6 (batch)",
+      "pricing": {
+        "completion": "0.000005",
+        "image": null,
+        "input_cache_read": "0.00000005",
+        "input_cache_write": "0.00000125",
+        "internal_reasoning": null,
+        "prompt": "0.000001",
+        "request": null,
+        "web_search": "0.01"
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
         "max_tokens",
         "reasoning",
         "reasoning_effort",
@@ -3844,12 +3946,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015581",
+        "completion": "0.0000015734",
         "image": null,
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000802754",
+        "prompt": "0.0000007843",
         "request": null,
         "web_search": null
       },
@@ -4519,7 +4621,7 @@
       "id": "deepseek/deepseek-v4.1-flash-1214:batch",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
       "pricing": {
-        "completion": "0.000000134",
+        "completion": "0.000000147",
         "image": null,
         "input_cache_read": "0.000000002",
         "input_cache_write": null,
@@ -22586,7 +22688,7 @@
         "max_completion_tokens": 4000
       }
     },
-    "scaledown/toolcall-fast:free": {
+    "scaledown/toolcall-fast": {
       "architecture": {
         "input_modalities": [
           "text"
@@ -22604,20 +22706,21 @@
       "default_parameters": {},
       "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
       "expiration_date": null,
-      "id": "scaledown/toolcall-fast:free",
-      "name": "ScaleDown: Toolcall Fast (free)",
+      "id": "scaledown/toolcall-fast",
+      "name": "ScaleDown: Toolcall Fast",
       "pricing": {
         "completion": "0",
         "image": null,
         "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0",
+        "prompt": "0.00000004",
         "request": null,
         "web_search": null
       },
       "pricing_schedule": null,
       "supported_parameters": [
+        "max_tokens",
         "tool_choice",
         "tools"
       ],

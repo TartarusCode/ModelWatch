@@ -1,6 +1,27 @@
 {
-  "generated_at": "2026-12-22T18:31:54.252183Z",
+  "generated_at": "2026-12-22T19:02:03.802009Z",
   "models": [
+    {
+      "canonical_slug": "anthropic/claude-opus-5.6-20261221",
+      "created": 1797877359,
+      "detected_at": "2026-12-22T19:02:00.959307Z",
+      "model_id": "anthropic/claude-opus-5.6:batch",
+      "name": "Anthropic: Claude Opus 5.6 (batch)"
+    },
+    {
+      "canonical_slug": "anthropic/claude-sonnet-5.6-20261221",
+      "created": 1797877358,
+      "detected_at": "2026-12-22T19:02:00.959307Z",
+      "model_id": "anthropic/claude-sonnet-5.6:batch",
+      "name": "Anthropic: Claude Sonnet 5.6 (batch)"
+    },
+    {
+      "canonical_slug": "scaledown/toolcall-fast-20261215",
+      "created": 1797356898,
+      "detected_at": "2026-12-22T19:02:00.959307Z",
+      "model_id": "scaledown/toolcall-fast",
+      "name": "ScaleDown: Toolcall Fast"
+    },
     {
       "canonical_slug": "particle-ai/particle-1-20261027",
       "created": 1793207893,
@@ -28,13 +49,6 @@
       "detected_at": "2026-12-21T20:01:51.975560Z",
       "model_id": "anthropic/claude-sonnet-5.6",
       "name": "Anthropic: Claude Sonnet 5.6"
-    },
-    {
-      "canonical_slug": "subquadratic/subq-savant-1.5-20261221",
-      "created": 1797869677,
-      "detected_at": "2026-12-21T19:01:30.887481Z",
-      "model_id": "subquadratic/subq-savant-1.5",
-      "name": "Subquadratic: SubQ Savant 1.5"
     }
   ],
   "window_hours": 24
