@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T20:01:46.280135Z",
+  "generated_at": "2026-12-22T20:31:47.606401Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -364,12 +364,12 @@
       "id": "amazon/ergo-1.0:batch",
       "name": "Amazon Ergo (batch)",
       "pricing": {
-        "completion": "0.000001357",
+        "completion": "0.000001466",
         "image": null,
         "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000448",
+        "prompt": "0.000000485",
         "request": null,
         "web_search": null
       },
@@ -3951,7 +3951,7 @@
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000076402",
+        "prompt": "0.00000074374",
         "request": null,
         "web_search": null
       },
@@ -7426,9 +7426,9 @@
       "id": "google/gemma-3-27b-it",
       "name": "Google: Gemma 3 27B",
       "pricing": {
-        "completion": "0.00000045",
+        "completion": "0.00000016",
         "image": null,
-        "input_cache_read": "0.00000004",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.00000008",
@@ -7458,7 +7458,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 117964
+        "max_completion_tokens": 16384
       }
     },
     "google/gemma-3-4b-it": {
@@ -7695,7 +7695,7 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 235929
       }
     },
@@ -7887,7 +7887,7 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 235929
       }
     },
@@ -21353,7 +21353,7 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 235929
       }
     },
@@ -21838,7 +21838,7 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": false,
+        "is_moderated": true,
         "max_completion_tokens": 235929
       }
     },
@@ -25949,7 +25949,7 @@
         "top_p": 0.95
       },
       "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-07",
       "id": "z-ai/glm-5.3:free",
       "name": "Z.ai: GLM 5.3 (free)",
       "pricing": {
