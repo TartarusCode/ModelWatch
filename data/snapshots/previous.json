@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T19:02:03.802009Z",
+  "generated_at": "2026-12-22T19:31:57.806081Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3951,7 +3951,7 @@
         "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000007843",
+        "prompt": "0.00000077416",
         "request": null,
         "web_search": null
       },
@@ -7543,12 +7543,12 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Google: Gemma 4 26B A4B ",
       "pricing": {
-        "completion": "0.000000225",
+        "completion": "0.00000019125",
         "image": null,
-        "input_cache_read": "0.0000000375",
+        "input_cache_read": "0.000000031875",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000075",
+        "prompt": "0.00000006375",
         "request": null,
         "web_search": null
       },
@@ -7678,6 +7678,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -7694,7 +7695,7 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": true,
+        "is_moderated": false,
         "max_completion_tokens": 235929
       }
     },
@@ -7868,6 +7869,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -7885,7 +7887,7 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": true,
+        "is_moderated": false,
         "max_completion_tokens": 235929
       }
     },
@@ -21332,6 +21334,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -21350,8 +21353,8 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": true,
-        "max_completion_tokens": 65536
+        "is_moderated": false,
+        "max_completion_tokens": 235929
       }
     },
     "qwen/qwen3.8-flash": {
@@ -21816,6 +21819,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -21834,7 +21838,7 @@
       ],
       "top_provider": {
         "context_length": 262144,
-        "is_moderated": true,
+        "is_moderated": false,
         "max_completion_tokens": 235929
       }
     },
