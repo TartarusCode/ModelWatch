@@ -25289,11 +25289,11 @@
       "new_per_million_usd": "0.450000",
       "old_per_million_usd": "0.500000",
       "pct_change": -0.1,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-22T06:31:39.007611Z",
+      "recovered_per_million_usd": "0.400000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -25314,7 +25314,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-22T06:01:32.234574Z",
+  "generated_at": "2026-12-22T06:31:39.007611Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -25637,11 +25637,11 @@
         "confirmed_at": "2026-12-22T01:31:45.100457Z",
         "confirmed_price": "0.45000000",
         "direction": "cut",
-        "episode_start_price": "0.5000000",
-        "pending_builds": 0,
-        "pending_price": null,
+        "episode_start_price": "0.45000000",
+        "pending_builds": 1,
+        "pending_price": "0.4000000",
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "pending"
       }
     },
     "amazon/ergo-1.0:tee": {
@@ -29502,7 +29502,7 @@
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
       "completion": {
-        "anchor": "0.196000000",
+        "anchor": "0.15000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -33184,7 +33184,7 @@
     },
     "google/gemma-4-26b-a4b-it": {
       "completion": {
-        "anchor": "0.19125000000",
+        "anchor": "0.225000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -33195,7 +33195,7 @@
         "status": "idle"
       },
       "input_cache_read": {
-        "anchor": "0.031875000000",
+        "anchor": "0.0375000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -33206,7 +33206,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.06375000000",
+        "anchor": "0.075000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
