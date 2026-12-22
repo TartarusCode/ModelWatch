@@ -24169,9 +24169,9 @@
       "pct_change": -0.75,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-22T09:01:47.103462Z",
+      "settled_per_million_usd": "0.075000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24186,9 +24186,9 @@
       "pct_change": -0.75,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-22T09:01:47.103462Z",
+      "settled_per_million_usd": "0.225000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -25331,7 +25331,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-22T08:31:40.303590Z",
+  "generated_at": "2026-12-22T09:01:57.564350Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -25657,7 +25657,7 @@
         "episode_start_price": "0.45000000",
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 0,
+        "recovery_builds": 1,
         "status": "confirmed"
       }
     },
@@ -29519,7 +29519,7 @@
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
       "completion": {
-        "anchor": "0.182000000",
+        "anchor": "0.194000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -33919,14 +33919,14 @@
     "inclusionai/ling-3.1-flash": {
       "completion": {
         "anchor": "0.225000000",
-        "confirmed_at": "2026-12-15T09:01:44.089225Z",
-        "confirmed_price": "0.225000000",
-        "direction": "cut",
-        "episode_start_price": "0.9000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.015000000",
@@ -33941,14 +33941,14 @@
       },
       "prompt": {
         "anchor": "0.075000000",
-        "confirmed_at": "2026-12-15T09:01:44.089225Z",
-        "confirmed_price": "0.075000000",
-        "direction": "cut",
-        "episode_start_price": "0.3000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "inclusionai/ling-3.2-air": {
