@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T00:31:50.241003Z",
+  "generated_at": "2026-12-23T01:02:10.762704Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3948,10 +3948,10 @@
       "pricing": {
         "completion": "0.0000015816",
         "image": null,
-        "input_cache_read": "0.00000021",
+        "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000638846",
+        "prompt": "0.000000888188",
         "request": null,
         "web_search": null
       },
@@ -4853,7 +4853,7 @@
       "created": 1790208461,
       "default_parameters": {},
       "description": "Ember-1 is a specialized reasoning model from Fireworks Research, built on [Kimi K3](https://openrouter.ai/moonshotai/kimi-k3). It is designed to make every token go further: it produces shorter reasoning traces, using roughly 40%...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-19",
       "id": "fireworks/ember-1",
       "name": "Fireworks: Ember-1",
       "pricing": {
@@ -21118,7 +21118,7 @@
         "top_p": 0.95
       },
       "description": "Qwen3.8 2.4T A95B is an open-weight sparse mixture-of-experts model from Qwen and the open-weight variant of [Qwen3.8 Max](/qwen/qwen3.8-max), with 95 billion active parameters out of 2.4 trillion total. It is...",
-      "expiration_date": null,
+      "expiration_date": "2027-01-19",
       "id": "qwen/qwen3.8-2.4t-a95b",
       "name": "Qwen: Qwen3.8 2.4T A95B",
       "pricing": {
@@ -25360,12 +25360,12 @@
       "id": "z-ai/glm-5.2",
       "name": "Z.ai: GLM 5.2",
       "pricing": {
-        "completion": "0.0000017688",
+        "completion": "0.00000192676",
         "image": null,
-        "input_cache_read": "0.00000010452",
+        "input_cache_read": "0.000000113854",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000005628",
+        "prompt": "0.00000061306",
         "request": null,
         "web_search": null
       },
