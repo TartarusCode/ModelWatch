@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T22:01:52.499313Z",
+  "generated_at": "2026-12-23T22:32:11.924750Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3951,7 +3951,7 @@
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000068459",
+        "prompt": "0.00000067445",
         "request": null,
         "web_search": null
       },
@@ -4477,7 +4477,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 4096
+        "max_completion_tokens": 32768
       }
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
@@ -7678,7 +7678,6 @@
         "max_completion_tokens",
         "max_tokens",
         "min_p",
-        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -9159,6 +9158,7 @@
       "pricing_schedule": null,
       "supported_parameters": [
         "include_reasoning",
+        "max_completion_tokens",
         "max_tokens",
         "reasoning",
         "reasoning_effort",
@@ -9513,6 +9513,7 @@
       "pricing_schedule": null,
       "supported_parameters": [
         "include_reasoning",
+        "max_completion_tokens",
         "max_tokens",
         "reasoning",
         "reasoning_effort",
@@ -9632,6 +9633,7 @@
       "pricing_schedule": null,
       "supported_parameters": [
         "include_reasoning",
+        "max_completion_tokens",
         "max_tokens",
         "reasoning",
         "reasoning_effort",
@@ -20653,7 +20655,6 @@
         "max_completion_tokens",
         "max_tokens",
         "min_p",
-        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -23379,12 +23380,12 @@
       "id": "thinkingmachines/inkling-2-mini",
       "name": "Thinking Machines: Inkling 2 Mini",
       "pricing": {
-        "completion": "0.00000024",
+        "completion": "0.000000099",
         "image": null,
-        "input_cache_read": "0.000000012",
+        "input_cache_read": "0.00000001176",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000006",
+        "prompt": "0.00000002475",
         "request": null,
         "web_search": null
       },
@@ -24746,7 +24747,6 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
-        "logprobs",
         "max_tokens",
         "min_p",
         "presence_penalty",
@@ -24760,7 +24760,6 @@
         "tool_choice",
         "tools",
         "top_k",
-        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
