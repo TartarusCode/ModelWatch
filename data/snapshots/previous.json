@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T23:01:57.900718Z",
+  "generated_at": "2026-12-23T23:32:02.469847Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3951,7 +3951,7 @@
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000065417",
+        "prompt": "0.00000064403",
         "request": null,
         "web_search": null
       },
@@ -4258,7 +4258,7 @@
       "pricing": {
         "completion": "0.000000294",
         "image": null,
-        "input_cache_read": "0.00000000294",
+        "input_cache_read": "0.0000000029",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.000000098",
@@ -11461,12 +11461,12 @@
       "id": "moonshotai/kimi-k2.7-code",
       "name": "MoonshotAI: Kimi K2.7 Code",
       "pricing": {
-        "completion": "0.0000035",
+        "completion": "0.0000043",
         "image": null,
-        "input_cache_read": "0.00000015",
+        "input_cache_read": "0.0000002099",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000063",
+        "prompt": "0.0000008892",
         "request": null,
         "web_search": null
       },
@@ -24747,6 +24747,7 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
+        "logprobs",
         "max_tokens",
         "min_p",
         "presence_penalty",
@@ -24760,6 +24761,7 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
