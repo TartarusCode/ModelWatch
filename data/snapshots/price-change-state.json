@@ -25414,9 +25414,43 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "0.060000",
+      "detected_at": "2026-12-23T06:02:02.845913Z",
+      "direction": "hike",
+      "episode_start_per_million_usd": "1.350000",
+      "field": "prompt",
+      "model_id": "moonshotai/kimi-k3.1-pro",
+      "new_per_million_usd": "1.410000",
+      "old_per_million_usd": "1.350000",
+      "pct_change": 0.044444444444444446,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-1.904000",
+      "detected_at": "2026-12-23T06:02:02.845913Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "8.991000",
+      "field": "completion",
+      "model_id": "moonshotai/kimi-k3.1-pro",
+      "new_per_million_usd": "7.087000",
+      "old_per_million_usd": "8.991000",
+      "pct_change": -0.211767322878434,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-23T05:31:57.716174Z",
+  "generated_at": "2026-12-23T06:02:09.146296Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -29572,15 +29606,15 @@
         "anchor": "0.46000000",
         "confirmed_at": null,
         "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
+        "direction": "cut",
+        "episode_start_price": "0.46000000",
+        "pending_builds": 1,
+        "pending_price": "0.13000000",
         "recovery_builds": 0,
-        "status": "idle"
+        "status": "pending"
       },
       "input_cache_read": {
-        "anchor": "0.012000000",
+        "anchor": "0.0006000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -29591,7 +29625,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.034000000",
+        "anchor": "0.019000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -29604,7 +29638,7 @@
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
       "completion": {
-        "anchor": "0.144000000",
+        "anchor": "0.131000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -29626,7 +29660,7 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.037000000",
+        "anchor": "0.034000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -37174,15 +37208,15 @@
     },
     "moonshotai/kimi-k3.1-pro": {
       "completion": {
-        "anchor": "8.991000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "7.087000000",
+        "confirmed_at": "2026-12-23T06:02:02.845913Z",
+        "confirmed_price": "7.087000000",
         "direction": "cut",
         "episode_start_price": "8.991000000",
-        "pending_builds": 1,
-        "pending_price": "7.087000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.141000000",
@@ -37196,15 +37230,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "1.35000000",
-        "confirmed_at": "2026-12-19T01:01:40.984500Z",
-        "confirmed_price": "1.35000000",
+        "anchor": "1.41000000",
+        "confirmed_at": "2026-12-23T06:02:02.845913Z",
+        "confirmed_price": "1.41000000",
         "direction": "hike",
         "episode_start_price": "1.35000000",
-        "pending_builds": 1,
-        "pending_price": "1.41000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       }
     },
     "moonshotai/kimi-k3.1-pro:batch": {
