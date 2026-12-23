@@ -25425,11 +25425,11 @@
       "new_per_million_usd": "1.410000",
       "old_per_million_usd": "1.350000",
       "pct_change": 0.044444444444444446,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
+      "recovered_at": "2026-12-23T08:01:57.698014Z",
+      "recovered_per_million_usd": "0.300000",
       "settled_at": null,
       "settled_per_million_usd": null,
-      "status": "active",
+      "status": "recovered",
       "tier": null
     },
     {
@@ -25450,7 +25450,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-23T07:31:38.255570Z",
+  "generated_at": "2026-12-23T08:02:03.898497Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -29613,17 +29613,6 @@
         "recovery_builds": 0,
         "status": "idle"
       },
-      "completion_offpeak": {
-        "anchor": "0.6000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
-        "recovery_builds": 0,
-        "status": "idle"
-      },
       "input_cache_read": {
         "anchor": "0.0006000000",
         "confirmed_at": null,
@@ -29635,30 +29624,8 @@
         "recovery_builds": 0,
         "status": "idle"
       },
-      "input_cache_read_offpeak": {
-        "anchor": "0.003000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
-        "recovery_builds": 0,
-        "status": "idle"
-      },
       "prompt": {
         "anchor": "0.019000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
-        "direction": null,
-        "episode_start_price": null,
-        "pending_builds": 0,
-        "pending_price": null,
-        "recovery_builds": 0,
-        "status": "idle"
-      },
-      "prompt_offpeak": {
-        "anchor": "0.15000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -37263,15 +37230,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "1.41000000",
-        "confirmed_at": "2026-12-23T06:02:02.845913Z",
-        "confirmed_price": "1.41000000",
-        "direction": "hike",
-        "episode_start_price": "1.35000000",
+        "anchor": "0.3000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
-        "recovery_builds": 1,
-        "status": "confirmed"
+        "recovery_builds": 0,
+        "status": "idle"
       }
     },
     "moonshotai/kimi-k3.1-pro:batch": {
