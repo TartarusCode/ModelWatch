@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T22:32:11.924750Z",
+  "generated_at": "2026-12-23T23:01:57.900718Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3946,12 +3946,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.000001551",
+        "completion": "0.0000015722",
         "image": null,
         "input_cache_read": "0.00000021",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000067445",
+        "prompt": "0.00000065417",
         "request": null,
         "web_search": null
       },
@@ -4439,12 +4439,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1214",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
       "pricing": {
-        "completion": "0.00000012",
+        "completion": "0.0000001",
         "image": null,
-        "input_cache_read": "0.0000000006",
+        "input_cache_read": "0.000000018",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000001",
+        "prompt": "0.00000002",
         "request": null,
         "web_search": null
       },
@@ -4477,7 +4477,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 32768
+        "max_completion_tokens": 943718
       }
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
