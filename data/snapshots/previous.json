@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T08:31:51.951567Z",
+  "generated_at": "2026-12-23T09:02:00.177543Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -4495,12 +4495,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1214:batch",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
       "pricing": {
-        "completion": "0.000000133",
+        "completion": "0.000000122",
         "image": null,
         "input_cache_read": "0.000000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000035",
+        "prompt": "0.000000032",
         "request": null,
         "web_search": null
       },
@@ -25301,6 +25301,7 @@
         "logprobs",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
