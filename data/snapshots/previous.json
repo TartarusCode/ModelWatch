@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T08:01:39.689445Z",
+  "generated_at": "2026-12-24T08:31:59.299596Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -364,12 +364,12 @@
       "id": "amazon/ergo-1.0:batch",
       "name": "Amazon Ergo (batch)",
       "pricing": {
-        "completion": "0.00000133",
+        "completion": "0.000001466",
         "image": null,
         "input_cache_read": "0.000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000005",
+        "prompt": "0.000000485",
         "request": null,
         "web_search": null
       },
@@ -8759,12 +8759,12 @@
       "id": "meta-llama/llama-3.1-8b-instruct",
       "name": "Meta: Llama 3.1 8B Instruct",
       "pricing": {
-        "completion": "0.00000008",
+        "completion": "0.00000004",
         "image": null,
-        "input_cache_read": "0.000000025",
+        "input_cache_read": null,
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000005",
+        "prompt": "0.00000002",
         "request": null,
         "web_search": null
       },
@@ -8791,7 +8791,7 @@
       "top_provider": {
         "context_length": 131072,
         "is_moderated": false,
-        "max_completion_tokens": 117964
+        "max_completion_tokens": 16384
       }
     },
     "meta-llama/llama-3.2-3b-instruct": {
