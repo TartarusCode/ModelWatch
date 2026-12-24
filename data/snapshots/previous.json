@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T00:01:50.018497Z",
+  "generated_at": "2026-12-24T00:31:45.871373Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3888,7 +3888,7 @@
       "pricing": {
         "completion": "0.0000006468",
         "image": null,
-        "input_cache_read": "0.00000000686",
+        "input_cache_read": "0.0000000069",
         "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.0000002156",
@@ -3948,10 +3948,10 @@
       "pricing": {
         "completion": "0.0000015016",
         "image": null,
-        "input_cache_read": "0.00000022",
+        "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000062375",
+        "prompt": "0.00000089",
         "request": null,
         "web_search": null
       },
@@ -4477,7 +4477,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 4096
+        "max_completion_tokens": 262144
       }
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
@@ -4502,12 +4502,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1214:batch",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
       "pricing": {
-        "completion": "0.000000088",
+        "completion": "0.000000133",
         "image": null,
         "input_cache_read": "0.000000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000024",
+        "prompt": "0.000000035",
         "request": null,
         "web_search": null
       },
@@ -9093,11 +9093,11 @@
         "completion": "0.0000005",
         "image": null,
         "input_cache_read": "0.000000004",
-        "input_cache_write": "0.000000125",
+        "input_cache_write": null,
         "internal_reasoning": null,
         "prompt": "0.0000001",
         "request": null,
-        "web_search": "0.0025"
+        "web_search": null
       },
       "pricing_schedule": null,
       "supported_parameters": [
@@ -9117,8 +9117,8 @@
       ],
       "top_provider": {
         "context_length": 1048576,
-        "is_moderated": true,
-        "max_completion_tokens": 943718
+        "is_moderated": false,
+        "max_completion_tokens": 524288
       }
     },
     "meta/muse-ember-1.1": {
@@ -12288,12 +12288,12 @@
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
       "name": "NVIDIA: Nemotron 3 Ultra",
       "pricing": {
-        "completion": "0.0000012",
+        "completion": "0.000002",
         "image": null,
-        "input_cache_read": "0.00000006",
+        "input_cache_read": "0.0000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000003",
+        "prompt": "0.00000025",
         "request": null,
         "web_search": null
       },
@@ -20134,7 +20134,7 @@
         "input_cache_read": "0.00000005",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000015",
+        "prompt": "0.00000014",
         "request": null,
         "web_search": null
       },
@@ -20163,7 +20163,7 @@
       "top_provider": {
         "context_length": 262144,
         "is_moderated": false,
-        "max_completion_tokens": 235929
+        "max_completion_tokens": 81920
       }
     },
     "qwen/qwen3.5-397b-a17b": {
@@ -25209,12 +25209,12 @@
       "id": "z-ai/glm-5.1",
       "name": "Z.ai: GLM 5.1",
       "pricing": {
-        "completion": "0.000004",
+        "completion": "0.000003036",
         "image": null,
-        "input_cache_read": "0.0000002",
+        "input_cache_read": "0.0000001794",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000125",
+        "prompt": "0.000000966",
         "request": null,
         "web_search": null
       },
@@ -25239,9 +25239,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 202752,
+        "context_length": 200000,
         "is_moderated": false,
-        "max_completion_tokens": 65535
+        "max_completion_tokens": 128000
       }
     },
     "z-ai/glm-5.1:tee": {
