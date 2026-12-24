@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:01:47.048375Z",
+  "generated_at": "2026-12-24T04:31:52.355311Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -4008,12 +4008,12 @@
       "id": "deepseek/deepseek-v4-pro-0813",
       "name": "DeepSeek: DeepSeek V4 Pro 0813",
       "pricing": {
-        "completion": "0.00000396",
+        "completion": "0.00000198",
         "image": null,
-        "input_cache_read": "0.000000044",
+        "input_cache_read": "0.000000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000132",
+        "prompt": "0.00000066",
         "request": null,
         "web_search": null
       },
@@ -4561,12 +4561,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1214:tee",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
       "pricing": {
-        "completion": "0.0000011",
+        "completion": "0.0000014",
         "image": null,
-        "input_cache_read": "0.0000000021",
+        "input_cache_read": "0.000000077",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000021",
+        "prompt": "0.00000055",
         "request": null,
         "web_search": null
       },
@@ -4574,7 +4574,6 @@
       "supported_parameters": [
         "frequency_penalty",
         "include_reasoning",
-        "logit_bias",
         "logprobs",
         "max_tokens",
         "presence_penalty",
@@ -4595,7 +4594,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 393216
       }
     },
     "deepseek/deepseek-v4.1-flash:batch": {
@@ -12288,12 +12287,12 @@
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
       "name": "NVIDIA: Nemotron 3 Ultra",
       "pricing": {
-        "completion": "0.000002",
+        "completion": "0.0000012",
         "image": null,
-        "input_cache_read": "0.0000001",
+        "input_cache_read": "0.00000006",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000025",
+        "prompt": "0.0000003",
         "request": null,
         "web_search": null
       },
@@ -23101,12 +23100,12 @@
       "id": "tencent/hy4-flash",
       "name": "Tencent: Hy4 flash",
       "pricing": {
-        "completion": "0.000000281",
+        "completion": "0.0000001405",
         "image": null,
-        "input_cache_read": "0.000000003",
+        "input_cache_read": "0.0000000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000007",
+        "prompt": "0.000000035",
         "request": null,
         "web_search": null
       },
@@ -23116,7 +23115,6 @@
         "include_reasoning",
         "logit_bias",
         "logprobs",
-        "max_completion_tokens",
         "max_tokens",
         "min_p",
         "presence_penalty",
@@ -23131,6 +23129,58 @@
         "tools",
         "top_k",
         "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 524288,
+        "is_moderated": false,
+        "max_completion_tokens": 471859
+      }
+    },
+    "tencent/hy4.1-flash": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "tencent/hy4.1-flash-20261224",
+      "context_length": 1048576,
+      "created": 1798084902,
+      "default_parameters": {},
+      "description": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship [Hy4](https://openrouter.ai/tencent/hy4). It accepts text and image input, has a 1M-token...",
+      "expiration_date": null,
+      "id": "tencent/hy4.1-flash",
+      "name": "Tencent: Hy4.1 flash",
+      "pricing": {
+        "completion": "0.0000001405",
+        "image": null,
+        "input_cache_read": "0.0000000015",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.000000035",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
         "top_p"
       ],
       "top_provider": {
