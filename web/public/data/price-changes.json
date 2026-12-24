@@ -681,23 +681,6 @@
       "tier": null
     },
     {
-      "delta_per_million_usd": "-0.150000",
-      "detected_at": "2026-12-17T01:01:51.236863Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.600000",
-      "field": "prompt",
-      "model_id": "qwen/qwen3.5-397b-a17b",
-      "new_per_million_usd": "0.450000",
-      "old_per_million_usd": "0.600000",
-      "pct_change": -0.25,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
-      "tier": null
-    },
-    {
       "delta_per_million_usd": "0.130000",
       "detected_at": "2026-12-18T10:01:36.213286Z",
       "direction": "hike",
@@ -25514,9 +25497,9 @@
       "pct_change": -0.25,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-24T01:31:49.672902Z",
+      "settled_per_million_usd": "0.450000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -26727,7 +26710,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-24T01:01:36.217662Z",
+  "generated_at": "2026-12-24T01:31:55.360596Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "-0.200000",
@@ -26782,57 +26765,6 @@
     }
   ],
   "settled_changes": [
-    {
-      "delta_per_million_usd": "0.080000",
-      "detected_at": "2026-12-16T01:01:50.558063Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.040000",
-      "field": "completion",
-      "model_id": "upstage/solar-mini-4-5",
-      "new_per_million_usd": "0.120000",
-      "old_per_million_usd": "0.040000",
-      "pct_change": 2.0,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-23T01:02:05.719600Z",
-      "settled_per_million_usd": "0.120000",
-      "status": "settled",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "-0.062600",
-      "detected_at": "2026-12-16T01:01:50.558063Z",
-      "direction": "cut",
-      "episode_start_per_million_usd": "0.320000",
-      "field": "prompt",
-      "model_id": "deepseek/deepseek-chat",
-      "new_per_million_usd": "0.257400",
-      "old_per_million_usd": "0.320000",
-      "pct_change": -0.195625,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-23T01:02:05.719600Z",
-      "settled_per_million_usd": "0.257400",
-      "status": "settled",
-      "tier": null
-    },
-    {
-      "delta_per_million_usd": "0.138700",
-      "detected_at": "2026-12-16T01:01:50.558063Z",
-      "direction": "hike",
-      "episode_start_per_million_usd": "0.890000",
-      "field": "completion",
-      "model_id": "deepseek/deepseek-chat",
-      "new_per_million_usd": "1.028700",
-      "old_per_million_usd": "0.890000",
-      "pct_change": 0.1558426966292135,
-      "recovered_at": null,
-      "recovered_per_million_usd": null,
-      "settled_at": "2026-12-23T01:02:05.719600Z",
-      "settled_per_million_usd": "1.028700",
-      "status": "settled",
-      "tier": null
-    },
     {
       "delta_per_million_usd": "-0.250000",
       "detected_at": "2026-12-16T04:01:31.301050Z",
@@ -26932,6 +26864,23 @@
       "recovered_per_million_usd": null,
       "settled_at": "2026-12-24T00:31:41.863919Z",
       "settled_per_million_usd": "0.060000",
+      "status": "settled",
+      "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.150000",
+      "detected_at": "2026-12-17T01:01:51.236863Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.600000",
+      "field": "prompt",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "new_per_million_usd": "0.450000",
+      "old_per_million_usd": "0.600000",
+      "pct_change": -0.25,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": "2026-12-24T01:31:49.672902Z",
+      "settled_per_million_usd": "0.450000",
       "status": "settled",
       "tier": null
     }
