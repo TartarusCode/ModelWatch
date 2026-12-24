@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T23:32:02.469847Z",
+  "generated_at": "2026-12-24T00:01:50.018497Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -3946,12 +3946,12 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
       "pricing": {
-        "completion": "0.0000015722",
+        "completion": "0.0000015016",
         "image": null,
-        "input_cache_read": "0.00000021",
+        "input_cache_read": "0.00000022",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000064403",
+        "prompt": "0.00000062375",
         "request": null,
         "web_search": null
       },
@@ -4439,12 +4439,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1214",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
       "pricing": {
-        "completion": "0.0000001",
+        "completion": "0.00000012",
         "image": null,
-        "input_cache_read": "0.000000018",
+        "input_cache_read": "0.00000001",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000002",
+        "prompt": "0.000000012",
         "request": null,
         "web_search": null
       },
@@ -4477,7 +4477,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 4096
       }
     },
     "deepseek/deepseek-v4.1-flash-1214:batch": {
@@ -11461,12 +11461,12 @@
       "id": "moonshotai/kimi-k2.7-code",
       "name": "MoonshotAI: Kimi K2.7 Code",
       "pricing": {
-        "completion": "0.0000043",
+        "completion": "0.0000035",
         "image": null,
-        "input_cache_read": "0.0000002099",
+        "input_cache_read": "0.00000015",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.0000008892",
+        "prompt": "0.00000063",
         "request": null,
         "web_search": null
       },
