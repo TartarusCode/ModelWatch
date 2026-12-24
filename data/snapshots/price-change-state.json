@@ -25635,9 +25635,26 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-0.140500",
+      "detected_at": "2026-12-24T05:02:02.212322Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "0.281000",
+      "field": "completion",
+      "model_id": "tencent/hy4-flash",
+      "new_per_million_usd": "0.140500",
+      "old_per_million_usd": "0.281000",
+      "pct_change": -0.5,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-24T04:31:52.355311Z",
+  "generated_at": "2026-12-24T05:02:05.633245Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -48144,15 +48161,15 @@
     },
     "tencent/hy4-flash": {
       "completion": {
-        "anchor": "0.281000000",
-        "confirmed_at": null,
-        "confirmed_price": null,
+        "anchor": "0.1405000000",
+        "confirmed_at": "2026-12-24T05:02:02.212322Z",
+        "confirmed_price": "0.1405000000",
         "direction": "cut",
         "episode_start_price": "0.281000000",
-        "pending_builds": 1,
-        "pending_price": "0.1405000000",
+        "pending_builds": 0,
+        "pending_price": null,
         "recovery_builds": 0,
-        "status": "pending"
+        "status": "confirmed"
       },
       "input_cache_read": {
         "anchor": "0.0015000000",
