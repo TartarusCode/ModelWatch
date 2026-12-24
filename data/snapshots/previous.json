@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T17:01:34.627340Z",
+  "generated_at": "2026-12-24T17:31:50.110589Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -10114,9 +10114,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048576,
+        "context_length": 1000000,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 524288
       }
     },
     "mistralai/codestral-2508": {
@@ -24742,7 +24742,6 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
-        "logprobs",
         "max_tokens",
         "min_p",
         "presence_penalty",
@@ -24756,7 +24755,6 @@
         "tool_choice",
         "tools",
         "top_k",
-        "top_logprobs",
         "top_p"
       ],
       "top_provider": {
