@@ -800,6 +800,23 @@
       "tier": null
     },
     {
+      "delta_per_million_usd": "-3000.000000",
+      "detected_at": "2026-12-25T03:01:43.277358Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "10000.000000",
+      "field": "web_search",
+      "model_id": "sakana/fugu-max",
+      "new_per_million_usd": "7000.000000",
+      "old_per_million_usd": "10000.000000",
+      "pct_change": -0.3,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
+    },
+    {
       "delta_per_million_usd": "-0.140500",
       "detected_at": "2026-12-24T05:02:02.212322Z",
       "direction": "cut",
@@ -26793,9 +26810,26 @@
       "settled_per_million_usd": null,
       "status": "active",
       "tier": null
+    },
+    {
+      "delta_per_million_usd": "-3000.000000",
+      "detected_at": "2026-12-25T03:01:43.277358Z",
+      "direction": "cut",
+      "episode_start_per_million_usd": "10000.000000",
+      "field": "web_search",
+      "model_id": "sakana/fugu-max",
+      "new_per_million_usd": "7000.000000",
+      "old_per_million_usd": "10000.000000",
+      "pct_change": -0.3,
+      "recovered_at": null,
+      "recovered_per_million_usd": null,
+      "settled_at": null,
+      "settled_per_million_usd": null,
+      "status": "active",
+      "tier": null
     }
   ],
-  "generated_at": "2026-12-25T02:31:26.270995Z",
+  "generated_at": "2026-12-25T03:01:47.265175Z",
   "recovered_changes": [
     {
       "delta_per_million_usd": "0.154000",
