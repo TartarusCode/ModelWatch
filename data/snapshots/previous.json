@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T17:01:37.863090Z",
+  "generated_at": "2026-12-25T17:31:41.511165Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -4068,12 +4068,12 @@
       "id": "deepseek/deepseek-v4.1-flash",
       "name": "DeepSeek: DeepSeek V4.1 Flash",
       "pricing": {
-        "completion": "0.00000059",
+        "completion": "0.00000024",
         "image": null,
-        "input_cache_read": "0.000000002",
+        "input_cache_read": "0.000000018",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.00000013",
+        "prompt": "0.00000005",
         "request": null,
         "web_search": null
       },
@@ -4129,12 +4129,12 @@
       "id": "deepseek/deepseek-v4.1-flash-1017",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
       "pricing": {
-        "completion": "0.000000294",
+        "completion": "0.00000025",
         "image": null,
-        "input_cache_read": "0.0000000029",
+        "input_cache_read": "0.0000000025",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000000098",
+        "prompt": "0.000000045",
         "request": null,
         "web_search": null
       },
@@ -4167,7 +4167,7 @@
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 393216
+        "max_completion_tokens": 943718
       }
     },
     "deepseek/deepseek-v4.1-flash-1017:batch": {
@@ -9467,9 +9467,9 @@
         "top_p"
       ],
       "top_provider": {
-        "context_length": 1048576,
+        "context_length": 1000000,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 262144
       }
     },
     "meta/muse-wonder": {
