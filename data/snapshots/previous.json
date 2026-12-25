@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:32:06.464199Z",
+  "generated_at": "2026-12-25T13:01:44.720288Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -20324,7 +20324,7 @@
       "pricing": {
         "completion": "0.0000018",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000003",
         "input_cache_write": "0.000000375",
         "internal_reasoning": null,
         "prompt": "0.0000003",
@@ -20578,7 +20578,7 @@
       "pricing": {
         "completion": "0.000001125",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.00000001875",
         "input_cache_write": "0.000000234375",
         "internal_reasoning": null,
         "prompt": "0.0000001875",
@@ -20642,7 +20642,7 @@
       "pricing": {
         "completion": "0.00000195",
         "image": null,
-        "input_cache_read": null,
+        "input_cache_read": "0.0000000325",
         "input_cache_write": "0.00000040625",
         "internal_reasoning": null,
         "prompt": "0.000000325",
@@ -20715,6 +20715,7 @@
       },
       "pricing_schedule": null,
       "supported_parameters": [
+        "frequency_penalty",
         "include_reasoning",
         "logprobs",
         "max_tokens",
@@ -20722,16 +20723,18 @@
         "reasoning",
         "response_format",
         "seed",
+        "stop",
         "temperature",
         "tool_choice",
         "tools",
+        "top_k",
         "top_logprobs",
         "top_p"
       ],
       "top_provider": {
         "context_length": 1000000,
         "is_moderated": false,
-        "max_completion_tokens": 65536
+        "max_completion_tokens": 131072
       }
     },
     "qwen/qwen3.7-max": {
