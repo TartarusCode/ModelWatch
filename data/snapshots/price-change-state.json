@@ -24577,9 +24577,9 @@
       "pct_change": 0.25,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-25T04:02:00.135443Z",
+      "settled_per_million_usd": "0.296000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24594,9 +24594,9 @@
       "pct_change": 0.25333333333333335,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-25T04:02:00.135443Z",
+      "settled_per_million_usd": "1.880000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -25756,7 +25756,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-25T03:31:28.724019Z",
+  "generated_at": "2026-12-25T04:02:03.541744Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -34029,15 +34029,15 @@
     },
     "google/gemma-4-31b-it:tee": {
       "completion": {
-        "anchor": "0.37000000",
-        "confirmed_at": "2026-12-18T04:01:48.172836Z",
-        "confirmed_price": "0.37000000",
-        "direction": "hike",
-        "episode_start_price": "0.296000000",
+        "anchor": "0.296000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.05664000000",
@@ -46307,14 +46307,14 @@
     "qwen/qwen3.5-27b:tee": {
       "completion": {
         "anchor": "1.88000000",
-        "confirmed_at": "2026-12-18T04:01:48.172836Z",
-        "confirmed_price": "1.88000000",
-        "direction": "hike",
-        "episode_start_price": "1.5000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.05625000000",
