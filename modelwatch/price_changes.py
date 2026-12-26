@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from modelwatch.model_filters import is_latest_alias_model_id
+from modelwatch.model_filters import is_latest_alias_model_id, is_variant_model_id
 from modelwatch.price_change_state import (
     PriceChangeStateStore,
     active_changes_from_state,
@@ -173,6 +173,7 @@ def episodes_for_display(
         episode
         for episode in episodes
         if not is_latest_alias_model_id(episode.model_id)
+        and not is_variant_model_id(episode.model_id)
         and not is_spurious_zero_drop_event(
             episode.model_id, episode.new_per_million_usd
         )
@@ -184,6 +185,7 @@ def build_price_changes_output(
     *,
     now: datetime,
     window_hours: int,
+    live_model_ids: set[str] | None = None,
 ) -> tuple[
     list[PriceChangeRecord],
     list[PriceChangeRecord],
@@ -191,7 +193,11 @@ def build_price_changes_output(
     list[PriceChangeRecord],
 ]:
     filtered = episodes_for_display(store.episodes)
-    active = active_changes_from_state(store)
+    active = [
+        change
+        for change in active_changes_from_state(store, live_model_ids=live_model_ids)
+        if not is_variant_model_id(change.model_id)
+    ]
     recovered = recovered_changes_in_last_hours(filtered, window_hours, now=now)
     settled = settled_changes_in_last_hours(filtered, window_hours, now=now)
     return active, recovered, settled, filtered

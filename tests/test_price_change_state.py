@@ -758,3 +758,105 @@ def test_store_round_trip() -> None:
     payload = store.model_dump_json()
     loaded = PriceChangeStateStore.model_validate_json(payload)
     assert loaded.models["acme/model"]["prompt"].anchor == Decimal("1.000000")
+
+
+def test_bounce_below_anchor_threshold_does_not_emit_sub_ten_pct_episode() -> None:
+    # z-ai/glm-5.1 on 2026-12-19: anchor was 2.9524, prior build 4.40,
+    # current 2.95. It passed thresholds against previous but is only -0.08%
+    # against the anchor and must not become an episode.
+    state = _idle("2.952400")
+    state, confirmed, recovered, settled = update_field_change_state(
+        state,
+        current=Decimal("2.950000"),
+        previous=Decimal("4.400000"),
+        reference=Decimal("4.400000"),
+        thresholds=_thresholds(),
+        now=datetime(2026, 12, 19, 1, 31, tzinfo=UTC),
+    )
+
+    assert confirmed is None
+    assert recovered is None
+    assert settled is None
+    assert state.status == "idle"
+    assert state.anchor == Decimal("2.950000")
+
+
+def test_recovery_takes_priority_over_ttl_settle() -> None:
+    confirmed_at = datetime(2026, 7, 1, 12, 0, tzinfo=UTC)
+    state = FieldChangeState(
+        anchor=Decimal("0.840000"),
+        status="confirmed",
+        direction="cut",
+        episode_start_price=Decimal("0.930000"),
+        confirmed_price=Decimal("0.840000"),
+        confirmed_at=confirmed_at,
+    )
+    first_now = confirmed_at + timedelta(days=8)
+
+    state, confirmed, recovered, settled = update_field_change_state(
+        state,
+        current=Decimal("0.990000"),
+        previous=Decimal("0.840000"),
+        reference=Decimal("0.930000"),
+        thresholds=_thresholds(),
+        now=first_now,
+    )
+    assert confirmed is None
+    assert recovered is None
+    assert settled is None
+    assert state.status == "confirmed"
+    assert state.recovery_builds == 1
+
+    state, confirmed, recovered, settled = update_field_change_state(
+        state,
+        current=Decimal("0.990000"),
+        previous=Decimal("0.990000"),
+        reference=Decimal("0.930000"),
+        thresholds=_thresholds(),
+        now=first_now + timedelta(minutes=30),
+    )
+    assert confirmed is None
+    assert settled is None
+    assert recovered is not None
+    assert recovered.status == "recovered"
+    assert state.status == "idle"
+
+
+def test_reconcile_drops_delisted_model_and_missing_fields() -> None:
+    from modelwatch.price_change_state import (
+        reconcile_price_change_state_with_catalog,
+    )
+
+    now = datetime(2026, 12, 26, 12, 0, tzinfo=UTC)
+    confirmed = FieldChangeState(
+        anchor=Decimal("2.000000"),
+        status="confirmed",
+        direction="hike",
+        episode_start_price=Decimal("1.000000"),
+        confirmed_price=Decimal("2.000000"),
+        confirmed_at=now,
+    )
+    store = PriceChangeStateStore(
+        generated_at=now,
+        models={
+            "acme/delisted": {"prompt": confirmed},
+            "acme/live": {
+                "prompt": _idle("1.000000"),
+                "web_search": _idle("0.010000"),
+            },
+        },
+        episodes=[],
+    )
+
+    reconciled = reconcile_price_change_state_with_catalog(
+        store,
+        live_model_ids={"acme/live"},
+        current_per_million_by_model={
+            "acme/live": {"prompt": Decimal("1.000000")},
+        },
+        now=now,
+    )
+
+    assert "acme/delisted" not in reconciled.models
+    assert set(reconciled.models["acme/live"]) == {"prompt"}
+    assert active_changes_from_state(reconciled, live_model_ids={"acme/live"}) == []

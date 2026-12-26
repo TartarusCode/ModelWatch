@@ -243,9 +243,11 @@ def _prune_orphan_model_files(model_ids: set[str]) -> None:
     if not HISTORY_MODELS_DIR.exists():
         return
     keep_names = {f"{encode_model_id(model_id)}.json" for model_id in model_ids}
+    archive_dir = HISTORY_MODELS_DIR.parent / "archived-models"
     for path in HISTORY_MODELS_DIR.glob("*.json"):
         if path.name not in keep_names:
-            path.unlink()
+            archive_dir.mkdir(parents=True, exist_ok=True)
+            path.replace(archive_dir / path.name)
 
 
 def save_history(store: PriceHistoryStore) -> None:

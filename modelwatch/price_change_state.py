@@ -227,6 +227,17 @@ def _pending_cut_triggered(
         return False
     if reference is not None and current >= reference:
         return False
+    # The episode is recorded from ``anchor`` (episode_start), so the change
+    # must also clear thresholds against the anchor. Without this a bounce
+    # that passed thresholds against the previous build can settle as a
+    # sub-10% episode against the anchor.
+    if not _meets_change_thresholds(
+        prior=anchor,
+        current=current,
+        direction="cut",
+        thresholds=thresholds,
+    ):
+        return False
     prior = _effective_prior_for_cut(reference, previous)
     if prior is None:
         return False
@@ -249,6 +260,13 @@ def _pending_hike_triggered(
     if current <= anchor:
         return False
     if reference is not None and current <= reference:
+        return False
+    if not _meets_change_thresholds(
+        prior=anchor,
+        current=current,
+        direction="hike",
+        thresholds=thresholds,
+    ):
         return False
     prior = _effective_prior_for_hike(reference, previous)
     if prior is None:
@@ -515,28 +533,6 @@ def _update_confirmed_state(
     assert state.direction is not None
     direction = state.direction
 
-    if state.confirmed_at is not None and now - state.confirmed_at >= SETTLE_AFTER:
-        settled = _episode_from_confirmation(
-            model_id="",
-            field="",
-            direction=direction,
-            episode_start=state.episode_start_price,
-            confirmed_price=state.confirmed_price,
-            detected_at=state.confirmed_at,
-        ).model_copy(
-            update={
-                "status": "settled",
-                "settled_at": now,
-                "settled_per_million_usd": f"{current:.6f}",
-            },
-        )
-        return FieldUpdateResult(
-            state=FieldChangeState.idle(current),
-            confirmed=None,
-            recovered=None,
-            settled=settled,
-        )
-
     if direction == "cut":
         recovery_threshold = state.episode_start_price * CUT_RECOVERY_FACTOR
         recovering = current > recovery_threshold
@@ -544,6 +540,9 @@ def _update_confirmed_state(
         recovery_threshold = state.episode_start_price * HIKE_RECOVERY_FACTOR
         recovering = current < recovery_threshold
 
+    # Recovery takes priority over the 7-day TTL settle: if price has already
+    # moved back across the hysteresis threshold for the required builds, the
+    # episode is recovered, not a permanent settled change.
     if recovering:
         recovery_builds = state.recovery_builds + 1
         if recovery_builds >= RECOVERY_BUILDS:
@@ -570,6 +569,28 @@ def _update_confirmed_state(
             state=state.model_copy(update={"recovery_builds": recovery_builds}),
             confirmed=None,
             recovered=None,
+        )
+
+    if state.confirmed_at is not None and now - state.confirmed_at >= SETTLE_AFTER:
+        settled = _episode_from_confirmation(
+            model_id="",
+            field="",
+            direction=direction,
+            episode_start=state.episode_start_price,
+            confirmed_price=state.confirmed_price,
+            detected_at=state.confirmed_at,
+        ).model_copy(
+            update={
+                "status": "settled",
+                "settled_at": now,
+                "settled_per_million_usd": f"{current:.6f}",
+            },
+        )
+        return FieldUpdateResult(
+            state=FieldChangeState.idle(current),
+            confirmed=None,
+            recovered=None,
+            settled=settled,
         )
 
     if direction == "cut":
@@ -830,9 +851,48 @@ def _mark_latest_episode_settled(
     return None
 
 
-def active_changes_from_state(store: PriceChangeStateStore) -> list[PriceChangeRecord]:
+def reconcile_price_change_state_with_catalog(
+    store: PriceChangeStateStore,
+    *,
+    live_model_ids: set[str],
+    current_per_million_by_model: dict[str, dict[str, Decimal]],
+    now: datetime,
+) -> PriceChangeStateStore:
+    """Drop state for delisted models and fields that disappeared.
+
+    Without this, a confirmed field on a model that OpenRouter removes stays
+    ``confirmed`` in the state file forever and ``active_changes_from_state``
+    keeps surfacing it as a live change (the "ghost active" bug). Orphaned
+    episodes are healed by :func:`close_orphaned_active_changes` once their
+    field state is gone.
+    """
+    updated_models: dict[str, dict[str, FieldChangeState]] = {}
+    for model_id, fields in store.models.items():
+        if model_id not in live_model_ids:
+            continue
+        current = current_per_million_by_model.get(model_id)
+        if current is None:
+            continue
+        kept = {key: state for key, state in fields.items() if key in current}
+        if kept:
+            updated_models[model_id] = kept
+    return store.model_copy(
+        update={
+            "generated_at": now,
+            "models": updated_models,
+        },
+    )
+
+
+def active_changes_from_state(
+    store: PriceChangeStateStore,
+    *,
+    live_model_ids: set[str] | None = None,
+) -> list[PriceChangeRecord]:
     active: list[PriceChangeRecord] = []
     for model_id, fields in store.models.items():
+        if live_model_ids is not None and model_id not in live_model_ids:
+            continue
         for key, field_state in fields.items():
             if field_state.status != "confirmed":
                 continue

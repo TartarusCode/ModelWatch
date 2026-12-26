@@ -23,10 +23,22 @@ class MergedProviderRow:
     effective_output_price: float | None
     cache_hit_rate: float | None
     uptime_last_30m: float | None
+    total_tokens: int = 0
+
+
+_PROVIDER_KEY_ALIASES = {
+    # Effective-pricing slugs and endpoint display names do not always agree.
+    "alibabacloudint": "alibaba",
+    "rekaai": "reka",
+    "googlevertex": "google",
+    "claudeonaws": "claudeplatformonaws",
+}
 
 
 def normalize_provider_key(value: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", value.strip().lower())
+    cleaned = re.sub(r"\s*\(\d+\)\s*$", "", value.strip().lower())
+    key = re.sub(r"[^a-z0-9]", "", cleaned)
+    return _PROVIDER_KEY_ALIASES.get(key, key)
 
 
 def parse_benchmark_scores_payload(
@@ -235,6 +247,9 @@ def merge_provider_rows(
     if effective_pricing is not None:
         for summary in effective_pricing.provider_summaries:
             key = normalize_provider_key(summary.provider_slug)
+            existing = rows_by_key.get(key)
+            if existing is not None and existing.total_tokens >= summary.total_tokens:
+                continue
             rows_by_key[key] = MergedProviderRow(
                 provider_name=summary.provider_name,
                 provider_key=key,
@@ -244,6 +259,7 @@ def merge_provider_rows(
                 effective_output_price=summary.effective_output_price,
                 cache_hit_rate=summary.cache_hit_rate,
                 uptime_last_30m=None,
+                total_tokens=summary.total_tokens,
             )
 
     for endpoint in endpoints:
@@ -270,6 +286,7 @@ def merge_provider_rows(
             effective_output_price=existing.effective_output_price,
             cache_hit_rate=existing.cache_hit_rate,
             uptime_last_30m=endpoint.uptime_last_30m,
+            total_tokens=existing.total_tokens,
         )
 
     return sorted(rows_by_key.values(), key=lambda row: row.provider_name.lower())

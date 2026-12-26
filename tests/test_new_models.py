@@ -119,3 +119,23 @@ def test_load_new_model_events_reads_jsonl(tmp_path: object) -> None:
 
     assert len(loaded) == 1
     assert loaded[0].model_id == "acme/new-one"
+
+
+def test_detect_new_models_suppresses_recent_ids_and_variants() -> None:
+    previous = PreviousSnapshot(
+        generated_at=datetime(2026, 12, 1, tzinfo=UTC),
+        models={},
+    )
+    current = [
+        _minimal_snapshot(model_id="acme/flapper"),
+        _minimal_snapshot(model_id="acme/new-one"),
+        _minimal_snapshot(model_id="acme/new-one:batch"),
+    ]
+
+    additions = detect_new_models(
+        current,
+        previous=previous,
+        suppress_model_ids={"acme/flapper"},
+    )
+
+    assert [addition.model_id for addition in additions] == ["acme/new-one"]

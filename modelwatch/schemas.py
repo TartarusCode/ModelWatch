@@ -314,3 +314,57 @@ class PreviousSnapshot(BaseModel):
 
     generated_at: datetime
     models: dict[str, ModelSnapshot]
+
+
+# --- Lifecycle / endpoint contract tracking (Phase 1) -----------------------
+
+
+class EndpointPriceSnapshot(BaseModel):
+    """Per-endpoint pricing captured at build time for change detection."""
+
+    model_config = ConfigDict(frozen=True)
+
+    provider_name: str
+    name: str
+    context_length: int | None = None
+    prompt_per_million: str | None = None
+    completion_per_million: str | None = None
+    uptime_last_30m: float | None = None
+
+
+class ModelLifecycleSnapshot(BaseModel):
+    """The lifecycle-relevant facts for one model at one build."""
+
+    model_config = ConfigDict(frozen=True)
+
+    model_id: str
+    supported_parameters: list[str] = Field(default_factory=list)
+    pricing_fields: list[str] = Field(default_factory=list)
+    expiration_date: str | None = None
+    top_prompt_per_million: str | None = None
+    top_completion_per_million: str | None = None
+    endpoints: list[EndpointPriceSnapshot] = Field(default_factory=list)
+
+
+class LifecycleStateStore(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    generated_at: datetime
+    models: dict[str, ModelLifecycleSnapshot] = Field(default_factory=dict)
+    # First UTC timestamp each model id was observed; used to suppress
+    # transient catalog drop/readd flapping from "new model" events.
+    seen_model_ids: dict[str, datetime] = Field(default_factory=dict)
+
+
+class LifecycleEventRecord(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    detected_at: datetime
+    event: str
+    model_id: str
+    field: str | None = None
+    provider_name: str | None = None
+    endpoint_name: str | None = None
+    old_value: str | None = None
+    new_value: str | None = None
+    details: dict[str, object] = Field(default_factory=dict)

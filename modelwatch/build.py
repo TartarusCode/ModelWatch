@@ -17,7 +17,17 @@ from modelwatch.fetch import (
 )
 from modelwatch.history import load_history, merge_build_into_history
 from modelwatch.json_output import dump_model_line, write_model_json
-from modelwatch.model_filters import is_latest_alias_model_id
+from modelwatch.lifecycle import (
+    append_lifecycle_events,
+    build_lifecycle_snapshot,
+    build_lifecycle_store,
+    detect_lifecycle_events,
+    endpoint_price_diversity,
+    load_lifecycle_state,
+    save_lifecycle_state,
+    suppressed_new_model_ids,
+)
+from modelwatch.model_filters import is_latest_alias_model_id, is_variant_model_id
 from modelwatch.new_models import (
     NEW_MODEL_LOOKBACK_HOURS,
     NewModelAddition,
@@ -34,6 +44,7 @@ from modelwatch.price_change_state import (
     close_orphaned_active_changes,
     load_price_change_state,
     rebase_model_field_change_states,
+    reconcile_price_change_state_with_catalog,
     save_price_change_state,
     update_model_field_change_states,
 )
@@ -497,11 +508,35 @@ async def run_build() -> None:
 
     enriched = stabilize_enriched_models(enriched)
 
+    lifecycle_state_path = SNAPSHOT_PATH.parent / "lifecycle-state.json"
+    lifecycle_events_path = DATA_DIR / "lifecycle-events.jsonl"
+    endpoints_by_model_id = {
+        entry.model.id: entry.provider_stats.provider_endpoints for entry in enriched
+    }
+    lifecycle_snapshots = [
+        build_lifecycle_snapshot(model, endpoints_by_model_id.get(model.id, []))
+        for model in snapshots
+    ]
+    previous_lifecycle = load_lifecycle_state(lifecycle_state_path)
+    lifecycle_events, quarantined_models = detect_lifecycle_events(
+        previous_lifecycle,
+        lifecycle_snapshots,
+        now=started,
+    )
+    append_lifecycle_events(lifecycle_events_path, lifecycle_events)
+
     previous = _load_previous()
-    new_additions = detect_new_models(snapshots, previous=previous)
+    new_additions = detect_new_models(
+        snapshots,
+        previous=previous,
+        suppress_model_ids=suppressed_new_model_ids(previous_lifecycle, now=started),
+    )
     history = load_history()
     change_state = load_price_change_state()
     current_per_million_by_model: dict[str, dict[str, Decimal]] = {}
+    live_model_ids = {
+        model.id for model in snapshots if not is_latest_alias_model_id(model.id)
+    }
     for model in snapshots:
         if is_latest_alias_model_id(model.id):
             continue
@@ -509,13 +544,39 @@ async def run_build() -> None:
         if not current_per_million:
             continue
         discount_per_million_now = discount_per_million(model)
-        current_per_million_by_model[model.id] = {
+        combined_per_million = {
             **current_per_million,
             **{
                 track_key(field, TIER_OFFPEAK): value
                 for field, value in discount_per_million_now.items()
             },
         }
+        current_per_million_by_model[model.id] = combined_per_million
+        endpoint_prices = endpoint_price_diversity(
+            endpoints_by_model_id.get(model.id, []),
+        )
+
+        # Top-level pricing rotates with the selected endpoint, and variant
+        # IDs (:batch/:tee/:free) multiply every base event. Quarantine these
+        # from the top-level price state machine; per-endpoint lifecycle events
+        # are emitted separately.
+        if is_variant_model_id(model.id) or endpoint_prices > 1:
+            if model.id in change_state.models:
+                change_state = rebase_model_field_change_states(
+                    change_state,
+                    model_id=model.id,
+                    current_per_million=combined_per_million,
+                    now=started,
+                )
+            continue
+        if model.id in quarantined_models:
+            change_state = rebase_model_field_change_states(
+                change_state,
+                model_id=model.id,
+                current_per_million=combined_per_million,
+                now=started,
+            )
+            continue
 
         if _comparison_basis_changed(previous, model):
             logger.info(
@@ -556,6 +617,12 @@ async def run_build() -> None:
         )
 
     finished = datetime.now(UTC)
+    change_state = reconcile_price_change_state_with_catalog(
+        change_state,
+        live_model_ids=live_model_ids,
+        current_per_million_by_model=current_per_million_by_model,
+        now=finished,
+    )
     change_state = change_state.model_copy(
         update={
             "generated_at": finished,
@@ -570,6 +637,14 @@ async def run_build() -> None:
 
     save_price_change_state(change_state)
     _sync_price_change_events_jsonl(change_state.episodes)
+    save_lifecycle_state(
+        lifecycle_state_path,
+        build_lifecycle_store(
+            lifecycle_snapshots,
+            previous=previous_lifecycle,
+            now=finished,
+        ),
+    )
 
     new_model_event_records = [
         _addition_to_event(addition, started) for addition in new_additions
@@ -581,6 +656,7 @@ async def run_build() -> None:
             change_state,
             now=finished,
             window_hours=CHANGE_LOOKBACK_HOURS,
+            live_model_ids=live_model_ids,
         )
     )
 

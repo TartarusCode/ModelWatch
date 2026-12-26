@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from modelwatch.model_filters import is_latest_alias_model_id
+from modelwatch.model_filters import is_latest_alias_model_id, is_variant_model_id
 from modelwatch.schemas import (
     ModelSnapshot,
     NewModelEventRecord,
@@ -25,10 +25,12 @@ def detect_new_models(
     current: list[ModelSnapshot],
     *,
     previous: PreviousSnapshot | None,
+    suppress_model_ids: set[str] | None = None,
 ) -> list[NewModelAddition]:
     if previous is None:
         return []
     previous_ids = set(previous.models.keys())
+    suppressed = suppress_model_ids or set()
     additions = [
         NewModelAddition(
             model_id=model.id,
@@ -38,6 +40,8 @@ def detect_new_models(
         )
         for model in current
         if model.id not in previous_ids
+        and model.id not in suppressed
+        and not is_variant_model_id(model.id)
     ]
     return sorted(additions, key=lambda item: item.model_id)
 

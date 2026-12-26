@@ -25,6 +25,10 @@ def test_normalize_provider_key_matches_slug_and_name() -> None:
     assert normalize_provider_key("MiniMax Highspeed") == "minimaxhighspeed"
     assert normalize_provider_key("nex-agi") == "nexagi"
     assert normalize_provider_key("Nex AGI") == "nexagi"
+    assert normalize_provider_key("DeepInfra (2)") == "deepinfra"
+    assert normalize_provider_key("Google Vertex (1)") == "google"
+    assert normalize_provider_key("claude-on-aws") == "claudeplatformonaws"
+    assert normalize_provider_key("Alibaba Cloud Int.") == "alibaba"
 
 
 def test_parse_benchmark_scores_payload_trims_fields() -> None:
@@ -282,3 +286,36 @@ def test_stabilize_provider_stats_sorts_summaries_and_endpoints() -> None:
     ]
     assert stabilized_benchmarks.benchmark_scores is not None
     assert len(stabilized_benchmarks.benchmark_scores) == 2
+
+
+def test_merge_provider_rows_keeps_highest_volume_summary() -> None:
+    effective = EffectivePricing(
+        weighted_input_price=0.1,
+        weighted_output_price=1.0,
+        weighted_cache_hit_rate=0.5,
+        provider_summaries=[
+            EffectivePricingProviderSummary(
+                provider_name="OpenAI (1)",
+                provider_slug="openai",
+                effective_input_price=0.1,
+                effective_output_price=1.0,
+                cache_hit_rate=0.5,
+                total_tokens=100,
+            ),
+            EffectivePricingProviderSummary(
+                provider_name="OpenAI (2)",
+                provider_slug="openai",
+                effective_input_price=0.9,
+                effective_output_price=9.0,
+                cache_hit_rate=0.6,
+                total_tokens=5000,
+            ),
+        ],
+    )
+
+    rows = merge_provider_rows(effective, [])
+
+    assert len(rows) == 1
+    assert rows[0].provider_key == "openai"
+    assert rows[0].effective_input_price == 0.9
+    assert rows[0].total_tokens == 5000
