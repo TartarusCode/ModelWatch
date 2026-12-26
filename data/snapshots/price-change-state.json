@@ -24951,9 +24951,9 @@
       "pct_change": -0.5888888888888889,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-26T03:02:01.728073Z",
+      "settled_per_million_usd": "0.090000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24968,9 +24968,9 @@
       "pct_change": -0.5277777777777778,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-26T03:02:01.728073Z",
+      "settled_per_million_usd": "0.360000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -25909,7 +25909,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-26T02:31:49.371553Z",
+  "generated_at": "2026-12-26T03:02:07.402348Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -30163,7 +30163,7 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.0025000000",
+        "anchor": "0.0111000000",
         "confirmed_at": null,
         "confirmed_price": null,
         "direction": null,
@@ -43961,15 +43961,15 @@
     },
     "openai/gpt-oss-120b": {
       "completion": {
-        "anchor": "0.17000000",
-        "confirmed_at": "2026-12-19T03:01:52.735635Z",
-        "confirmed_price": "0.17000000",
-        "direction": "cut",
-        "episode_start_price": "0.36000000",
+        "anchor": "0.36000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.0185000000",
@@ -43983,15 +43983,15 @@
         "status": "idle"
       },
       "prompt": {
-        "anchor": "0.037000000",
-        "confirmed_at": "2026-12-19T03:01:52.735635Z",
-        "confirmed_price": "0.037000000",
-        "direction": "cut",
-        "episode_start_price": "0.09000000",
+        "anchor": "0.09000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "openai/gpt-oss-120b:batch": {
