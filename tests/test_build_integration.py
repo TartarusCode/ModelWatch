@@ -158,6 +158,13 @@ def test_run_build_writes_stable_json_artifacts(build_paths: Path) -> None:
     ) == json.loads(
         (build_paths / "models.json").read_text(encoding="utf-8"),
     )
+    v1_index = json.loads(
+        (build_paths / "v1" / "index.json").read_text(encoding="utf-8"),
+    )
+    assert v1_index["model_count"] == 1
+    assert v1_index["models"][0]["id"] == model.id
+    assert (build_paths / "v1" / "events" / "feed.atom").exists()
+    assert (build_paths / "v1" / "contracts" / "acme__demo.json").exists()
 
 
 def _snapshot_with_schedule(*, with_schedule: bool) -> ModelSnapshot:

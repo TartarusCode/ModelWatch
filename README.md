@@ -24,6 +24,26 @@ Live site (after enabling Pages): [tartaruscode.github.io/ModelWatch](https://ta
 
 Data is fetched at **build time** (every ~30 minutes via [cron-job.org → GitHub Actions](docs/cron-job-org.md)), not in the browser.
 
+## Contract checks and v1 feed
+
+Each build also publishes a compact versioned feed under `web/public/data/v1/`:
+
+- `v1/index.json` — summary of every live model
+- `v1/contracts/<encoded-id>.json` — pricing, capabilities, expiry, endpoints, active changes and recent events for one model
+- `v1/events/recent.jsonl` — lifecycle + price events from the last 90 days
+- `v1/events/active.json` — active price changes and recent lifecycle events
+- `v1/events/feed.atom` — Atom feed of recent events
+
+Scan a repo for pinned model IDs and check them in CI:
+
+```bash
+uv run modelwatch init --feed https://tartaruscode.github.io/ModelWatch/v1
+uv run modelwatch check --config modelwatch.toml
+uv run modelwatch diff --model anthropic/claude-sonnet-4.6
+```
+
+`modelwatch check` exits `0` on pass (warnings allowed), `1` on policy failure, and `2` on config/feed errors. The reusable `action.yml` wraps the check for GitHub Actions.
+
 ## Monitoring
 
 Three layers catch stale benchmark API URLs before bad data ships:

@@ -21,6 +21,7 @@ discover = [
 
 [project.scripts]
 modelwatch-build = "modelwatch.build:main"
+modelwatch = "modelwatch.cli:main"
 
 [build-system]
 requires = ["hatchling"]

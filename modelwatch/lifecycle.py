@@ -575,6 +575,16 @@ def append_lifecycle_events(
     path.write_text("\n".join(trimmed) + "\n", encoding="utf-8")
 
 
+def load_lifecycle_events(path: Path) -> list[LifecycleEventRecord]:
+    if not path.exists():
+        return []
+    events: list[LifecycleEventRecord] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            events.append(LifecycleEventRecord.model_validate_json(line))
+    return events
+
+
 def endpoint_price_diversity(endpoints: list[ProviderEndpoint]) -> int:
     """Number of distinct (prompt, completion) prices across listed endpoints."""
     prices: set[tuple[str, str]] = set()
@@ -598,6 +608,7 @@ __all__ = [
     "build_lifecycle_store",
     "detect_lifecycle_events",
     "endpoint_price_diversity",
+    "load_lifecycle_events",
     "load_lifecycle_state",
     "model_million_prices",
     "save_lifecycle_state",

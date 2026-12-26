@@ -1,0 +1,29 @@
+name: ModelWatch model contract check
+description: Fail CI when pinned LLM models drift, expire, lose capabilities, or breach price ceilings.
+inputs:
+  config:
+    description: Path to modelwatch.toml
+    required: false
+    default: modelwatch.toml
+  feed:
+    description: Base URL or local path of the ModelWatch v1 feed
+    required: false
+    default: https://tartaruscode.github.io/ModelWatch/v1
+  version:
+    description: Git ref of ModelWatch to run
+    required: false
+    default: main
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@v5
+    - name: Run modelwatch check
+      shell: bash
+      env:
+        MODELWATCH_CONFIG: ${{ inputs.config }}
+        MODELWATCH_FEED: ${{ inputs.feed }}
+        MODELWATCH_REF: ${{ inputs.version }}
+      run: |
+        uvx --from "git+https://github.com/TartarusCode/ModelWatch@${MODELWATCH_REF}" \
+          modelwatch check --config "$MODELWATCH_CONFIG" --feed "$MODELWATCH_FEED"

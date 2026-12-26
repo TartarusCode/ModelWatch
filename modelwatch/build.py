@@ -9,6 +9,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from modelwatch.aa_scores import summarize_artificial_analysis
+from modelwatch.contract_api import write_v1_artifacts
 from modelwatch.fetch import (
     fetch_all_benchmarks,
     fetch_all_effective_pricing,
@@ -23,6 +24,7 @@ from modelwatch.lifecycle import (
     build_lifecycle_store,
     detect_lifecycle_events,
     endpoint_price_diversity,
+    load_lifecycle_events,
     load_lifecycle_state,
     save_lifecycle_state,
     suppressed_new_model_ids,
@@ -699,6 +701,14 @@ async def run_build() -> None:
     write_model_json(DATA_DIR / "price-changes.json", changes_output)
     write_model_json(DATA_DIR / "new-models.json", new_models_output)
     write_model_json(DATA_DIR / "meta.json", meta)
+    write_v1_artifacts(
+        DATA_DIR,
+        generated_at=finished,
+        enriched=enriched,
+        active_changes=active_changes,
+        episodes=episodes,
+        lifecycle_events_history=load_lifecycle_events(lifecycle_events_path),
+    )
 
     previous_output = PreviousSnapshot(
         generated_at=finished,
