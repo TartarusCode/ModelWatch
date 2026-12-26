@@ -24883,9 +24883,9 @@
       "pct_change": -0.3456153846153846,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-26T02:31:45.579919Z",
+      "settled_per_million_usd": "0.179400",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24900,9 +24900,9 @@
       "pct_change": -0.4,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-26T02:31:45.579919Z",
+      "settled_per_million_usd": "0.600000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24917,9 +24917,9 @@
       "pct_change": -0.4,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-26T02:31:45.579919Z",
+      "settled_per_million_usd": "1.920000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -24934,9 +24934,9 @@
       "pct_change": -0.4,
       "recovered_at": null,
       "recovered_per_million_usd": null,
-      "settled_at": null,
-      "settled_per_million_usd": null,
-      "status": "active",
+      "settled_at": "2026-12-26T02:31:45.579919Z",
+      "settled_per_million_usd": "0.120000",
+      "status": "settled",
       "tier": null
     },
     {
@@ -25909,7 +25909,7 @@
       "tier": null
     }
   ],
-  "generated_at": "2026-12-26T02:01:30.389436Z",
+  "generated_at": "2026-12-26T02:31:49.371553Z",
   "models": {
     "ai21/jamba-large-1.7": {
       "completion": {
@@ -50349,36 +50349,36 @@
     "z-ai/glm-5": {
       "completion": {
         "anchor": "1.92000000",
-        "confirmed_at": "2026-12-19T02:01:56.133564Z",
-        "confirmed_price": "1.92000000",
-        "direction": "cut",
-        "episode_start_price": "3.2000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "input_cache_read": {
         "anchor": "0.12000000",
-        "confirmed_at": "2026-12-19T02:01:56.133564Z",
-        "confirmed_price": "0.12000000",
-        "direction": "cut",
-        "episode_start_price": "0.2000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "prompt": {
         "anchor": "0.6000000",
-        "confirmed_at": "2026-12-19T02:01:56.133564Z",
-        "confirmed_price": "0.6000000",
-        "direction": "cut",
-        "episode_start_price": "1.000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       }
     },
     "z-ai/glm-5-turbo": {
@@ -50429,15 +50429,15 @@
         "status": "confirmed"
       },
       "input_cache_read": {
-        "anchor": "0.17014000000",
-        "confirmed_at": "2026-12-19T02:01:56.133564Z",
-        "confirmed_price": "0.17014000000",
-        "direction": "cut",
-        "episode_start_price": "0.26000000",
+        "anchor": "0.1794000000",
+        "confirmed_at": null,
+        "confirmed_price": null,
+        "direction": null,
+        "episode_start_price": null,
         "pending_builds": 0,
         "pending_price": null,
         "recovery_builds": 0,
-        "status": "confirmed"
+        "status": "idle"
       },
       "prompt": {
         "anchor": "0.966000000",
