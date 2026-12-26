@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:31:50.780902Z",
+  "generated_at": "2026-12-26T18:02:03.808134Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -10781,6 +10781,62 @@
         "context_length": 131072,
         "is_moderated": false,
         "max_completion_tokens": 16384
+      }
+    },
+    "mistralai/mistral-nemo:tee": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Mistral"
+      },
+      "canonical_slug": "mistralai/mistral-nemo",
+      "context_length": 131072,
+      "created": 1721347200,
+      "default_parameters": {
+        "temperature": 0.3
+      },
+      "description": "A 12B parameter model with a 128k token context length built by Mistral in collaboration with NVIDIA. The model is multilingual, supporting English, French, German, Spanish, Italian, Portuguese, Chinese, Japanese,...",
+      "expiration_date": null,
+      "id": "mistralai/mistral-nemo:tee",
+      "name": "Mistral: Mistral Nemo (TEE)",
+      "pricing": {
+        "completion": "0.00000003",
+        "image": null,
+        "input_cache_read": "0.000000015",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.00000003",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 131072,
+        "is_moderated": false,
+        "max_completion_tokens": 65536
       }
     },
     "mistralai/mistral-small-24b-instruct-2501": {
