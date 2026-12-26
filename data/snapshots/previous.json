@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T18:02:03.808134Z",
+  "generated_at": "2026-12-26T18:31:46.463333Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -19953,6 +19953,68 @@
         "context_length": 262144,
         "is_moderated": false,
         "max_completion_tokens": 16384
+      }
+    },
+    "qwen/qwen3-vl-30b-a3b-instruct:tee": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Qwen3"
+      },
+      "canonical_slug": "qwen/qwen3-vl-30b-a3b-instruct",
+      "context_length": 262144,
+      "created": 1759794476,
+      "default_parameters": {
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": 1,
+        "temperature": 0.7,
+        "top_k": 20,
+        "top_p": 0.8
+      },
+      "description": "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos. Its Instruct variant optimizes instruction-following for general multimodal tasks. It excels in perception...",
+      "expiration_date": null,
+      "id": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+      "name": "Qwen: Qwen3 VL 30B A3B Instruct (TEE)",
+      "pricing": {
+        "completion": "0.00000065",
+        "image": null,
+        "input_cache_read": "0.000000085",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.00000017",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 262144,
+        "is_moderated": false,
+        "max_completion_tokens": 65536
       }
     },
     "qwen/qwen3-vl-8b-instruct": {
