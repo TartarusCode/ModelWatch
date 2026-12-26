@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T18:31:46.463333Z",
+  "generated_at": "2026-12-26T19:01:58.385049Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -11810,71 +11810,6 @@
         "context_length": 1048576,
         "is_moderated": false,
         "max_completion_tokens": 16384
-      }
-    },
-    "moonshotai/kimi-k3:tee": {
-      "architecture": {
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "instruct_type": null,
-        "modality": "text+image+video->text",
-        "output_modalities": [
-          "text"
-        ],
-        "tokenizer": "Other"
-      },
-      "canonical_slug": "moonshotai/kimi-k3-20260715",
-      "context_length": 1048576,
-      "created": 1784215858,
-      "default_parameters": {
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null,
-        "temperature": null,
-        "top_k": null,
-        "top_p": 0.95
-      },
-      "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
-      "expiration_date": null,
-      "id": "moonshotai/kimi-k3:tee",
-      "name": "MoonshotAI: Kimi K3 (TEE)",
-      "pricing": {
-        "completion": "0.000012",
-        "image": null,
-        "input_cache_read": "0.00000017411",
-        "input_cache_write": null,
-        "internal_reasoning": null,
-        "prompt": "0.0000023",
-        "request": null,
-        "web_search": null
-      },
-      "pricing_schedule": null,
-      "supported_parameters": [
-        "frequency_penalty",
-        "include_reasoning",
-        "logprobs",
-        "max_tokens",
-        "presence_penalty",
-        "reasoning",
-        "reasoning_effort",
-        "repetition_penalty",
-        "response_format",
-        "seed",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "tools",
-        "top_k",
-        "top_logprobs",
-        "top_p"
-      ],
-      "top_provider": {
-        "context_length": 1048576,
-        "is_moderated": false,
-        "max_completion_tokens": 65535
       }
     },
     "morph/morph-v3-fast": {
