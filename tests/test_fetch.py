@@ -8,13 +8,6 @@ import pytest
 from modelwatch import fetch
 
 
-def test_benchmark_urls_use_frontend_private_api() -> None:
-    assert "frontend/v1/private" in fetch.DESIGN_ARENA_URL
-    assert "frontend/v1/private" in fetch.ARTIFICIAL_ANALYSIS_URL
-    assert "internal/v1" not in fetch.DESIGN_ARENA_URL
-    assert "internal/v1" not in fetch.ARTIFICIAL_ANALYSIS_URL
-
-
 def test_slug_stats_urls_use_frontend_stats_api() -> None:
     slug = "minimax/minimax-m2.7-20260318"
     scores_url = fetch.benchmark_scores_url(slug)
@@ -179,22 +172,16 @@ def test_refetch_benchmark_failures_recovers_errored_sources() -> None:
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen.append(str(request.url))
-        if "artificial-analysis" in str(request.url):
-            return httpx.Response(200, json={"data": [{"eval": "x"}]})
         return httpx.Response(200, json={"data": {"ok": True}})
 
     transport = httpx.MockTransport(handler)
     records: list[dict[str, object]] = [
         {
             "canonical_slug": "deepseek/deepseek-v4.1-flash",
-            "design_arena": None,
-            "design_arena_error": "429 Too Many Requests",
-            "artificial_analysis": None,
-            "artificial_analysis_error": "429 Too Many Requests",
-            "benchmark_scores": {"scores": []},
-            "benchmark_scores_error": None,
-            "effective_pricing": {"ok": True},
-            "effective_pricing_error": None,
+            "benchmark_scores": None,
+            "benchmark_scores_error": "429 Too Many Requests",
+            "effective_pricing": None,
+            "effective_pricing_error": "429 Too Many Requests",
         }
     ]
 
@@ -209,13 +196,11 @@ def test_refetch_benchmark_failures_recovers_errored_sources() -> None:
     recovered = asyncio.run(run())
 
     assert recovered == 2
-    assert records[0]["design_arena"] == {"ok": True}
-    assert records[0]["design_arena_error"] is None
-    assert records[0]["artificial_analysis"] == [{"eval": "x"}]
-    assert records[0]["artificial_analysis_error"] is None
-    # only the failed sources were fetched again
+    assert records[0]["benchmark_scores"] == {"ok": True}
+    assert records[0]["benchmark_scores_error"] is None
+    assert records[0]["effective_pricing"] == {"ok": True}
+    assert records[0]["effective_pricing_error"] is None
     assert len(seen) == 2
-    assert all("benchmark-scores" not in url for url in seen)
 
 
 def test_refetch_benchmark_failures_is_a_no_op_without_failures() -> None:
@@ -226,10 +211,6 @@ def test_refetch_benchmark_failures_is_a_no_op_without_failures() -> None:
     records: list[dict[str, object]] = [
         {
             "canonical_slug": "deepseek/deepseek-v4.1-flash",
-            "design_arena": {"ok": True},
-            "design_arena_error": None,
-            "artificial_analysis": [],
-            "artificial_analysis_error": None,
             "benchmark_scores": {"scores": []},
             "benchmark_scores_error": None,
             "effective_pricing": {"ok": True},

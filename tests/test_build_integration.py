@@ -93,8 +93,6 @@ def test_run_build_writes_stable_json_artifacts(build_paths: Path) -> None:
     benchmark_payload = [
         {
             "canonical_slug": model.canonical_slug,
-            "design_arena_error": "unavailable",
-            "artificial_analysis_error": "unavailable",
             "benchmark_scores_error": "unavailable",
             "effective_pricing_error": "unavailable",
         }
@@ -266,8 +264,6 @@ def _run_build_once(raw_model: dict[str, object]) -> None:
     benchmark_payload = [
         {
             "canonical_slug": raw_model["canonical_slug"],
-            "design_arena_error": "unavailable",
-            "artificial_analysis_error": "unavailable",
             "benchmark_scores_error": "unavailable",
             "effective_pricing_error": "unavailable",
         }
@@ -433,19 +429,17 @@ def _benchmark_payload(slug: str, *, intelligence: float) -> list[dict[str, obje
     return [
         {
             "canonical_slug": slug,
-            "artificial_analysis": [
-                {
-                    "slug": slug,
-                    "aa_name": "Demo",
-                    "benchmark_data": {
-                        "evaluations": {
-                            "artificial_analysis_intelligence_index": intelligence,
-                        }
-                    },
-                }
-            ],
-            "design_arena": {"records": []},
-            "benchmark_scores": None,
+            "benchmark_scores": {
+                "scores": [
+                    {
+                        "provider_name": "DemoProvider",
+                        "benchmark_type": "gpqa_diamond",
+                        "score": intelligence,
+                        "run_count": 3,
+                    }
+                ]
+            },
+            "benchmark_scores_error": None,
         }
     ]
 
@@ -487,10 +481,8 @@ def _build_with(
 
 def _intelligence_from_models_json(path: Path) -> object:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    evaluations = payload["models"][0]["benchmarks"]["artificial_analysis"][0][
-        "benchmark_data"
-    ]["evaluations"]
-    return evaluations["artificial_analysis_intelligence_index"]
+    scores = payload["models"][0]["benchmarks"]["benchmark_scores"]
+    return scores[0]["score"]
 
 
 def test_benchmarks_are_reused_until_the_refresh_window_ends(

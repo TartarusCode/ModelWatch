@@ -43,9 +43,9 @@ def test_probes_indicate_broken_when_results_empty() -> None:
 
 
 def test_benchmark_error_ratio() -> None:
-    assert benchmark_error_ratio(1352, 338) == 1.0
+    assert benchmark_error_ratio(676, 338) == 1.0
     assert benchmark_error_ratio(0, 338) == 0.0
-    assert benchmark_error_ratio(100, 338) == 100 / 1352
+    assert benchmark_error_ratio(100, 338) == 100 / 676
 
 
 def test_assert_build_meta_healthy_passes_below_threshold() -> None:
@@ -54,9 +54,22 @@ def test_assert_build_meta_healthy_passes_below_threshold() -> None:
 
 def test_assert_build_meta_healthy_fails_above_threshold() -> None:
     try:
-        assert_build_meta_healthy(benchmark_errors=1352, model_count=338)
+        assert_build_meta_healthy(benchmark_errors=676, model_count=338)
     except BenchmarkHealthError as exc:
-        assert "1352" in str(exc)
+        assert "676" in str(exc)
         assert "338" in str(exc)
+    else:
+        raise AssertionError("expected BenchmarkHealthError")
+
+
+def test_assert_build_meta_healthy_fails_on_endpoint_error_ratio() -> None:
+    try:
+        assert_build_meta_healthy(
+            benchmark_errors=0,
+            model_count=100,
+            endpoint_errors=60,
+        )
+    except BenchmarkHealthError as exc:
+        assert "Provider endpoints unhealthy" in str(exc)
     else:
         raise AssertionError("expected BenchmarkHealthError")

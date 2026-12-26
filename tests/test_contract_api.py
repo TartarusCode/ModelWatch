@@ -44,11 +44,6 @@ def _enriched() -> EnrichedModel:
     return EnrichedModel(
         model=model,
         benchmarks=ModelBenchmarks(
-            design_arena=None,
-            design_arena_status=status,
-            artificial_analysis=[],
-            artificial_analysis_status=status,
-            artificial_analysis_summary=None,
             benchmark_scores=None,
             benchmark_scores_status=status,
         ),

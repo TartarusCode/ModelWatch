@@ -251,9 +251,6 @@ def test_stabilize_provider_stats_sorts_summaries_and_endpoints() -> None:
         provider_endpoints_status=BenchmarkFetchStatus(status="ok"),
     )
     benchmarks = ModelBenchmarks(
-        design_arena_status=BenchmarkFetchStatus(status="empty"),
-        artificial_analysis=[],
-        artificial_analysis_status=BenchmarkFetchStatus(status="empty"),
         benchmark_scores=[
             BenchmarkScoreRecord(
                 provider_name="Z",

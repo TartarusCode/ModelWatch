@@ -8,7 +8,7 @@ inputs:
   feed:
     description: Base URL or local path of the ModelWatch v1 feed
     required: false
-    default: https://tartaruscode.github.io/ModelWatch/v1
+    default: https://tartaruscode.github.io/ModelWatch/data/v1
   version:
     description: Git ref of ModelWatch to run
     required: false

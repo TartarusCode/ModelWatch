@@ -16,8 +16,6 @@ def test_build_benchmarks_includes_benchmark_scores_status() -> None:
                 ]
             },
             "benchmark_scores_error": None,
-            "design_arena_error": "fail",
-            "artificial_analysis_error": "fail",
         }
     )
     assert benchmarks.benchmark_scores_status.status == "ok"

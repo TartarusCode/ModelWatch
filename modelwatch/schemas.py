@@ -96,29 +96,6 @@ class BenchmarkFetchStatus(BaseModel):
     error: str | None = None
 
 
-class DesignArenaBenchmarks(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    records: list[dict[str, object]]
-    elo_bounds: dict[str, int] | None = None
-
-
-class ArtificialAnalysisSummary(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    # Artificial Analysis publishes a model with only some of the three indices
-    # (new or specialised models often carry just the intelligence index), so a
-    # summary exists whenever at least one index is available.
-    intelligence_index: float | None = None
-    coding_index: float | None = None
-    agentic_index: float | None = None
-    intelligence_percentile: int | None = None
-    coding_percentile: int | None = None
-    agentic_percentile: int | None = None
-    variant_name: str | None = None
-    aa_slug: str | None = None
-
-
 class BenchmarkScoreRecord(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -179,11 +156,6 @@ class ModelProviderStats(BaseModel):
 class ModelBenchmarks(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    design_arena: DesignArenaBenchmarks | None = None
-    design_arena_status: BenchmarkFetchStatus
-    artificial_analysis: list[dict[str, object]]
-    artificial_analysis_status: BenchmarkFetchStatus
-    artificial_analysis_summary: ArtificialAnalysisSummary | None = None
     benchmark_scores: list[BenchmarkScoreRecord] | None = None
     benchmark_scores_status: BenchmarkFetchStatus
 
@@ -300,6 +272,7 @@ class BuildMeta(BaseModel):
     build_duration_seconds: float
     benchmark_errors: int
     benchmark_empty: int
+    endpoint_errors: int = 0
 
 
 class ModelsOutput(BaseModel):

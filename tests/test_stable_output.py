@@ -1,6 +1,6 @@
 from modelwatch.schemas import (
     BenchmarkFetchStatus,
-    DesignArenaBenchmarks,
+    BenchmarkScoreRecord,
     EnrichedModel,
     ModelArchitecture,
     ModelBenchmarks,
@@ -24,12 +24,7 @@ def _empty_provider_stats() -> ModelProviderStats:
 
 def _empty_benchmarks() -> ModelBenchmarks:
     empty = BenchmarkFetchStatus(status="empty")
-    return ModelBenchmarks(
-        design_arena_status=empty,
-        artificial_analysis=[],
-        artificial_analysis_status=empty,
-        benchmark_scores_status=empty,
-    )
+    return ModelBenchmarks(benchmark_scores_status=empty)
 
 
 def _minimal_model(*, model_id: str = "zeta/model") -> ModelSnapshot:
@@ -46,15 +41,6 @@ def _minimal_model(*, model_id: str = "zeta/model") -> ModelSnapshot:
         top_provider=TopProviderInfo(is_moderated=False),
         supported_parameters=["temperature", "max_tokens"],
     )
-
-
-def _design_record(*, arena: str, category: str) -> dict[str, object]:
-    return {
-        "arena": arena,
-        "category": category,
-        "da_model_id": "demo",
-        "elo": 1200,
-    }
 
 
 def test_stabilize_enriched_models_sorts_by_model_id() -> None:
@@ -74,18 +60,23 @@ def test_stabilize_enriched_models_sorts_by_model_id() -> None:
     assert [entry.model.id for entry in stabilized] == ["alpha/model", "zeta/model"]
 
 
-def test_stabilize_enriched_models_sorts_design_arena_records() -> None:
+def test_stabilize_enriched_models_sorts_benchmark_scores() -> None:
     benchmarks = ModelBenchmarks(
-        design_arena=DesignArenaBenchmarks(
-            records=[
-                _design_record(arena="Models Arena", category="UI Component"),
-                _design_record(arena="Agents Arena", category="Agentic Game Dev"),
-            ],
-        ),
-        design_arena_status=BenchmarkFetchStatus(status="ok"),
-        artificial_analysis=[],
-        artificial_analysis_status=BenchmarkFetchStatus(status="empty"),
-        benchmark_scores_status=BenchmarkFetchStatus(status="empty"),
+        benchmark_scores=[
+            BenchmarkScoreRecord(
+                provider_name="Z",
+                benchmark_type="gpqa_diamond",
+                score=0.5,
+                run_count=1,
+            ),
+            BenchmarkScoreRecord(
+                provider_name="A",
+                benchmark_type="gpqa_diamond",
+                score=0.6,
+                run_count=2,
+            ),
+        ],
+        benchmark_scores_status=BenchmarkFetchStatus(status="ok"),
     )
     enriched = EnrichedModel(
         model=_minimal_model(),
@@ -94,12 +85,9 @@ def test_stabilize_enriched_models_sorts_design_arena_records() -> None:
     )
 
     stabilized = stabilize_enriched_models([enriched])[0]
-    records = stabilized.benchmarks.design_arena
-    assert records is not None
-    assert [str(record["arena"]) for record in records.records] == [
-        "Agents Arena",
-        "Models Arena",
-    ]
+    scores = stabilized.benchmarks.benchmark_scores
+    assert scores is not None
+    assert [record.provider_name for record in scores] == ["A", "Z"]
 
 
 def test_stabilize_enriched_models_sorts_supported_parameters() -> None:

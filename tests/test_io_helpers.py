@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel, ConfigDict
 
-from modelwatch.aa_scores import summarize_artificial_analysis
 from modelwatch.benchmark_health import probes_indicate_broken_endpoints
 from modelwatch.history import (
     PriceHistoryPoint,
@@ -28,34 +27,6 @@ class _SampleModel(BaseModel):
 
     zebra: str
     alpha: int
-
-
-def _aa_record(
-    *,
-    aa_slug: str,
-    aa_name: str,
-    intelligence: float,
-    coding: float,
-    agentic: float,
-    heuristic_openrouter_slug: str | None = None,
-) -> dict[str, object]:
-    return {
-        "aa_slug": aa_slug,
-        "aa_name": aa_name,
-        "heuristic_openrouter_slug": heuristic_openrouter_slug,
-        "benchmark_data": {
-            "evaluations": {
-                "artificial_analysis_intelligence_index": intelligence,
-                "artificial_analysis_coding_index": coding,
-                "artificial_analysis_agentic_index": agentic,
-            },
-        },
-        "percentiles": {
-            "intelligence_percentile": 80,
-            "coding_percentile": 75,
-            "agentic_percentile": 70,
-        },
-    }
 
 
 def test_load_and_save_history_round_trip(
@@ -152,22 +123,3 @@ def test_models_in_last_hours_filters_latest_aliases() -> None:
 
 def test_probes_indicate_broken_when_results_empty() -> None:
     assert probes_indicate_broken_endpoints([]) is True
-
-
-def test_summarize_artificial_analysis_returns_summary() -> None:
-    records = [
-        _aa_record(
-            aa_slug="model",
-            aa_name="Model (Max Effort)",
-            intelligence=46.5,
-            coding=38.7,
-            agentic=61.3,
-            heuristic_openrouter_slug="vendor/model",
-        ),
-    ]
-
-    summary = summarize_artificial_analysis(records, model_id="vendor/model")
-
-    assert summary is not None
-    assert summary.intelligence_index == 46.5
-    assert summary.aa_slug == "model"

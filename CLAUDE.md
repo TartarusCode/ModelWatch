@@ -2,8 +2,9 @@
 
 ## Architecture
 
-- **Python (`modelwatch/`)**: CI/cron fetches OpenRouter APIs, diffs pricing vs `data/snapshots/previous.json`, writes `web/public/data/*.json`.
-- **React SPA (`web/`)**: Static site; loads JSON at runtime from `public/data/`. No live OpenRouter calls in the browser (internal benchmark URLs are not CORS-safe).
+- **Python (`modelwatch/`)**: fetches OpenRouter public APIs, diffs pricing and lifecycle vs `data/snapshots/previous.json`, writes `web/public/data/*.json` and the compact `web/public/data/v1/` contract feed.
+- **React SPA (`web/`)**: lean static landing/events page; loads `data/v1/index.json`, `events/active.json` and `events/recent.jsonl` at runtime. No live OpenRouter calls in the browser.
+- **CLI (`modelwatch.cli`)**: `modelwatch init|check|diff` evaluates `modelwatch.toml` against the v1 feed; `action.yml` wraps `check` for GitHub Actions.
 
 ## Commands
 
@@ -11,95 +12,68 @@
 uv sync --extra dev
 uv run pytest
 uv run python -m modelwatch.build
+uv run modelwatch --help
 
-# Benchmark monitoring (optional)
+# Public API health
 uv run python -m modelwatch.api_health
 uv run python -m modelwatch.check_build_health
-uv sync --extra discover && uv run playwright install chromium
-uv run python -m modelwatch.discover_benchmark_urls
-
-CI: `setup-uv` caches the uv package cache (`enable-cache`, `prune-cache: false`); invalidates on `uv.lock` / `pyproject.toml`. Uses system Python on `ubuntu-latest` (not `cache-python`). Build uses `uv sync --frozen --no-dev`.
 
 cd web
 npm install
 npm run dev
 npm run build
+npm run lint
+npm run test
 ```
 
-## Price-change rules
+CI: `setup-uv` caches the uv package cache (`enable-cache`, `prune-cache: false`); invalidates on `uv.lock` / `pyproject.toml`. Uses system Python on `ubuntu-latest`. Build uses `uv sync --frozen --no-dev`.
 
-Implemented in `modelwatch/price_change_state.py` and `modelwatch/price_baselines.py`:
+## Lifecycle and price-change rules
 
-- **Episode state machine** per `(model_id, field)` in `data/snapshots/price-change-state.json` with anchors that reset on recovery. Tracks both **cuts** (decreases) and **hikes** (increases) symmetrically.
-- **7-day MA** from per-model files under `web/public/data/price-history/models/` (spike/dip-filter reference). Cuts require `current < MA`; hikes require `current > MA`. Requires **≥3 history points** in the window.
-- **Settlement:** price must hold at the new level for **2 consecutive builds** before a change episode is confirmed and appended to `price-change-events.jsonl`.
-- **Pending cancel:** if price reverses past the pending level before settlement, the pending change is discarded (filters flash dips/spikes).
-- **Thresholds:** prior-build step must meet **≥10%** and **≥$0.05/M** magnitude; outlier prior prices above `reference × 1.15` (cuts) or below `reference × 0.85` (hikes) are ignored.
-- **Recovery:** after a confirmed cut, price above `episode_start × 1.05` for **2 builds** marks the episode `recovered`. After a confirmed hike, price below `episode_start × 0.95` for **2 builds** does the same. Recovery resets the anchor and removes the episode from active changes.
-- **Settle (TTL):** after a confirmed change holds for **7 days** without recovery, the episode is marked `settled` (not recovered), the field returns to `idle` with the current price as the new anchor, and it leaves `active_changes`. Permanent catalog cuts/hikes close this way.
-- **Time-of-day pricing** (`modelwatch/pricing_schedule.py`): OpenRouter's models API reports `pricing` for the window that is active **right now** and repeats the weekly schedule under `pricing.overrides`. Only entries carrying `utc_days`/`utc_start`/`utc_end` are schedules (HHMM UTC values, `0` = 24:00); entries keyed by `min_prompt_tokens` are long-context tiers and are ignored. The build derives `model.pricing_schedule` with `standard` (highest scheduled rate), `minimum` and labelled windows, and detection, history and the 7-day MA all use the **standard** rate — a model entering a peak or off-peak window is not a price change.
-- **Two tracks per scheduled field**: the standard rate, plus an **off-peak track** (state key `prompt_offpeak`, …) holding the cheapest scheduled rate, so a deeper discount still raises an episode. Off-peak tracks have no history of their own and run without the MA gate, relying on the two-build settlement; episodes carry `tier` (`null` = standard, `"offpeak"`). A model that stops publishing a discount has its off-peak state pruned.
-- **Basis-change rebase**: when a model's schedule appears or disappears relative to `previous.json` (`_comparison_basis_changed`), the build re-anchors it with `rebase_model_field_change_states` instead of reporting a change; in-flight pending/confirmed state is dropped and orphaned actives heal to `recovered`.
-- **UI**: scheduled models show a price range (`$0.15–$0.30/M`) with a tier chip, local-time window labels, an `Off-peak now` pill, and `Prompt (off-peak)` labels on tiered episodes; the table sorts on the standard rate.
-- **Active changes invariant:** `price-changes.json` `active_changes` is derived only from live `FieldChangeState.status == confirmed` in `price-change-state.json` (`active_changes_from_state`). The `episodes` log is history-only; orphaned rows tagged `active` without a matching confirmed field state are auto-healed to `recovered` each build (`close_orphaned_active_changes`).
-- **Zero-price glitch guard** (`modelwatch/pricing_glitch.py`): paid models never alert down to $0; run `uv run python -m modelwatch.data_repair` after OpenRouter $0 glitches.
-- `price-changes.json` is the **single UI source**: `active_changes`, `recovered_changes` (24h), `settled_changes` (24h), and `episodes` (full history). Banner counts **active** changes only. Records include `direction` (`cut` | `hike`), signed `pct_change`, and signed `delta_per_million_usd`.
-- JSON artifacts use `modelwatch.json_output` (`sort_keys=True` at every object level) for stable git diffs.
-- `modelwatch.stable_output` sorts the models list by `model.id` and orders benchmark record arrays before write — `sort_keys` does not reorder JSON arrays.
+Implemented in `modelwatch/lifecycle.py`, `price_change_state.py`, `price_baselines.py`:
 
-## New-model tracking
+- **Lifecycle events** (`lifecycle-events.jsonl`, state in `data/snapshots/lifecycle-state.json`): `model_added`, `model_relisted`, `model_delisted`, `params_removed/add`, `field_removed/add`, `expiration_set/approaching/passed/cleared`, `endpoint_added/removed/price_change/uptime_degraded`. Variant IDs (`:` suffix) are excluded from default lifecycle events.
+- **Per-endpoint pricing**: lifecycle endpoints are compared per `(provider_name, name, context_length)`; exact `1.10×` top-level surcharge deltas with no endpoint movement are quarantined as `unverified_top_level_delta` and do not drive top-level episodes.
+- **Top-level price state machine** (`price-change-state.json`) only runs for base models with a single distinct endpoint price; multi-price models and variants are re-anchored silently. Thresholds are checked against both the 7-day MA and the episode anchor (≥10% and ≥$0.05/M). Settlement: 2 builds. Recovery (5% hysteresis, 2 builds) takes priority over the 7-day TTL settle. Orphaned active rows heal to `recovered`; delisted/dropped-field states are reconciled out each build.
+- **Time-of-day pricing** (`pricing_schedule.py`): `pricing.overrides` time windows (`utc_days/utc_start/utc_end`) define `standard` (highest rate) and `minimum`; long-context `min_prompt_tokens` tiers are not schedules. Scheduled models get an off-peak track (`prompt_offpeak`, …) without MA gating.
+- **Zero-price guard** (`pricing_glitch.py`): paid models never alert down to $0; run `uv run python -m modelwatch.data_repair` after OpenRouter $0 glitches.
+- **JSON output** (`json_output.py`): compact sorted JSON by default for compact diffs/artifacts.
 
-Implemented in `modelwatch/new_models.py`:
+## v1 feed and CLI
 
-- Compare current snapshot IDs to `data/snapshots/previous.json`; any new `model.id` is an addition.
-- Events append to `web/public/data/new-model-events.jsonl` (max 500 lines).
-- `new-models.json` lists additions from the last **24 hours** of events; UI stat card, banner, and `/new` page match that window.
-- First build has no `previous.json` → no new-model events until the second run.
+- `contract_api.py` publishes `web/public/data/v1/index.json`, `contracts/<encoded-id>.json`, `events/recent.jsonl` (90d), `events/active.json` (active price changes + 24h lifecycle), `events/feed.atom`.
+- `policy.py` loads `modelwatch.toml`; checks missing/delisted models, price ceilings, required parameters, endpoint count, uptime, expiration, active hike %. Exits `0` pass/warn, `1` fail, `2` config/feed error.
+- `cli.py` supports local directories or HTTP(S) feed bases. Default feed: `https://tartaruscode.github.io/ModelWatch/data/v1`.
 
 ## GitHub Pages
 
-- Repo: https://github.com/TartarusCode/ModelWatch
-- Site: https://tartaruscode.github.io/ModelWatch/
-- Vite `base` is `/ModelWatch/` — change in `web/vite.config.ts` if the repo is renamed.
-- SPA deep links: `web/public/404.html` + redirect snippet in `index.html` (rafgraph/spa-github-pages) so `/changes` and `/new` reload work on GitHub Pages. Legacy `/drops` redirects to `/changes`.
-- Enable Pages: **Settings → Pages → Source: GitHub Actions**.
-- Builds are dispatched every ~30 minutes by [cron-job.org](https://cron-job.org) calling `workflow_dispatch` on `.github/workflows/build-and-deploy.yml` — see [docs/cron-job-org.md](docs/cron-job-org.md). GitHub's native `schedule` cron was removed (best-effort, often only 6–7 runs/day).
-- Optional secret: `OPENROUTER_API_KEY` for authenticated models API calls.
+- Repo: https://github.com/TartarusCode/ModelWatch · Site: https://tartaruscode.github.io/ModelWatch/
+- Vite `base` is `/ModelWatch/` — change in `web/vite.config.ts` if renamed.
+- Builds are dispatched every ~30 minutes by [cron-job.org](https://cron-job.org) calling `workflow_dispatch` on `.github/workflows/build-and-deploy.yml` — see [docs/cron-job-org.md](docs/cron-job-org.md).
+- Workflow commits `web/public/data/`, `data/snapshots/previous.json`, `data/snapshots/price-change-state.json`, `data/snapshots/lifecycle-state.json`, then deploys `web/dist`. Ensure Actions has `contents: write`.
+- Optional secret: `OPENROUTER_API_KEY`.
 
 ## Gotchas
 
-- OpenRouter uses per-token price `-1` for routers/variable pricing (e.g. `openrouter/auto`). Treat as "Varies", never multiply by 1M.
-- Price history in `web/public/data/price-history/` — per-model JSON under `models/` (plain git; LFS was dropped once history was split per model — 581 small append-only files cost more in LFS round trips than in pack deltas); `index.json` sits alongside them. Append on price change only; **24h heartbeat** when unchanged (keeps MA window). Up to 500 points per model. UI lazy-loads one model file on the detail page.
-- Detail page **Free tier** badge (`web/src/lib/pricing.ts` `isFreeTierModel`) is display-only — uses current pricing, not history; Python `is_free_tier_model` is authoritative for the build pipeline.
-- **Web search display:** OpenRouter stores `web_search` in the same per-unit string as tokens; ×1M yields useless figures (e.g. `$14000/M`). UI shows `$/search` when `web_search` ≥ `$1/M` (`WEB_SEARCH_PER_SEARCH_THRESHOLD_PER_MILLION` in `web/src/lib/pricing.ts`). Storage/history remain per-million.
-- First build has no price history → no price changes until enough history points accumulate (≥3 within 7 days).
-- Most models return empty benchmark payloads; UI must handle `empty` status.
-- **Latest aliases** (`~provider/model-latest` and `*/gpt-chat-latest`) are excluded at build time — they duplicate versioned models and skew price/benchmark stats. Historical alias rows are stripped by `uv run python -m modelwatch.data_repair`; drop/new-model windows filter them at read time.
-- Benchmark APIs use **`canonical_slug`** (permaslug), not `model.id` (`:free` variants share one slug). Endpoints live under `/api/frontend/v1/private/` (not the old `/api/internal/v1/` paths).
-- **Intelligence / Coding / Agentic** on OpenRouter compare come from `artificial-analysis-benchmarks` (`artificial_analysis_*_index` + `percentiles` for bar width). `frontend/stats/endpoint` is provider routing/latency stats, not AA indices.
-- Build stores all AA variants in `benchmarks.artificial_analysis`; `artificial_analysis_summary` is the default profile for the overview table.
-- Overview **Bench profile** column shows the default AA profile label and `+N` when more exist; links to detail. Detail page picker switches profiles.
-- **CI gates:** `build-and-deploy.yml` runs `pytest`, `mypy`, and `ruff` (plus web `lint`/`test`) in a `test-and-lint` job before build/deploy. CI types `modelwatch` **and** `tests` — run `uv run mypy modelwatch tests` locally to match.
-- **Shared modules:** `modelwatch/http.py` (`auth_headers`), `modelwatch/price_parsing.py` (`parse_per_token`, `is_known_price`). `data_repair` path defaults use `path or EVENTS_PATH` at runtime (not import-time binding).
-- **Frontend:** benchmark record types live in `web/src/types.ts`; Vitest smoke tests under `web/src/lib/*.test.ts`; model table uses `@tanstack/react-virtual`.
-- OpenAPI lists models API auth as required; unauthenticated fetch often works but key improves reliability.
-- Scheduled workflow commits data back to the default branch; ensure Actions has `contents: write`.
-- **Benchmark monitoring:** `benchmark-monitoring.yml` (daily `probe`, weekly `discover` via cron-job.org); `check_build_health` gates builds when `benchmark_errors / (model_count * 4) > 0.5` (four slug-keyed sources per model). Probe slugs in `modelwatch/benchmark_health.py` — refresh from OpenRouter model/compare pages when models leave the catalog. Discovery watches browser network requests, not page HTML.
+- OpenRouter uses per-token price `-1` for routers/variable pricing. Treat as "Varies", never multiply by 1M.
+- Price history in `web/public/data/price-history/` — per-model JSON under `models/` (plain git); append on price change + 24h heartbeat; up to 500 points per model. Orphan history files are archived to `archived-models/`, not deleted.
+- **Latest aliases** (`~provider/model-latest`, `*/gpt-chat-latest`) are excluded at build time; `data_repair` strips historical rows.
+- First build has no price history → no price changes until ≥3 points in 7 days.
+- **Providers:** `provider_stats.py` normalizes slug/name keys (strips ` (N)` suffixes, aliases `google-vertex`→`google`, `claude-on-aws`→`claudeplatformonaws`, `Alibaba Cloud Int.`→`alibaba`), and keeps the highest-volume effective-pricing summary when a provider appears multiple times.
+- **Health/monitoring:** `api_health.py` probes public `/v1/models` and a couple of `/v1/models/{author}/{slug}/endpoints` URLs. `check_build_health.py` gates when `benchmark_errors / (model_count * 2) > 0.5` (benchmark-scores + effective-pricing sources) or `endpoint_errors / model_count > 0.5`. `meta.json` carries `endpoint_errors`.
+- **CI gates:** `build-and-deploy.yml` runs `pytest`, `mypy modelwatch tests`, `ruff`/format check, plus web `lint`/`test` before build/deploy.
+- **Frontend:** only `web/src/lib/feed.ts` + test remain; table/virtualization and benchmark panels were removed in Phase 1.
+- **Removed in Phase 1:** Design Arena / Artificial Analysis mirrors (`aa_scores.py`), Playwright URL discovery (`discover_benchmark_urls.py`, `discover` extra/workflow job).
 
 ## OpenRouter stats (build-time)
 
-Fetched in `modelwatch/fetch.py`; stored on `EnrichedModel` in `models.json`:
-
 | Source | URL pattern | Key | Stored on |
 |--------|-------------|-----|-----------|
-| Artificial Analysis | `frontend/v1/private/artificial-analysis-benchmarks?slug=` | `canonical_slug` | `benchmarks.artificial_analysis` |
-| Design Arena | `frontend/v1/private/design-arena-benchmarks?slug=` | `canonical_slug` | `benchmarks.design_arena` |
-| Provider benchmarks | `frontend/v1/stats/benchmark-scores?permaslug=` | `canonical_slug` | `benchmarks.benchmark_scores` |
+| Provider benchmark scores | `frontend/v1/stats/benchmark-scores?permaslug=` | `canonical_slug` | `benchmarks.benchmark_scores` |
 | Effective pricing | `frontend/v1/stats/effective-pricing?permaslug=&variant=standard` | `canonical_slug` | `provider_stats.effective_pricing` |
 | List endpoints | `/v1/models/{author}/{slug}/endpoints` | `model.id` | `provider_stats.provider_endpoints` |
 
-- **Effective pricing** is cache-aware observed $/M (not catalog list price). Chart time series (`inputChartData` / `outputChartData`) are not stored.
-- **Benchmark scores** are per-provider routing benchmarks (GPQA, tau-bench, etc.) — distinct from AA indices.
-- **List endpoints** supply catalog list prices and `uptime_last_30m` (a **percentage**, e.g. 99.38 — unlike `effective_pricing` cache-hit rates, which are 0-1 fractions); detail page merges with effective pricing by provider name/slug.
-- **Partial AA coverage is normal:** Artificial Analysis publishes the intelligence / coding / agentic indices independently. `artificial_analysis_summary` exists as soon as **one** index does (missing ones are `null` and render as `—`); it is `None` only when a model has no indices at all. Non-index AA metrics (`hle`, `lcr`, `scicode`, `critpt`, `gdpval_aa`, …) are 0-1 fractions and render as percentages. OpenRouter's provider table also shows per-provider latency/throughput (Performance section) — not fetched by ModelWatch.
-- Build cost per run: **4 HTTP requests per unique `canonical_slug`** + **1 per `model.id`** for list endpoints (~600). Same concurrency cap as benchmarks (`DEFAULT_CONCURRENCY` in `fetch.py`).
+- **Effective pricing** is cache-aware observed $/M (not list price); cached benchmark payloads are reused for `MODELWATCH_BENCHMARK_REFRESH_HOURS` (default 24h) while effective pricing + endpoints stay per-build.
+- **Benchmark scores** are per-provider routing benchmarks, distinct from model capability scores.
+- **List endpoints** supply catalog list prices and `uptime_last_30m` (a percentage, e.g. 99.38; effective-pricing cache-hit rates are 0-1 fractions).
+- Build cost per run: 2 slug-keyed requests (`benchmark-scores`, `effective-pricing`) + 1 per `model.id` endpoints request.

@@ -1,36 +1,9 @@
-from collections.abc import Callable
-
 from modelwatch.provider_stats import stabilize_provider_stats
 from modelwatch.schemas import (
-    DesignArenaBenchmarks,
     EnrichedModel,
     ModelBenchmarks,
     ModelSnapshot,
 )
-
-
-def _design_arena_record_key(record: dict[str, object]) -> tuple[str, str, str]:
-    model_ref = record.get("da_model_id") or record.get("openrouter_id") or ""
-    return (
-        str(record.get("arena") or ""),
-        str(record.get("category") or ""),
-        str(model_ref),
-    )
-
-
-def _aa_record_key(record: dict[str, object]) -> tuple[str, str]:
-    return (
-        str(record.get("aa_slug") or ""),
-        str(record.get("aa_name") or ""),
-    )
-
-
-def _sorted_records(
-    records: list[dict[str, object]],
-    *,
-    key_fn: Callable[[dict[str, object]], tuple[str, ...]],
-) -> list[dict[str, object]]:
-    return sorted(records, key=key_fn)
 
 
 def stabilize_model_snapshot(model: ModelSnapshot) -> ModelSnapshot:
@@ -42,21 +15,6 @@ def stabilize_model_snapshot(model: ModelSnapshot) -> ModelSnapshot:
 
 
 def stabilize_benchmarks(benchmarks: ModelBenchmarks) -> ModelBenchmarks:
-    design_arena = benchmarks.design_arena
-    stabilized_design: DesignArenaBenchmarks | None = None
-    if design_arena is not None:
-        stabilized_design = design_arena.model_copy(
-            update={
-                "records": _sorted_records(
-                    design_arena.records,
-                    key_fn=_design_arena_record_key,
-                ),
-            },
-        )
-    stabilized_aa = _sorted_records(
-        benchmarks.artificial_analysis,
-        key_fn=_aa_record_key,
-    )
     stabilized_scores = (
         sorted(
             benchmarks.benchmark_scores,
@@ -68,18 +26,10 @@ def stabilize_benchmarks(benchmarks: ModelBenchmarks) -> ModelBenchmarks:
         if benchmarks.benchmark_scores is not None
         else None
     )
-    if (
-        design_arena is stabilized_design
-        and benchmarks.artificial_analysis is stabilized_aa
-        and benchmarks.benchmark_scores is stabilized_scores
-    ):
+    if benchmarks.benchmark_scores is stabilized_scores:
         return benchmarks
     return benchmarks.model_copy(
-        update={
-            "design_arena": stabilized_design,
-            "artificial_analysis": stabilized_aa,
-            "benchmark_scores": stabilized_scores,
-        },
+        update={"benchmark_scores": stabilized_scores},
     )
 
 

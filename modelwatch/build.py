@@ -8,7 +8,6 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from modelwatch.aa_scores import summarize_artificial_analysis
 from modelwatch.contract_api import write_v1_artifacts
 from modelwatch.fetch import (
     fetch_all_benchmarks,
@@ -64,9 +63,7 @@ from modelwatch.pricing_schedule import (
 )
 from modelwatch.provider_stats import build_benchmark_scores, build_provider_stats
 from modelwatch.schemas import (
-    BenchmarkFetchStatus,
     BuildMeta,
-    DesignArenaBenchmarks,
     EnrichedModel,
     ModelBenchmarks,
     ModelSnapshot,
@@ -214,9 +211,9 @@ def _load_previous() -> PreviousSnapshot | None:
 def _benchmark_refresh_hours() -> float:
     """How long fetched benchmark payloads stay valid before refetching.
 
-    Benchmark data (Artificial Analysis, Design Arena, routing scores) changes
-    far more slowly than prices, and the crawl that fetches it is the most
-    expensive part of a build, so it refreshes at most once a day by default.
+    Provider routing benchmark scores change far more slowly than prices,
+    and the crawl that fetches them is the expensive part of a build, so they
+    refresh at most once a day by default.
     Set ``MODELWATCH_BENCHMARK_REFRESH_HOURS=0`` to refresh on every build.
     """
     raw = os.environ.get(BENCHMARK_REFRESH_HOURS_ENV)
@@ -230,15 +227,8 @@ def _benchmark_refresh_hours() -> float:
 
 
 def _benchmarks_have_errors(benchmarks: dict[str, object]) -> bool:
-    for key in (
-        "design_arena_status",
-        "artificial_analysis_status",
-        "benchmark_scores_status",
-    ):
-        status = benchmarks.get(key)
-        if isinstance(status, dict) and status.get("status") == "error":
-            return True
-    return False
+    status = benchmarks.get("benchmark_scores_status")
+    return isinstance(status, dict) and status.get("status") == "error"
 
 
 def _load_cached_benchmarks() -> dict[str, tuple[ModelBenchmarks, datetime]]:
@@ -327,50 +317,6 @@ def _append_new_model_events(events: list[NewModelEventRecord]) -> None:
 
 
 def _build_benchmarks(raw: dict[str, object]) -> ModelBenchmarks:
-    design_raw = raw.get("design_arena")
-    design_error = raw.get("design_arena_error")
-    aa_raw = raw.get("artificial_analysis")
-    aa_error = raw.get("artificial_analysis_error")
-
-    design_status: BenchmarkFetchStatus
-    design_parsed: DesignArenaBenchmarks | None = None
-    if design_error is not None:
-        design_status = BenchmarkFetchStatus(status="error", error=str(design_error))
-    elif isinstance(design_raw, dict):
-        records = design_raw.get("records")
-        if isinstance(records, list) and len(records) > 0:
-            elo_bounds = design_raw.get("eloBounds")
-            bounds = elo_bounds if isinstance(elo_bounds, dict) else None
-            design_parsed = DesignArenaBenchmarks(
-                records=[r for r in records if isinstance(r, dict)],
-                elo_bounds={
-                    str(k): int(v)
-                    for k, v in bounds.items()
-                    if isinstance(v, (int, float))
-                }
-                if bounds
-                else None,
-            )
-            design_status = BenchmarkFetchStatus(status="ok")
-        else:
-            design_status = BenchmarkFetchStatus(status="empty")
-    else:
-        design_status = BenchmarkFetchStatus(status="error", error="missing data")
-
-    aa_status: BenchmarkFetchStatus
-    aa_records: list[dict[str, object]] = []
-    if aa_error is not None:
-        aa_status = BenchmarkFetchStatus(status="error", error=str(aa_error))
-    elif isinstance(aa_raw, list):
-        aa_records = [item for item in aa_raw if isinstance(item, dict)]
-        aa_status = (
-            BenchmarkFetchStatus(status="ok")
-            if aa_records
-            else BenchmarkFetchStatus(status="empty")
-        )
-    else:
-        aa_status = BenchmarkFetchStatus(status="error", error="missing data")
-
     benchmark_scores_raw = raw.get("benchmark_scores")
     benchmark_scores_error = raw.get("benchmark_scores_error")
     benchmark_scores, benchmark_scores_status = build_benchmark_scores(
@@ -381,31 +327,8 @@ def _build_benchmarks(raw: dict[str, object]) -> ModelBenchmarks:
     )
 
     return ModelBenchmarks(
-        design_arena=design_parsed,
-        design_arena_status=design_status,
-        artificial_analysis=aa_records,
-        artificial_analysis_status=aa_status,
-        artificial_analysis_summary=None,
         benchmark_scores=benchmark_scores,
         benchmark_scores_status=benchmark_scores_status,
-    )
-
-
-def _attach_aa_summary(
-    benchmarks: ModelBenchmarks,
-    *,
-    model_id: str,
-) -> ModelBenchmarks:
-    if benchmarks.artificial_analysis_status.status != "ok":
-        return benchmarks
-    summary = summarize_artificial_analysis(
-        benchmarks.artificial_analysis,
-        model_id=model_id,
-    )
-    if summary is None:
-        return benchmarks
-    return benchmarks.model_copy(
-        update={"artificial_analysis_summary": summary},
     )
 
 
@@ -461,6 +384,7 @@ async def run_build() -> None:
     enriched: list[EnrichedModel] = []
     benchmark_errors = 0
     benchmark_empty = 0
+    endpoint_errors = 0
     for model in snapshots:
         raw_bench = benchmark_by_canonical.get(model.canonical_slug, {})
         effective_pricing_raw = raw_bench.get("effective_pricing")
@@ -468,10 +392,7 @@ async def run_build() -> None:
         provider_endpoints_raw = endpoints_payload.get("endpoints")
         reused = cached_benchmarks.get(model.canonical_slug)
         if reused is None:
-            benchmarks = _attach_aa_summary(
-                _build_benchmarks(raw_bench),
-                model_id=model.id,
-            )
+            benchmarks = _build_benchmarks(raw_bench)
             benchmarks_fetched_at = started
         else:
             benchmarks, benchmarks_fetched_at = reused
@@ -490,8 +411,6 @@ async def run_build() -> None:
             else None,
         )
         for status in (
-            benchmarks.design_arena_status,
-            benchmarks.artificial_analysis_status,
             benchmarks.benchmark_scores_status,
             provider_stats.effective_pricing_status,
         ):
@@ -499,6 +418,8 @@ async def run_build() -> None:
                 benchmark_errors += 1
             elif status.status == "empty":
                 benchmark_empty += 1
+        if provider_stats.provider_endpoints_status.status == "error":
+            endpoint_errors += 1
         enriched.append(
             EnrichedModel(
                 model=model,
@@ -695,6 +616,7 @@ async def run_build() -> None:
         build_duration_seconds=(finished - started).total_seconds(),
         benchmark_errors=benchmark_errors,
         benchmark_empty=benchmark_empty,
+        endpoint_errors=endpoint_errors,
     )
 
     write_model_json(DATA_DIR / "models.json", models_output)

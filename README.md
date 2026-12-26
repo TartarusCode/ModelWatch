@@ -1,6 +1,6 @@
 # ModelWatch
 
-Unofficial [OpenRouter](https://openrouter.ai) dashboard: model pricing, configuration, and benchmark snapshots on GitHub Pages.
+Unofficial model lifecycle and pricing drift feed for [OpenRouter](https://openrouter.ai), published on GitHub Pages with a CLI/CI gate.
 
 Repository: [github.com/TartarusCode/ModelWatch](https://github.com/TartarusCode/ModelWatch)
 
@@ -8,19 +8,20 @@ Live site (after enabling Pages): [tartaruscode.github.io/ModelWatch](https://ta
 
 ## Features
 
-- Browse 300+ models with prompt/completion pricing in **$/1M tokens**
-- Filter by provider, context length, tools, reasoning, benchmark availability
-- Model detail pages with full pricing, parameters, Design Arena and Artificial Analysis data
-- **Price changes**: highlights cuts and hikes ≥10% with ≥$0.05/M magnitude vs the previous snapshot
-- Price-change history from scheduled rebuilds (active / recovered / settled episodes)
+- Compact **v1 contract feed**: per-model pricing, capabilities, expiry, endpoints, active changes and recent events
+- **Lifecycle drift detection**: delistings, relistings, dropped parameters/fields, expirations and endpoint additions/removals
+- **Per-endpoint pricing changes** without top-level endpoint-rotation noise
+- **`modelwatch check` CLI / GitHub Action**: fails CI on missing models, price ceilings, required parameters, low endpoint count/uptime, expiry and active hikes
+- **Atom/RSS and JSONL event feeds** for scripts and dashboards
 
 ## Data sources
 
 | Endpoint | Purpose |
 |----------|---------|
 | `GET https://openrouter.ai/api/v1/models` | Pricing, config, capabilities |
-| `GET https://openrouter.ai/api/frontend/v1/private/design-arena-benchmarks?slug={id}` | Design Arena benchmarks |
-| `GET https://openrouter.ai/api/frontend/v1/private/artificial-analysis-benchmarks?slug={id}` | Artificial Analysis benchmarks |
+| `GET https://openrouter.ai/api/frontend/v1/stats/benchmark-scores?permaslug={id}` | Provider routing benchmark scores |
+| `GET https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug={id}&variant=standard` | Observed effective pricing |
+| `GET https://openrouter.ai/api/v1/models/{author}/{slug}/endpoints` | Provider endpoints, list prices, uptime |
 
 Data is fetched at **build time** (every ~30 minutes via [cron-job.org → GitHub Actions](docs/cron-job-org.md)), not in the browser.
 
@@ -37,24 +38,25 @@ Each build also publishes a compact versioned feed under `web/public/data/v1/`:
 Scan a repo for pinned model IDs and check them in CI:
 
 ```bash
-uv run modelwatch init --feed https://tartaruscode.github.io/ModelWatch/v1
+uv run modelwatch init --feed https://tartaruscode.github.io/ModelWatch/data/v1
 uv run modelwatch check --config modelwatch.toml
 uv run modelwatch diff --model anthropic/claude-sonnet-4.6
 ```
 
 `modelwatch check` exits `0` on pass (warnings allowed), `1` on policy failure, and `2` on config/feed errors. The reusable `action.yml` wraps the check for GitHub Actions.
 
+Feed base URL: `https://tartaruscode.github.io/ModelWatch/data/v1`.
+
 ## Monitoring
 
-Three layers catch stale benchmark API URLs before bad data ships:
+Two layers catch stale public API URLs or error spikes before bad data ships:
 
 | Layer | Command / workflow | When |
 |-------|-------------------|------|
-| Daily probe | `uv run python -m modelwatch.api_health` / **Benchmark monitoring** (`job: probe`) | cron-job.org daily |
+| Daily probe | `uv run python -m modelwatch.api_health` / **Benchmark monitoring** | cron-job.org daily |
 | Build gate | `uv run python -m modelwatch.check_build_health` | every build (in CI) |
-| URL discovery | `uv run python -m modelwatch.discover_benchmark_urls` / **Benchmark monitoring** (`job: discover`) | cron-job.org weekly |
 
-Discovery requires `uv sync --extra discover` and `playwright install chromium`. See [docs/cron-job-org.md](docs/cron-job-org.md).
+See [docs/cron-job-org.md](docs/cron-job-org.md).
 
 ## Local development
 

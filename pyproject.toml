@@ -15,9 +15,6 @@ dev = [
     "mypy>=1.14.0",
     "ruff>=0.9.0",
 ]
-discover = [
-    "playwright>=1.49.0",
-]
 
 [project.scripts]
 modelwatch-build = "modelwatch.build:main"
@@ -42,10 +39,6 @@ strict = true
 disallow_any_generics = true
 disallow_untyped_defs = true
 warn_return_any = true
-
-[[tool.mypy.overrides]]
-module = "playwright.*"
-ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 88

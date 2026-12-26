@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from modelwatch.history import encode_model_id
 
-DEFAULT_FEED = "https://tartaruscode.github.io/ModelWatch/v1"
+DEFAULT_FEED = "https://tartaruscode.github.io/ModelWatch/data/v1"
 DEFAULT_FAIL_ON: tuple[str, ...] = (
     "model_missing",
     "expired",

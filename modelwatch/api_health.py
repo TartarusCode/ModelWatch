@@ -2,21 +2,16 @@ import asyncio
 import os
 import sys
 from dataclasses import dataclass
-from urllib.parse import quote
 
 import httpx
 
 from modelwatch.benchmark_health import (
-    PROBE_SLUGS,
+    PROBE_MODEL_IDS,
     ProbeResult,
     endpoint_is_healthy,
     probes_indicate_broken_endpoints,
 )
-from modelwatch.fetch import (
-    ARTIFICIAL_ANALYSIS_URL,
-    DESIGN_ARENA_URL,
-    MODELS_URL,
-)
+from modelwatch.fetch import MODELS_URL, endpoints_url_for_model_id
 from modelwatch.http import auth_headers
 
 PROBE_TIMEOUT_SECONDS = 5.0
@@ -29,14 +24,13 @@ class ApiHealthReport:
     broken: bool
 
 
-async def _probe_url(
+async def _probe_endpoint_url(
     client: httpx.AsyncClient,
     *,
     endpoint: str,
-    base_url: str,
+    url: str,
     slug: str,
 ) -> ProbeResult:
-    url = f"{base_url}?slug={quote(slug, safe='')}"
     try:
         response = await client.get(url)
         payload: dict[str, object] = {}
@@ -69,27 +63,22 @@ async def _probe_models(client: httpx.AsyncClient) -> bool:
         return False
 
 
-async def probe_benchmark_endpoints(
+async def probe_public_endpoints(
     *,
     client: httpx.AsyncClient,
-    slugs: list[str] | None = None,
+    model_ids: list[str] | None = None,
 ) -> ApiHealthReport:
-    probe_slugs = slugs if slugs is not None else PROBE_SLUGS
+    probe_ids = model_ids if model_ids is not None else PROBE_MODEL_IDS
     results: list[ProbeResult] = []
-    for slug in probe_slugs:
-        design_result = await _probe_url(
-            client,
-            endpoint="design_arena",
-            base_url=DESIGN_ARENA_URL,
-            slug=slug,
+    for model_id in probe_ids:
+        results.append(
+            await _probe_endpoint_url(
+                client,
+                endpoint="endpoints",
+                url=endpoints_url_for_model_id(model_id),
+                slug=model_id,
+            ),
         )
-        aa_result = await _probe_url(
-            client,
-            endpoint="artificial_analysis",
-            base_url=ARTIFICIAL_ANALYSIS_URL,
-            slug=slug,
-        )
-        results.extend([design_result, aa_result])
 
     models_ok = await _probe_models(client)
     broken = probes_indicate_broken_endpoints(results)
@@ -99,12 +88,12 @@ async def probe_benchmark_endpoints(
 def format_report(report: ApiHealthReport) -> str:
     lines = [
         f"models_api_ok={report.models_ok}",
-        f"benchmark_probes_broken={report.broken}",
+        f"endpoint_probes_broken={report.broken}",
     ]
     for result in report.results:
         status = "ok" if result.ok else "fail"
         lines.append(
-            f"  {result.endpoint} slug={result.slug} "
+            f"  {result.endpoint} model={result.slug} "
             f"status={result.status_code} {status}"
         )
     return "\n".join(lines)
@@ -115,7 +104,7 @@ async def run_api_health() -> ApiHealthReport:
     headers = auth_headers(api_key)
     timeout = httpx.Timeout(PROBE_TIMEOUT_SECONDS)
     async with httpx.AsyncClient(headers=headers, timeout=timeout) as client:
-        return await probe_benchmark_endpoints(client=client)
+        return await probe_public_endpoints(client=client)
 
 
 def main() -> None:
@@ -126,7 +115,7 @@ def main() -> None:
         raise SystemExit(1)
     if report.broken:
         print(
-            "All benchmark endpoint probes failed — URLs may be stale",
+            "All endpoint probes failed — models/endpoints URL may be stale",
             file=sys.stderr,
         )
         raise SystemExit(1)

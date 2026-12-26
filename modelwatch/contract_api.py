@@ -205,7 +205,7 @@ def _atom_feed(
     generated_at: datetime,
 ) -> str:
     updated = _iso_z(generated_at)
-    feed_url = f"{FEED_SITE_URL}/v1/events/feed.atom"
+    feed_url = f"{FEED_SITE_URL}/data/v1/events/feed.atom"
     lines = [
         '<?xml version="1.0" encoding="utf-8"?>',
         f'<feed xmlns="{ATOM_NAMESPACE}">',
@@ -228,7 +228,8 @@ def _atom_feed(
                 f"    <title>{escape(title)}</title>",
                 f"    <id>urn:modelwatch:event:{event_id}</id>",
                 f"    <updated>{escape(_iso_z(event.detected_at))}</updated>",
-                f'    <link href="{escape(FEED_SITE_URL)}/v1/events/recent.jsonl"/>',
+                "    <link href="
+                f'"{escape(FEED_SITE_URL)}/data/v1/events/recent.jsonl"/>',
                 f'    <content type="text">{escape(body)}</content>',
                 "  </entry>",
             ],

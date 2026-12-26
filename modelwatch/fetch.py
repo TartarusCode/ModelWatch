@@ -12,12 +12,6 @@ import httpx
 from modelwatch.http import auth_headers
 
 MODELS_URL = "https://openrouter.ai/api/v1/models"
-DESIGN_ARENA_URL = (
-    "https://openrouter.ai/api/frontend/v1/private/design-arena-benchmarks"
-)
-ARTIFICIAL_ANALYSIS_URL = (
-    "https://openrouter.ai/api/frontend/v1/private/artificial-analysis-benchmarks"
-)
 BENCHMARK_SCORES_URL = "https://openrouter.ai/api/frontend/v1/stats/benchmark-scores"
 EFFECTIVE_PRICING_URL = "https://openrouter.ai/api/frontend/v1/stats/effective-pricing"
 
@@ -35,8 +29,6 @@ RETRY_PASS_CONCURRENCY = 2
 RETRY_PASS_SPACING_SECONDS = 0.35
 
 BENCHMARK_SOURCES = (
-    "design_arena",
-    "artificial_analysis",
     "benchmark_scores",
     "effective_pricing",
 )
@@ -123,40 +115,6 @@ async def _fetch_json_with_retries(
             await asyncio.sleep(_retry_delay_seconds(None, attempt))
         attempt += 1
     raise last_error or RuntimeError("fetch failed")
-
-
-async def fetch_design_arena(
-    client: httpx.AsyncClient,
-    canonical_slug: str,
-    retries: int,
-) -> tuple[dict[str, object] | None, str | None]:
-    slug = quote(canonical_slug, safe="")
-    url = f"{DESIGN_ARENA_URL}?slug={slug}"
-    try:
-        payload = await _fetch_json_with_retries(client, url, retries)
-        data = payload.get("data")
-        if isinstance(data, dict):
-            return data, None
-        return None, "unexpected response shape"
-    except Exception as exc:
-        return None, str(exc)
-
-
-async def fetch_artificial_analysis(
-    client: httpx.AsyncClient,
-    canonical_slug: str,
-    retries: int,
-) -> tuple[list[dict[str, object]] | None, str | None]:
-    slug = quote(canonical_slug, safe="")
-    url = f"{ARTIFICIAL_ANALYSIS_URL}?slug={slug}"
-    try:
-        payload = await _fetch_json_with_retries(client, url, retries)
-        data = payload.get("data")
-        if isinstance(data, list):
-            return [item for item in data if isinstance(item, dict)], None
-        return None, "unexpected response shape"
-    except Exception as exc:
-        return None, str(exc)
 
 
 def benchmark_scores_url(canonical_slug: str) -> str:
@@ -275,12 +233,6 @@ async def _fetch_model_benchmarks(
     semaphore: asyncio.Semaphore,
 ) -> dict[str, object]:
     async with semaphore:
-        design_data, design_error = await fetch_design_arena(
-            client, canonical_slug, retries
-        )
-        aa_data, aa_error = await fetch_artificial_analysis(
-            client, canonical_slug, retries
-        )
         benchmark_scores_data, benchmark_scores_error = await fetch_benchmark_scores(
             client,
             canonical_slug,
@@ -293,10 +245,6 @@ async def _fetch_model_benchmarks(
         )
     return {
         "canonical_slug": canonical_slug,
-        "design_arena": design_data,
-        "design_arena_error": design_error,
-        "artificial_analysis": aa_data,
-        "artificial_analysis_error": aa_error,
         "benchmark_scores": benchmark_scores_data,
         "benchmark_scores_error": benchmark_scores_error,
         "effective_pricing": effective_pricing_data,
@@ -310,8 +258,6 @@ BenchmarkFetcher = Callable[
 ]
 
 _BENCHMARK_FETCHERS: dict[str, BenchmarkFetcher] = {
-    "design_arena": fetch_design_arena,
-    "artificial_analysis": fetch_artificial_analysis,
     "benchmark_scores": fetch_benchmark_scores,
     "effective_pricing": fetch_effective_pricing,
 }
@@ -390,8 +336,8 @@ async def fetch_all_effective_pricing(
     """Effective pricing for slugs whose benchmark payloads came from cache.
 
     Effective pricing is observed, cache-aware pricing rather than a published
-    benchmark, so it stays on the per-build crawl while Artificial Analysis,
-    Design Arena and routing-score payloads are reused for up to a day.
+    benchmark, so it stays on the per-build crawl while routing benchmark
+    scores are reused for up to a day.
     """
     opts = options or {}
     api_key = opts.get("api_key") or os.environ.get("OPENROUTER_API_KEY")
