@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T15:31:54.525616Z",
+  "generated_at": "2026-12-26T16:02:03.177796Z",
   "models": {
     "aion-labs/aion-2.0": {
       "architecture": {
@@ -11596,32 +11596,40 @@
       "id": "moonshotai/kimi-k3.1-pro:tee",
       "name": "MoonshotAI: Kimi K3.1 Pro (TEE)",
       "pricing": {
-        "completion": "0.00002",
+        "completion": "0.00001",
         "image": null,
-        "input_cache_read": "0.0000004",
+        "input_cache_read": "0.0000002",
         "input_cache_write": null,
         "internal_reasoning": null,
-        "prompt": "0.000004",
+        "prompt": "0.000002",
         "request": null,
         "web_search": null
       },
       "pricing_schedule": null,
       "supported_parameters": [
+        "frequency_penalty",
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "presence_penalty",
         "reasoning",
         "reasoning_effort",
+        "repetition_penalty",
         "response_format",
+        "seed",
+        "stop",
         "structured_outputs",
+        "temperature",
         "tool_choice",
         "tools",
-        "top_logprobs"
+        "top_k",
+        "top_logprobs",
+        "top_p"
       ],
       "top_provider": {
         "context_length": 1048576,
         "is_moderated": false,
-        "max_completion_tokens": 943718
+        "max_completion_tokens": 65535
       }
     },
     "moonshotai/kimi-k3.2-flash": {
@@ -19322,6 +19330,60 @@
         "max_completion_tokens": 235929
       }
     },
+    "qwen/qwen3-30b-a3b-instruct-2507:tee": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Qwen3"
+      },
+      "canonical_slug": "qwen/qwen3-30b-a3b-instruct-2507",
+      "context_length": 262144,
+      "created": 1753806965,
+      "default_parameters": {},
+      "description": "Qwen3-30B-A3B-Instruct-2507 is a 30.5B-parameter mixture-of-experts language model from Qwen, with 3.3B active parameters per inference. It operates in non-thinking mode and is designed for high-quality instruction following, multilingual understanding, and...",
+      "expiration_date": null,
+      "id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+      "name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+      "pricing": {
+        "completion": "0.00000032",
+        "image": null,
+        "input_cache_read": "0.00000005",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.0000001",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 262144,
+        "is_moderated": false,
+        "max_completion_tokens": 65536
+      }
+    },
     "qwen/qwen3-32b": {
       "architecture": {
         "input_modalities": [
@@ -19598,6 +19660,64 @@
         "context_length": 262144,
         "is_moderated": false,
         "max_completion_tokens": 235929
+      }
+    },
+    "qwen/qwen3-coder-next:tee": {
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "instruct_type": null,
+        "modality": "text->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Qwen"
+      },
+      "canonical_slug": "qwen/qwen3-coder-next-2025-02-03",
+      "context_length": 262144,
+      "created": 1770164101,
+      "default_parameters": {
+        "frequency_penalty": null,
+        "temperature": 1,
+        "top_p": 0.95
+      },
+      "description": "Qwen3-Coder-Next is an open-weight causal language model optimized for coding agents and local development workflows. It uses a sparse MoE design with 80B total parameters and only 3B activated per...",
+      "expiration_date": null,
+      "id": "qwen/qwen3-coder-next:tee",
+      "name": "Qwen: Qwen3 Coder Next (TEE)",
+      "pricing": {
+        "completion": "0.0000008",
+        "image": null,
+        "input_cache_read": "0.0000000495",
+        "input_cache_write": null,
+        "internal_reasoning": null,
+        "prompt": "0.00000011",
+        "request": null,
+        "web_search": null
+      },
+      "pricing_schedule": null,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logprobs",
+        "max_tokens",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "top_provider": {
+        "context_length": 262144,
+        "is_moderated": false,
+        "max_completion_tokens": 65536
       }
     },
     "qwen/qwen3-next-80b-a3b-instruct": {
