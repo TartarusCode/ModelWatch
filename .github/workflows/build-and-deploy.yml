@@ -53,11 +53,17 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+
+      - name: Cache web node_modules
+        id: node-modules
+        uses: actions/cache@v6
+        with:
+          path: web/node_modules
+          key: ${{ runner.os }}-node24-web-modules-${{ hashFiles('web/package-lock.json') }}
 
       - name: Install web dependencies
-        run: npm ci
+        if: steps.node-modules.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit --no-fund
         working-directory: web
 
       - name: Lint web
@@ -141,14 +147,22 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+
+      - name: Cache web node_modules
+        id: node-modules
+        uses: actions/cache@v6
+        with:
+          path: web/node_modules
+          key: ${{ runner.os }}-node24-web-modules-${{ hashFiles('web/package-lock.json') }}
+
+      - name: Install web dependencies
+        if: steps.node-modules.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit --no-fund
+        working-directory: web
 
       - name: Build site
-        run: |
-          cd web
-          npm ci
-          npm run build
+        run: npm run build
+        working-directory: web
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
