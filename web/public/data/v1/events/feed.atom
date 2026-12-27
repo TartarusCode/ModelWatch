@@ -2,9 +2,142 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>ModelWatch events</title>
   <id>urn:modelwatch:events</id>
-  <updated>2026-12-27T00:03:25.762325Z</updated>
+  <updated>2026-12-27T00:14:39.430057Z</updated>
   <link rel="self" href="https://tartaruscode.github.io/ModelWatch/data/v1/events/feed.atom"/>
   <author><name>ModelWatch</name></author>
+  <entry>
+    <title>endpoint_uptime_degraded: deepseek/deepseek-chat-v3-0324</title>
+    <id>urn:modelwatch:event:aec2e673792d6855292bde8ec657d6cbb108a6a303a3e3c5ce43a9cf102da15f</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"SiliconFlow | deepseek/deepseek-chat-v3-0324","event":"endpoint_uptime_degraded","field":null,"model_id":"deepseek/deepseek-chat-v3-0324","new_value":"66.67","old_value":"96.67","provider_name":"SiliconFlow"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_added: deepseek/deepseek-v3.2</title>
+    <id>urn:modelwatch:event:bc404b91f34335dc8edd07095b73354f2af17e0ebae0f82824533bfebb7123b9</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"Chutes | deepseek/deepseek-v3.2-20251201","event":"endpoint_added","field":null,"model_id":"deepseek/deepseek-v3.2","new_value":"0.260000/0.420000","old_value":null,"provider_name":"Chutes"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_uptime_degraded: deepseek/deepseek-v3.2</title>
+    <id>urn:modelwatch:event:0ee952e53eb5164ab38d5473423b3b95ce6258750391c4c72787ab593d43a459</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"SiliconFlow | deepseek/deepseek-v3.2-20251201","event":"endpoint_uptime_degraded","field":null,"model_id":"deepseek/deepseek-v3.2","new_value":"70.00","old_value":"100.00","provider_name":"SiliconFlow"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_uptime_degraded: deepseek/deepseek-v3.2-exp</title>
+    <id>urn:modelwatch:event:1597e5fbf5422e105272503ddf8ec7cd7890784537aec88563b3e3aae9aa8ca6</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"SiliconFlow | deepseek/deepseek-v3.2-exp","event":"endpoint_uptime_degraded","field":null,"model_id":"deepseek/deepseek-v3.2-exp","new_value":"72.41","old_value":"100.00","provider_name":"SiliconFlow"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_uptime_degraded: deepseek/deepseek-v4-pro</title>
+    <id>urn:modelwatch:event:bceed5a56dbdf94b076c427f55a4525079aca44b6eeb43e6f9185661887ed16e</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"SiliconFlow | deepseek/deepseek-v4-pro-20260423","event":"endpoint_uptime_degraded","field":null,"model_id":"deepseek/deepseek-v4-pro","new_value":"58.62","old_value":"96.67","provider_name":"SiliconFlow"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_price_change: deepseek/deepseek-v4.1-flash-1017 (completion)</title>
+    <id>urn:modelwatch:event:d715351f8e4b182a033a8009dca794c264a03dba1be088074c2ffb14c637a0b9</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"direction":"cut","pct_change":-0.407692},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"BaseTen | deepseek/deepseek-v4.1-flash-20261017","event":"endpoint_price_change","field":"completion","model_id":"deepseek/deepseek-v4.1-flash-1017","new_value":"0.924000","old_value":"1.560000","provider_name":"BaseTen"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_price_change: deepseek/deepseek-v4.1-flash-1017 (completion)</title>
+    <id>urn:modelwatch:event:d715351f8e4b182a033a8009dca794c264a03dba1be088074c2ffb14c637a0b9</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"direction":"cut","pct_change":-0.407692},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"BaseTen | deepseek/deepseek-v4.1-flash-20261017","event":"endpoint_price_change","field":"completion","model_id":"deepseek/deepseek-v4.1-flash-1017","new_value":"0.924000","old_value":"1.560000","provider_name":"BaseTen"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_price_change: deepseek/deepseek-v4.1-flash-1017 (completion)</title>
+    <id>urn:modelwatch:event:0b3800a3be5a173dc3d0da6800f98c3463910fe2839d9114cbe4cdcbc5fcd9b8</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"direction":"hike","pct_change":0.3},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"BaseTen | deepseek/deepseek-v4.1-flash-20261017","event":"endpoint_price_change","field":"completion","model_id":"deepseek/deepseek-v4.1-flash-1017","new_value":"3.120000","old_value":"2.400000","provider_name":"BaseTen"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_price_change: deepseek/deepseek-v4.1-flash-1017 (prompt)</title>
+    <id>urn:modelwatch:event:0c8668cdffd78e43fce394614d85f8e32224f7dc885e7c945789df9c564ce3c5</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"direction":"cut","pct_change":-0.407692},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"BaseTen | deepseek/deepseek-v4.1-flash-20261017","event":"endpoint_price_change","field":"prompt","model_id":"deepseek/deepseek-v4.1-flash-1017","new_value":"0.231000","old_value":"0.390000","provider_name":"BaseTen"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_price_change: deepseek/deepseek-v4.1-flash-1017 (prompt)</title>
+    <id>urn:modelwatch:event:0c8668cdffd78e43fce394614d85f8e32224f7dc885e7c945789df9c564ce3c5</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"direction":"cut","pct_change":-0.407692},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"BaseTen | deepseek/deepseek-v4.1-flash-20261017","event":"endpoint_price_change","field":"prompt","model_id":"deepseek/deepseek-v4.1-flash-1017","new_value":"0.231000","old_value":"0.390000","provider_name":"BaseTen"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_price_change: deepseek/deepseek-v4.1-flash-1017 (prompt)</title>
+    <id>urn:modelwatch:event:2fe81dc1151d8bcd45749426d27083cd3b5dd3bb75838704c81b376ebdcc4f76</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"direction":"hike","pct_change":0.3},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"BaseTen | deepseek/deepseek-v4.1-flash-20261017","event":"endpoint_price_change","field":"prompt","model_id":"deepseek/deepseek-v4.1-flash-1017","new_value":"0.780000","old_value":"0.600000","provider_name":"BaseTen"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_price_change: deepseek/deepseek-v4.1-flash-1214 (completion)</title>
+    <id>urn:modelwatch:event:7d7be1b4ddf4e6e388d30a34d9aa278fbb998de6a8786b87893d899ef0828b93</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"direction":"hike","pct_change":0.6},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"StreamLake | deepseek/deepseek-v4.1-flash-20261214","event":"endpoint_price_change","field":"completion","model_id":"deepseek/deepseek-v4.1-flash-1214","new_value":"0.480000","old_value":"0.300000","provider_name":"StreamLake"}</content>
+  </entry>
+  <entry>
+    <title>field_added: google/gemma-3-27b-it (input_cache_read)</title>
+    <id>urn:modelwatch:event:505f94516cbf338fcc9e9e9abf688e6d449dfa4bfa257ee0ebcfdd5b4b4d77cc</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":null,"event":"field_added","field":"input_cache_read","model_id":"google/gemma-3-27b-it","new_value":"input_cache_read","old_value":null,"provider_name":null}</content>
+  </entry>
+  <entry>
+    <title>field_removed: mistralai/mistral-large-2512 (input_cache_read)</title>
+    <id>urn:modelwatch:event:485f1babdecedcaf4250251002da9f59f19df513f7ddf9d20e5b33111ed04f16</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":null,"event":"field_removed","field":"input_cache_read","model_id":"mistralai/mistral-large-2512","new_value":null,"old_value":"input_cache_read","provider_name":null}</content>
+  </entry>
+  <entry>
+    <title>params_added: mistralai/mistral-nemo</title>
+    <id>urn:modelwatch:event:74f9d5654779d7d3f582d54c26fea46c598720623684b880b6d627504859ce16</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"params":["parallel_tool_calls"]},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":null,"event":"params_added","field":null,"model_id":"mistralai/mistral-nemo","new_value":null,"old_value":null,"provider_name":null}</content>
+  </entry>
+  <entry>
+    <title>endpoint_uptime_degraded: moonshotai/kimi-k2.5</title>
+    <id>urn:modelwatch:event:8da2decbe4f78c9c4ba3ce9f6d68b818ff213ec43bcf9d524a007094f366e19e</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"SiliconFlow | moonshotai/kimi-k2.5-0127","event":"endpoint_uptime_degraded","field":null,"model_id":"moonshotai/kimi-k2.5","new_value":"76.19","old_value":"100.00","provider_name":"SiliconFlow"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_uptime_degraded: qwen/qwen3.5-9b</title>
+    <id>urn:modelwatch:event:38962cb9f985fe97f89c11e052e52039d7fbd2847666f404a96d1273ed76ed80</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"SiliconFlow | qwen/qwen3.5-9b-20260310","event":"endpoint_uptime_degraded","field":null,"model_id":"qwen/qwen3.5-9b","new_value":"56.67","old_value":"96.67","provider_name":"SiliconFlow"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_removed: z-ai/glm-5.3</title>
+    <id>urn:modelwatch:event:3531e09ee856a50d0dc0c5bceb11987f3f7abc76cff7f342aacda3c946e314ce</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"Tenstorrent | z-ai/glm-5.3-20260816","event":"endpoint_removed","field":null,"model_id":"z-ai/glm-5.3","new_value":null,"old_value":"0.400000/0.800000","provider_name":"Tenstorrent"}</content>
+  </entry>
+  <entry>
+    <title>endpoint_price_change: z-ai/glm-5.4 (completion)</title>
+    <id>urn:modelwatch:event:56856064397ec2001986b0fa77779ecdc51d34edc5340fe9bfc00dfb87322197</id>
+    <updated>2026-12-27T00:14:32.249671Z</updated>
+    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
+    <content type="text">{"details":{"direction":"hike","pct_change":1.0},"detected_at":"2026-12-27T00:14:32.249671Z","endpoint_name":"Thinking Machines | z-ai/glm-5.4-20261202","event":"endpoint_price_change","field":"completion","model_id":"z-ai/glm-5.4","new_value":"2.000000","old_value":"1.000000","provider_name":"Thinking Machines"}</content>
+  </entry>
   <entry>
     <title>price_change: deepseek/deepseek-v4.1-flash (completion)</title>
     <id>urn:modelwatch:event:6a0912580a909e02fe90eb6423e3333ee4ec402a86389f60d7fe2c743c490ea1</id>
@@ -571,138 +704,5 @@
     <updated>2026-12-16T01:01:50.558063Z</updated>
     <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
     <content type="text">{"details":{"delta_per_million_usd":"0.080000","direction":"hike","episode_start_per_million_usd":"0.040000","pct_change":2.0,"settled_at":"2026-12-23T01:02:05.719600Z","settled_per_million_usd":"0.120000","status":"settled","tier":null},"detected_at":"2026-12-16T01:01:50.558063Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"upstage/solar-mini-4-5","new_value":"0.120000","old_value":"0.040000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: deepseek/deepseek-v3.2 (input_cache_read)</title>
-    <id>urn:modelwatch:event:430386299fd94a6ccff924f87e81d11578c34ce07dfcc0e7e2bd22e16ebd86f4</id>
-    <updated>2026-12-15T16:01:47.429596Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"0.102000","direction":"hike","episode_start_per_million_usd":"0.028000","pct_change":3.642857142857143,"settled_at":"2026-12-22T16:01:53.184066Z","settled_per_million_usd":"0.130000","status":"settled","tier":null},"detected_at":"2026-12-15T16:01:47.429596Z","endpoint_name":null,"event":"price_change","field":"input_cache_read","model_id":"deepseek/deepseek-v3.2","new_value":"0.130000","old_value":"0.028000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: nvidia/nemotron-3-ultra-550b-a55b (completion)</title>
-    <id>urn:modelwatch:event:83c6f0888b6ad4cd245209e355072e2d4f7d21895356faab1ea114d7ac8036f0</id>
-    <updated>2026-12-15T11:01:51.471101Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"1.000000","direction":"hike","episode_start_per_million_usd":"1.200000","pct_change":0.8333333333333334,"settled_at":"2026-12-22T11:31:26.093961Z","settled_per_million_usd":"1.200000","status":"settled","tier":null},"detected_at":"2026-12-15T11:01:51.471101Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"nvidia/nemotron-3-ultra-550b-a55b","new_value":"2.200000","old_value":"1.200000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: inclusionai/ling-3.1-flash (completion)</title>
-    <id>urn:modelwatch:event:1ee0530b3006dfa98b9babf4c9574c12258ef3a8659c18a82080d134a48ce5a0</id>
-    <updated>2026-12-15T09:01:44.089225Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.675000","direction":"cut","episode_start_per_million_usd":"0.900000","pct_change":-0.75,"settled_at":"2026-12-22T09:01:47.103462Z","settled_per_million_usd":"0.225000","status":"settled","tier":null},"detected_at":"2026-12-15T09:01:44.089225Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"inclusionai/ling-3.1-flash","new_value":"0.225000","old_value":"0.900000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: inclusionai/ling-3.1-flash (prompt)</title>
-    <id>urn:modelwatch:event:1ed07e858bf7fdede1a48b619f5c78c77664ede4f5b5e71e63dd3e2f1c5f2450</id>
-    <updated>2026-12-15T09:01:44.089225Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.225000","direction":"cut","episode_start_per_million_usd":"0.300000","pct_change":-0.75,"settled_at":"2026-12-22T09:01:47.103462Z","settled_per_million_usd":"0.075000","status":"settled","tier":null},"detected_at":"2026-12-15T09:01:44.089225Z","endpoint_name":null,"event":"price_change","field":"prompt","model_id":"inclusionai/ling-3.1-flash","new_value":"0.075000","old_value":"0.300000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: deepseek/deepseek-v4-pro (prompt)</title>
-    <id>urn:modelwatch:event:39f62ddaa54f72de0a0586a487a03424aad604ae18ef2f90657b6ad4c47930ba</id>
-    <updated>2026-12-15T08:01:40.483312Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"0.274572","direction":"hike","episode_start_per_million_usd":"0.613616","pct_change":0.4474655158926755,"recovered_at":"2026-12-16T02:01:41.517709Z","recovered_per_million_usd":"0.571360","status":"recovered","tier":null},"detected_at":"2026-12-15T08:01:40.483312Z","endpoint_name":null,"event":"price_change","field":"prompt","model_id":"deepseek/deepseek-v4-pro","new_value":"0.888188","old_value":"0.613616","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: deepseek/deepseek-v4.1-flash-1214 (prompt)</title>
-    <id>urn:modelwatch:event:9ed71326af1e633510e8fc65d0fc76bc83d6556d1b6f7d6a4d193d137dc397f6</id>
-    <updated>2026-12-15T07:31:37.491816Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.062000","direction":"cut","episode_start_per_million_usd":"0.080000","pct_change":-0.775,"recovered_at":"2026-12-15T12:31:55.121832Z","recovered_per_million_usd":"0.300000","status":"recovered","tier":null},"detected_at":"2026-12-15T07:31:37.491816Z","endpoint_name":null,"event":"price_change","field":"prompt","model_id":"deepseek/deepseek-v4.1-flash-1214","new_value":"0.018000","old_value":"0.080000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: z-ai/glm-5.3-flash (completion)</title>
-    <id>urn:modelwatch:event:a9bd58eb8291a721ebe735cd9654e51c404009953a3f6aa2ce5c17acabc7c57f</id>
-    <updated>2026-12-14T19:31:31.916387Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.056000","direction":"cut","episode_start_per_million_usd":"0.240000","pct_change":-0.23333333333333334,"settled_at":"2026-12-21T19:31:47.562870Z","settled_per_million_usd":"0.184000","status":"settled","tier":null},"detected_at":"2026-12-14T19:31:31.916387Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"z-ai/glm-5.3-flash","new_value":"0.184000","old_value":"0.240000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: deepseek/deepseek-v4-pro (input_cache_read)</title>
-    <id>urn:modelwatch:event:270a0d2f2ad6f2eee723891548446f07e64a7e1798c38b12a27844647bf81271</id>
-    <updated>2026-12-14T18:31:44.319789Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"0.080000","direction":"hike","episode_start_per_million_usd":"0.210000","pct_change":0.38095238095238093,"settled_at":"2026-12-21T19:01:30.887481Z","settled_per_million_usd":"0.200000","status":"settled","tier":null},"detected_at":"2026-12-14T18:31:44.319789Z","endpoint_name":null,"event":"price_change","field":"input_cache_read","model_id":"deepseek/deepseek-v4-pro","new_value":"0.290000","old_value":"0.210000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: qwen/qwen3.8-27b (completion)</title>
-    <id>urn:modelwatch:event:3523ff962dffd7188c8b3de6de71509034db01419b0b2a01a07adc781751b5ea</id>
-    <updated>2026-12-14T17:01:56.564710Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-1.500000","direction":"cut","episode_start_per_million_usd":"3.000000","pct_change":-0.5,"recovered_at":"2026-12-17T13:31:57.008816Z","recovered_per_million_usd":"1.350000","status":"recovered","tier":null},"detected_at":"2026-12-14T17:01:56.564710Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"qwen/qwen3.8-27b","new_value":"1.500000","old_value":"3.000000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: google/gemma-4-26b-a4b-it (completion)</title>
-    <id>urn:modelwatch:event:db244772a23cb974a3e3469bea6495c6af62cbffc790995e957dd33f88fbf54a</id>
-    <updated>2026-12-14T07:01:33.453631Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"0.067500","direction":"hike","episode_start_per_million_usd":"0.202500","pct_change":0.3333333333333333,"recovered_at":"2026-12-18T04:31:45.496396Z","recovered_per_million_usd":"0.120553","status":"recovered","tier":null},"detected_at":"2026-12-14T07:01:33.453631Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"google/gemma-4-26b-a4b-it","new_value":"0.270000","old_value":"0.202500","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: qwen/qwen3.6-27b (completion)</title>
-    <id>urn:modelwatch:event:2e3f59bdadb45da22f92f6b33383c235c4116208592878ac13e0cc4a229ffece</id>
-    <updated>2026-12-14T01:01:55.582638Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"0.770000","direction":"hike","episode_start_per_million_usd":"2.430000","pct_change":0.3168724279835391,"settled_at":"2026-12-21T01:02:07.356305Z","settled_per_million_usd":"3.200000","status":"settled","tier":null},"detected_at":"2026-12-14T01:01:55.582638Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"qwen/qwen3.6-27b","new_value":"3.200000","old_value":"2.430000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: qwen/qwen3.6-27b (prompt)</title>
-    <id>urn:modelwatch:event:c942f35063a8b99cbd4b6a571eb70b23bb4464354ef57b1326e0d86e0fd175cb</id>
-    <updated>2026-12-14T01:01:55.582638Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"0.071000","direction":"hike","episode_start_per_million_usd":"0.249000","pct_change":0.285140562248996,"recovered_at":"2026-12-18T09:31:45.454125Z","recovered_per_million_usd":"0.450000","status":"recovered","tier":null},"detected_at":"2026-12-14T01:01:55.582638Z","endpoint_name":null,"event":"price_change","field":"prompt","model_id":"qwen/qwen3.6-27b","new_value":"0.320000","old_value":"0.249000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: qwen/qwen3.8-27b (input_cache_read)</title>
-    <id>urn:modelwatch:event:237dad317ebc1b95ebee5dc1273f7efac0d2d4bc38d407950392039b9d866995</id>
-    <updated>2026-12-14T01:01:55.582638Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"0.082000","direction":"hike","episode_start_per_million_usd":"0.018000","pct_change":4.555555555555555,"settled_at":"2026-12-21T01:02:07.356305Z","settled_per_million_usd":"0.059000","status":"settled","tier":null},"detected_at":"2026-12-14T01:01:55.582638Z","endpoint_name":null,"event":"price_change","field":"input_cache_read","model_id":"qwen/qwen3.8-27b","new_value":"0.100000","old_value":"0.018000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: qwen/qwen3.8-27b (prompt)</title>
-    <id>urn:modelwatch:event:8257ff24fe9332db2ee63cbd74d2eaa8622c998a03b9a814f4b88d6bf5d097a6</id>
-    <updated>2026-12-14T01:01:55.582638Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"0.410000","direction":"hike","episode_start_per_million_usd":"0.040000","pct_change":10.25,"recovered_at":"2026-12-14T17:01:56.564710Z","recovered_per_million_usd":"0.035000","status":"recovered","tier":null},"detected_at":"2026-12-14T01:01:55.582638Z","endpoint_name":null,"event":"price_change","field":"prompt","model_id":"qwen/qwen3.8-27b","new_value":"0.450000","old_value":"0.040000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: reflection/beam-1.0-501b-a23b (prompt)</title>
-    <id>urn:modelwatch:event:1f3ee2e0342cc1a6fced9534c7bf89f37bae0f599e9954cc8d0988729b63b458</id>
-    <updated>2026-12-14T01:01:55.582638Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.050000","direction":"cut","episode_start_per_million_usd":"0.300000","pct_change":-0.16666666666666666,"recovered_at":"2026-12-17T08:31:57.993337Z","recovered_per_million_usd":"0.125000","status":"recovered","tier":null},"detected_at":"2026-12-14T01:01:55.582638Z","endpoint_name":null,"event":"price_change","field":"prompt","model_id":"reflection/beam-1.0-501b-a23b","new_value":"0.250000","old_value":"0.300000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: meta/muse-glimmer-30b (completion)</title>
-    <id>urn:modelwatch:event:cbbd1cb3aa68356af38cf507a36d53de1191b95bd121681b659733b5c6b02419</id>
-    <updated>2026-12-13T21:01:42.646904Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.300000","direction":"cut","episode_start_per_million_usd":"1.200000","pct_change":-0.25,"settled_at":"2026-12-20T21:02:00.942697Z","settled_per_million_usd":"1.200000","status":"settled","tier":null},"detected_at":"2026-12-13T21:01:42.646904Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"meta/muse-glimmer-30b","new_value":"0.900000","old_value":"1.200000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: meta/muse-glimmer-30b (prompt)</title>
-    <id>urn:modelwatch:event:3c93b3daa8cf7bf0c5e722da58a825b386bb5f22c5d9fb6a0090c353cd9dc755</id>
-    <updated>2026-12-13T21:01:42.646904Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.170000","direction":"cut","episode_start_per_million_usd":"0.300000","pct_change":-0.5666666666666667,"settled_at":"2026-12-20T21:02:00.942697Z","settled_per_million_usd":"0.300000","status":"settled","tier":null},"detected_at":"2026-12-13T21:01:42.646904Z","endpoint_name":null,"event":"price_change","field":"prompt","model_id":"meta/muse-glimmer-30b","new_value":"0.130000","old_value":"0.300000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: nvidia/nemotron-3.5-lightning (completion)</title>
-    <id>urn:modelwatch:event:d735dfe716bb87ad89d4aa5073ae43442d852a61cdbb05b96bdaf29b051d901e</id>
-    <updated>2026-12-13T21:01:42.646904Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.010000","direction":"cut","episode_start_per_million_usd":"0.100000","pct_change":-0.1,"recovered_at":"2026-12-14T16:31:42.119619Z","recovered_per_million_usd":"0.150000","status":"recovered","tier":null},"detected_at":"2026-12-13T21:01:42.646904Z","endpoint_name":null,"event":"price_change","field":"completion","model_id":"nvidia/nemotron-3.5-lightning","new_value":"0.090000","old_value":"0.100000","provider_name":null}</content>
-  </entry>
-  <entry>
-    <title>price_change: qwen/qwen3.5-397b-a17b (input_cache_read)</title>
-    <id>urn:modelwatch:event:71fa7a8645bc2b493e587640ae07a0160655d64e111f087617bd1148c3a1da57</id>
-    <updated>2026-12-13T15:01:46.770881Z</updated>
-    <link href="https://tartaruscode.github.io/ModelWatch/data/v1/events/recent.jsonl"/>
-    <content type="text">{"details":{"delta_per_million_usd":"-0.100000","direction":"cut","episode_start_per_million_usd":"0.220000","pct_change":-0.45454545454545453,"settled_at":"2026-12-20T15:42:47.679047Z","settled_per_million_usd":"0.220000","status":"settled","tier":null},"detected_at":"2026-12-13T15:01:46.770881Z","endpoint_name":null,"event":"price_change","field":"input_cache_read","model_id":"qwen/qwen3.5-397b-a17b","new_value":"0.120000","old_value":"0.220000","provider_name":null}</content>
   </entry>
 </feed>
