@@ -2,7 +2,7 @@
 
 ## Architecture
 
-- **Python (`modelwatch/`)**: fetches OpenRouter public APIs, diffs pricing and lifecycle vs `data/snapshots/previous.json`, writes `web/public/data/*.json` and the compact `web/public/data/v1/` contract feed.
+- **Python (`modelwatch/`)**: fetches OpenRouter public APIs, diffs pricing and lifecycle vs `data/snapshots/previous.json`, writes `web/public/data/*.json` and the compact `web/public/data/v1/` contract feed. Generated data and snapshots are not committed to `main`; CI restores/publishes them in the rolling `snapshot-latest` release asset.
 - **React SPA (`web/`)**: lean static landing/events page; loads `data/v1/index.json`, `events/active.json` and `events/recent.jsonl` at runtime. No live OpenRouter calls in the browser.
 - **CLI (`modelwatch.cli`)**: `modelwatch init|check|diff` evaluates `modelwatch.toml` against the v1 feed; `action.yml` wraps `check` for GitHub Actions.
 
@@ -50,13 +50,13 @@ Implemented in `modelwatch/lifecycle.py`, `price_change_state.py`, `price_baseli
 - Repo: https://github.com/TartarusCode/ModelWatch · Site: https://tartaruscode.github.io/ModelWatch/
 - Vite `base` is `/ModelWatch/` — change in `web/vite.config.ts` if renamed.
 - Builds are dispatched every ~30 minutes by [cron-job.org](https://cron-job.org) calling `workflow_dispatch` on `.github/workflows/build-and-deploy.yml` — see [docs/cron-job-org.md](docs/cron-job-org.md).
-- Workflow commits `web/public/data/`, `data/snapshots/previous.json`, `data/snapshots/price-change-state.json`, `data/snapshots/lifecycle-state.json`, then deploys `web/dist`. Ensure Actions has `contents: write`.
+- Workflow restores snapshot state from the rolling prerelease asset `snapshot-latest` (`modelwatch-state.tar.gz`), then uploads updated `web/public/data/`, `data/snapshots/previous.json`, `data/snapshots/price-change-state.json`, and `data/snapshots/lifecycle-state.json` back via `gh release upload --clobber` before deploying `web/dist`. No generated data is committed to `main`.
 - Optional secret: `OPENROUTER_API_KEY`.
 
 ## Gotchas
 
 - OpenRouter uses per-token price `-1` for routers/variable pricing. Treat as "Varies", never multiply by 1M.
-- Price history in `web/public/data/price-history/` — per-model JSON under `models/` (plain git); append on price change + 24h heartbeat; up to 500 points per model. Orphan history files are archived to `archived-models/`, not deleted.
+- Price history in `web/public/data/price-history/` — per-model JSON under `models/`; append on price change + 24h heartbeat; up to 500 points per model. Packaged inside the rolling `snapshot-latest` release asset, not committed to `main`. Orphan history files are archived to `archived-models/`, not deleted.
 - **Latest aliases** (`~provider/model-latest`, `*/gpt-chat-latest`) are excluded at build time; `data_repair` strips historical rows.
 - First build has no price history → no price changes until ≥3 points in 7 days.
 - **Providers:** `provider_stats.py` normalizes slug/name keys (strips ` (N)` suffixes, aliases `google-vertex`→`google`, `claude-on-aws`→`claudeplatformonaws`, `Alibaba Cloud Int.`→`alibaba`), and keeps the highest-volume effective-pricing summary when a provider appears multiple times.

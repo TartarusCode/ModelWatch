@@ -105,16 +105,18 @@ uv run pytest
 
 The workflow:
 
-1. Restores prior snapshot state from the rolling prerelease asset (`snapshot-latest` / `modelwatch-state.tar.gz`, bootstrapping from `main` on the first run)
-2. Fetches OpenRouter data, validates `meta.json` and the `v1/` feed schema, and overwrites the rolling `snapshot-latest` asset via `gh release upload --clobber` (no `data` branch; keeps `main` code-only)
+1. Restores prior snapshot state from the rolling prerelease asset `snapshot-latest` (`modelwatch-state.tar.gz`)
+2. Fetches OpenRouter data, validates `meta.json` and the `v1/` feed schema, and overwrites the rolling `snapshot-latest` asset via `gh release upload --clobber` (no generated data or `data` branch in git; `main` stays code-only)
 3. Builds the Vite app and deploys `web/dist` to GitHub Pages
+
+Generated `web/public/data/` and `data/snapshots/` directories are gitignored and populated locally by running `uv run python -m modelwatch.build`.
 
 ## Project layout
 
 ```
 modelwatch/          Python fetch + price-diff pipeline
 web/                 Vite + React SPA
-data/snapshots/      Previous pricing snapshot for diffs
+data/snapshots/      Local previous pricing/lifecycle state (gitignored; CI uses snapshot-latest release asset)
 .github/workflows/   workflow_dispatch build + deploy (cron via cron-job.org)
 docs/                Setup guides (external cron)
 ```
