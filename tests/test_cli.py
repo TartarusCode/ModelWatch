@@ -223,3 +223,157 @@ def test_policy_contract_dates_are_timezone_agnostic(tmp_path: Path) -> None:
         today=datetime(2026, 12, 26, tzinfo=UTC).date(),
     )
     assert findings == []
+
+
+def test_check_sarif_output(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    feed = _write_feed(tmp_path)
+    config_path = _write_config(tmp_path / "modelwatch.toml", feed, max_prompt="1.0")
+
+    exit_code = cli_main(
+        ["check", "--config", str(config_path), "--format", "sarif"],
+    )
+    captured = capsys.readouterr()
+
+    assert exit_code == 1
+    sarif = json.loads(captured.out)
+    assert sarif["version"] == "2.1.0"
+    run = sarif["runs"][0]
+    assert run["tool"]["driver"]["name"] == "modelwatch"
+    result = run["results"][0]
+    assert result["ruleId"] == "price_ceiling"
+    assert result["level"] == "error"
+    assert result["locations"][0]["physicalLocation"]["region"]["startLine"] == 6
+
+
+def test_http_etag_cache_and_offline_mode(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    contract_json = json.dumps(
+        {
+            "schema_version": "1",
+            "model": {
+                "id": "acme/demo",
+                "supported_parameters": ["tools"],
+                "expiration_date": "2099-01-01",
+            },
+            "pricing_per_million": {
+                "standard": {"prompt": "1.000000", "completion": "2.000000"},
+                "minimum": {},
+            },
+            "endpoints": [{"provider_name": "DeepInfra", "uptime_last_30m": 99.0}],
+            "active_changes": [],
+            "recent_events": [],
+        },
+    )
+    calls: list[dict[str, str] | None] = []
+
+    class FakeResponse:
+        def __init__(
+            self,
+            status_code: int,
+            text: str,
+            headers: dict[str, str],
+        ) -> None:
+            self.status_code = status_code
+            self.text = text
+            self.headers = headers
+
+    def fake_get(
+        url: str,
+        *,
+        timeout: float = 15.0,
+        follow_redirects: bool = True,
+        headers: dict[str, str] | None = None,
+    ) -> FakeResponse:
+        del url, timeout, follow_redirects
+        calls.append(headers)
+        if headers and headers.get("If-None-Match") == '"v1"':
+            return FakeResponse(304, "", {"ETag": '"v1"'})
+        return FakeResponse(200, contract_json, {"ETag": '"v1"'})
+
+    monkeypatch.setattr("modelwatch.policy.httpx.get", fake_get)
+    cache_dir = tmp_path / "cache"
+    config_path = tmp_path / "modelwatch.toml"
+    config_path.write_text(
+        """
+feed = "https://example.test/v1"
+
+[[models]]
+id = "acme/demo"
+max_prompt_per_m = 2.0
+""",
+        encoding="utf-8",
+    )
+
+    # First call populates cache.
+    assert (
+        cli_main(
+            ["check", "--config", str(config_path), "--cache-dir", str(cache_dir)],
+        )
+        == 0
+    )
+    assert calls[-1] is None
+
+    # Second call sends If-None-Match and reuses body on 304.
+    assert (
+        cli_main(
+            ["check", "--config", str(config_path), "--cache-dir", str(cache_dir)],
+        )
+        == 0
+    )
+    assert calls[-1] == {"If-None-Match": '"v1"'}
+
+    # Offline mode serves cache without hitting network.
+    count_before = len(calls)
+    assert (
+        cli_main(
+            [
+                "check",
+                "--config",
+                str(config_path),
+                "--cache-dir",
+                str(cache_dir),
+                "--offline",
+            ],
+        )
+        == 0
+    )
+    assert len(calls) == count_before
+
+    # --no-cache bypasses conditional headers.
+    assert (
+        cli_main(
+            [
+                "check",
+                "--config",
+                str(config_path),
+                "--cache-dir",
+                str(cache_dir),
+                "--no-cache",
+            ],
+        )
+        == 0
+    )
+    assert calls[-1] is None
+
+    # Empty offline cache fails cleanly with exit code 2.
+    capsys.readouterr()
+    assert (
+        cli_main(
+            [
+                "check",
+                "--config",
+                str(config_path),
+                "--cache-dir",
+                str(tmp_path / "empty-cache"),
+                "--offline",
+            ],
+        )
+        == 2
+    )
+    assert "offline cache miss" in capsys.readouterr().err

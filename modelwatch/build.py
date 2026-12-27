@@ -8,6 +8,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from modelwatch.benchmark_health import assert_catalog_delta_healthy
 from modelwatch.contract_api import write_v1_artifacts
 from modelwatch.fetch import (
     fetch_all_benchmarks,
@@ -344,6 +345,13 @@ async def run_build() -> None:
         if parsed is not None and not is_latest_alias_model_id(parsed.id):
             snapshots.append(parsed)
 
+    previous = _load_previous()
+    previous_model_count = len(previous.models) if previous is not None else None
+    assert_catalog_delta_healthy(
+        model_count=len(snapshots),
+        previous_model_count=previous_model_count,
+    )
+
     canonical_slugs = sorted({model.canonical_slug for model in snapshots})
     model_ids = [model.id for model in snapshots]
 
@@ -448,7 +456,6 @@ async def run_build() -> None:
     )
     append_lifecycle_events(lifecycle_events_path, lifecycle_events)
 
-    previous = _load_previous()
     new_additions = detect_new_models(
         snapshots,
         previous=previous,
@@ -617,6 +624,7 @@ async def run_build() -> None:
         benchmark_errors=benchmark_errors,
         benchmark_empty=benchmark_empty,
         endpoint_errors=endpoint_errors,
+        previous_model_count=previous_model_count,
     )
 
     write_model_json(DATA_DIR / "models.json", models_output)

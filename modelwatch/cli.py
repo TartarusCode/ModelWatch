@@ -16,6 +16,7 @@ from modelwatch.policy import (
     PolicyConfigError,
     evaluate_policy,
     format_findings,
+    format_findings_sarif,
     load_contract,
     load_feed_index,
     load_policy_config,
@@ -67,11 +68,17 @@ def _feed_option(config_feed: str, override: str | None) -> str:
 
 def _cmd_check(args: argparse.Namespace) -> int:
     config_path = Path(args.config)
+    cache_dir = Path(args.cache_dir) if args.cache_dir else None
     try:
         config = load_policy_config(config_path)
         if args.feed:
             config = config.model_copy(update={"feed": args.feed})
-        findings = evaluate_policy(config)
+        findings = evaluate_policy(
+            config,
+            cache_dir=cache_dir,
+            offline=args.offline,
+            no_cache=args.no_cache,
+        )
     except (PolicyConfigError, FeedError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -86,6 +93,9 @@ def _cmd_check(args: argparse.Namespace) -> int:
             for finding in findings
         ]
         print(json.dumps(payload, sort_keys=True))
+    elif args.format == "sarif":
+        sarif = format_findings_sarif(findings, config_path=config_path)
+        print(json.dumps(sarif, indent=2, sort_keys=True))
     else:
         print(format_findings(findings, checked=len(config.models)))
     return 1 if any(finding.severity == "fail" for finding in findings) else 0
@@ -134,8 +144,14 @@ def _render_policy_toml(feed: str, model_ids: list[str]) -> str:
 
 def _cmd_init(args: argparse.Namespace) -> int:
     root = Path(args.path).resolve()
+    cache_dir = Path(args.cache_dir) if args.cache_dir else None
     try:
-        index_models = load_feed_index(args.feed)
+        index_models = load_feed_index(
+            args.feed,
+            cache_dir=cache_dir,
+            offline=args.offline,
+            no_cache=args.no_cache,
+        )
     except FeedError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -175,8 +191,15 @@ def _format_event(event: dict[str, object]) -> str:
 
 
 def _cmd_diff(args: argparse.Namespace) -> int:
+    cache_dir = Path(args.cache_dir) if args.cache_dir else None
     try:
-        contract = load_contract(args.feed, args.model)
+        contract = load_contract(
+            args.feed,
+            args.model,
+            cache_dir=cache_dir,
+            offline=args.offline,
+            no_cache=args.no_cache,
+        )
     except ContractMissingError:
         print(f"error: model not found in feed: {args.model}", file=sys.stderr)
         return 1
@@ -198,6 +221,24 @@ def _cmd_diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_cache_args(subparser: argparse.ArgumentParser) -> None:
+    subparser.add_argument(
+        "--cache-dir",
+        default=None,
+        help="HTTP feed cache directory (default: XDG cache / MODELWATCH_CACHE_DIR)",
+    )
+    subparser.add_argument(
+        "--offline",
+        action="store_true",
+        help="read HTTP feeds only from the local cache without network requests",
+    )
+    subparser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="bypass the HTTP ETag cache for this command",
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="modelwatch",
@@ -208,13 +249,19 @@ def build_parser() -> argparse.ArgumentParser:
     check = subparsers.add_parser("check", help="evaluate modelwatch.toml policy")
     check.add_argument("--config", "-c", default="modelwatch.toml")
     check.add_argument("--feed", default=None)
-    check.add_argument("--format", choices=["text", "json"], default="text")
+    check.add_argument(
+        "--format",
+        choices=["text", "json", "sarif"],
+        default="text",
+    )
+    _add_cache_args(check)
     check.set_defaults(func=_cmd_check)
 
     init = subparsers.add_parser("init", help="scan a repo and write modelwatch.toml")
     init.add_argument("--feed", default=DEFAULT_FEED)
     init.add_argument("--path", default=".")
     init.add_argument("--output", default="modelwatch.toml")
+    _add_cache_args(init)
     init.set_defaults(func=_cmd_init)
 
     diff = subparsers.add_parser("diff", help="show recent events for one model")
@@ -222,6 +269,7 @@ def build_parser() -> argparse.ArgumentParser:
     diff.add_argument("--feed", default=DEFAULT_FEED)
     diff.add_argument("--limit", type=int, default=20)
     diff.add_argument("--json", action="store_true")
+    _add_cache_args(diff)
     diff.set_defaults(func=_cmd_diff)
 
     return parser

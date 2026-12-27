@@ -13,6 +13,10 @@ inputs:
     description: Git ref of ModelWatch to run
     required: false
     default: main
+  format:
+    description: Output format (text, json, or sarif)
+    required: false
+    default: text
 runs:
   using: composite
   steps:
@@ -24,6 +28,7 @@ runs:
         MODELWATCH_CONFIG: ${{ inputs.config }}
         MODELWATCH_FEED: ${{ inputs.feed }}
         MODELWATCH_REF: ${{ inputs.version }}
+        MODELWATCH_FORMAT: ${{ inputs.format }}
       run: |
         uvx --from "git+https://github.com/TartarusCode/ModelWatch@${MODELWATCH_REF}" \
-          modelwatch check --config "$MODELWATCH_CONFIG" --feed "$MODELWATCH_FEED"
+          modelwatch check --config "$MODELWATCH_CONFIG" --feed "$MODELWATCH_FEED" --format "$MODELWATCH_FORMAT"

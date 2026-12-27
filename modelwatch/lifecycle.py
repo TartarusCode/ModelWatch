@@ -330,6 +330,60 @@ def _detect_endpoint_events(
     return events, moved
 
 
+def _endpoint_price_floor(
+    endpoints: list[EndpointPriceSnapshot],
+    attr: str,
+) -> Decimal | None:
+    prices: list[Decimal] = []
+    for endpoint in endpoints:
+        value = _decimal_or_none(getattr(endpoint, attr))
+        if value is not None and value > 0:
+            prices.append(value)
+    return min(prices) if prices else None
+
+
+def _detect_effective_floor_events(
+    *,
+    model_id: str,
+    previous: ModelLifecycleSnapshot,
+    current: ModelLifecycleSnapshot,
+    now: datetime,
+    thresholds: PriceChangeThresholds,
+) -> list[LifecycleEventRecord]:
+    events: list[LifecycleEventRecord] = []
+    for field, attr in (
+        ("prompt", "prompt_per_million"),
+        ("completion", "completion_per_million"),
+    ):
+        old_floor = _endpoint_price_floor(previous.endpoints, attr)
+        new_floor = _endpoint_price_floor(current.endpoints, attr)
+        if not _change_exceeds_thresholds(
+            old=old_floor,
+            new=new_floor,
+            thresholds=thresholds,
+        ):
+            continue
+        assert old_floor is not None and new_floor is not None
+        delta = new_floor - old_floor
+        events.append(
+            _event(
+                now=now,
+                event="effective_floor_change",
+                model_id=model_id,
+                field=field,
+                old_value=_format_price(old_floor),
+                new_value=_format_price(new_floor),
+                details={
+                    "direction": "hike" if delta > 0 else "cut",
+                    "pct_change": round(float(delta / old_floor), 6),
+                    "endpoint_count_old": len(previous.endpoints),
+                    "endpoint_count_new": len(current.endpoints),
+                },
+            ),
+        )
+    return events
+
+
 def _top_level_surcharge_ratio(
     old_prompt: Decimal | None,
     new_prompt: Decimal | None,
@@ -357,6 +411,7 @@ def detect_lifecycle_events(
     expiry_warn_days: int = DEFAULT_EXPIRY_WARN_DAYS,
     thresholds: PriceChangeThresholds = DEFAULT_THRESHOLDS,
     include_variants: bool = False,
+    include_effective_floor_change: bool = False,
 ) -> tuple[list[LifecycleEventRecord], set[str]]:
     """Return lifecycle events and the set of models with quarantined top deltas."""
     if previous is None:
@@ -513,6 +568,16 @@ def detect_lifecycle_events(
             thresholds=thresholds,
         )
         events.extend(endpoint_events)
+        if include_effective_floor_change:
+            events.extend(
+                _detect_effective_floor_events(
+                    model_id=model_id,
+                    previous=prev,
+                    current=cur,
+                    now=now,
+                    thresholds=thresholds,
+                ),
+            )
 
         if not endpoints_moved and (
             prev.top_prompt_per_million != cur.top_prompt_per_million

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import tomllib
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
@@ -16,6 +18,9 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from modelwatch.history import encode_model_id
 
 DEFAULT_FEED = "https://tartaruscode.github.io/ModelWatch/data/v1"
+CACHE_DIR_ENV = "MODELWATCH_CACHE_DIR"
+SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
+SARIF_TOOL_URL = "https://github.com/TartarusCode/ModelWatch"
 DEFAULT_FAIL_ON: tuple[str, ...] = (
     "model_missing",
     "expired",
@@ -87,22 +92,134 @@ def load_policy_config(path: Path) -> PolicyConfig:
         raise PolicyConfigError(f"invalid config {path}: {exc}") from exc
 
 
-def _read_feed_text(feed: str, relative: str, *, timeout: float = 15.0) -> str:
+def default_cache_dir() -> Path:
+    override = os.environ.get(CACHE_DIR_ENV)
+    if override:
+        return Path(override)
+    xdg = os.environ.get("XDG_CACHE_HOME")
+    base = Path(xdg) if xdg else Path.home() / ".cache"
+    return base / "modelwatch" / "feed-cache"
+
+
+def _cache_paths(cache_dir: Path, url: str) -> tuple[Path, Path]:
+    key = hashlib.sha256(url.encode("utf-8")).hexdigest()
+    return cache_dir / f"{key}.body", cache_dir / f"{key}.meta.json"
+
+
+def _load_cache_entry(
+    cache_dir: Path,
+    url: str,
+) -> tuple[str | None, dict[str, str]]:
+    body_path, meta_path = _cache_paths(cache_dir, url)
+    if not body_path.exists():
+        return None, {}
+    try:
+        body = body_path.read_text(encoding="utf-8")
+    except OSError:
+        return None, {}
+    meta: dict[str, str] = {}
+    if meta_path.exists():
+        try:
+            raw = json.loads(meta_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                for key in ("etag", "last_modified", "fetched_at"):
+                    val = raw.get(key)
+                    if isinstance(val, str) and val:
+                        meta[key] = val
+        except (OSError, json.JSONDecodeError):
+            pass
+    return body, meta
+
+
+def _store_cache_entry(
+    cache_dir: Path,
+    url: str,
+    *,
+    body: str,
+    etag: str | None,
+    last_modified: str | None,
+) -> None:
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        body_path, meta_path = _cache_paths(cache_dir, url)
+        body_path.write_text(body, encoding="utf-8")
+        meta: dict[str, str] = {
+            "url": url,
+            "fetched_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        }
+        if etag:
+            meta["etag"] = etag
+        if last_modified:
+            meta["last_modified"] = last_modified
+        meta_path.write_text(json.dumps(meta, sort_keys=True), encoding="utf-8")
+    except OSError:
+        # Cache writes are best-effort; never fail a check on read-only $HOME.
+        pass
+
+
+def _read_feed_text(
+    feed: str,
+    relative: str,
+    *,
+    timeout: float = 15.0,
+    cache_dir: Path | None = None,
+    offline: bool = False,
+    no_cache: bool = False,
+) -> str:
     base = feed.rstrip("/")
     if base.startswith(("http://", "https://")):
+        url = f"{base}/{relative}"
+        use_cache = not no_cache
+        resolved_cache = (
+            cache_dir
+            if cache_dir is not None
+            else (default_cache_dir() if use_cache else None)
+        )
+        cached_body: str | None = None
+        cached_meta: dict[str, str] = {}
+        if resolved_cache is not None and (use_cache or offline):
+            cached_body, cached_meta = _load_cache_entry(resolved_cache, url)
+        if offline:
+            if cached_body is not None:
+                return cached_body
+            raise FeedError(f"offline cache miss for {url}")
+        headers: dict[str, str] = {}
+        if use_cache and cached_body is not None:
+            if "etag" in cached_meta:
+                headers["If-None-Match"] = cached_meta["etag"]
+            if "last_modified" in cached_meta:
+                headers["If-Modified-Since"] = cached_meta["last_modified"]
         try:
-            response = httpx.get(
-                f"{base}/{relative}",
-                timeout=timeout,
-                follow_redirects=True,
-            )
+            if headers:
+                response = httpx.get(
+                    url,
+                    timeout=timeout,
+                    follow_redirects=True,
+                    headers=headers,
+                )
+            else:
+                response = httpx.get(
+                    url,
+                    timeout=timeout,
+                    follow_redirects=True,
+                )
         except httpx.HTTPError as exc:
-            raise FeedError(f"cannot fetch {base}/{relative}: {exc}") from exc
+            raise FeedError(f"cannot fetch {url}: {exc}") from exc
+        if response.status_code == 304 and cached_body is not None:
+            return cached_body
         if response.status_code == 404:
             raise ContractMissingError(relative)
         if response.status_code >= 400:
             raise FeedError(
-                f"feed returned HTTP {response.status_code} for {base}/{relative}",
+                f"feed returned HTTP {response.status_code} for {url}",
+            )
+        if use_cache and resolved_cache is not None:
+            _store_cache_entry(
+                resolved_cache,
+                url,
+                body=response.text,
+                etag=response.headers.get("ETag"),
+                last_modified=response.headers.get("Last-Modified"),
             )
         return response.text
     path = Path(base) / relative
@@ -114,8 +231,20 @@ def _read_feed_text(feed: str, relative: str, *, timeout: float = 15.0) -> str:
         raise FeedError(f"cannot read {path}: {exc}") from exc
 
 
-def load_feed_index(feed: str) -> list[dict[str, object]]:
-    text = _read_feed_text(feed, "index.json")
+def load_feed_index(
+    feed: str,
+    *,
+    cache_dir: Path | None = None,
+    offline: bool = False,
+    no_cache: bool = False,
+) -> list[dict[str, object]]:
+    text = _read_feed_text(
+        feed,
+        "index.json",
+        cache_dir=cache_dir,
+        offline=offline,
+        no_cache=no_cache,
+    )
     try:
         payload = json.loads(text)
     except json.JSONDecodeError as exc:
@@ -128,9 +257,22 @@ def load_feed_index(feed: str) -> list[dict[str, object]]:
     return [item for item in models if isinstance(item, dict)]
 
 
-def load_contract(feed: str, model_id: str) -> dict[str, object]:
+def load_contract(
+    feed: str,
+    model_id: str,
+    *,
+    cache_dir: Path | None = None,
+    offline: bool = False,
+    no_cache: bool = False,
+) -> dict[str, object]:
     relative = f"contracts/{encode_model_id(model_id)}.json"
-    text = _read_feed_text(feed, relative)
+    text = _read_feed_text(
+        feed,
+        relative,
+        cache_dir=cache_dir,
+        offline=offline,
+        no_cache=no_cache,
+    )
     try:
         payload = json.loads(text)
     except json.JSONDecodeError as exc:
@@ -366,12 +508,21 @@ def evaluate_policy(
     config: PolicyConfig,
     *,
     today: date | None = None,
+    cache_dir: Path | None = None,
+    offline: bool = False,
+    no_cache: bool = False,
 ) -> list[Finding]:
     current_day = today or datetime.now(UTC).date()
     findings: list[Finding] = []
     for policy in config.models:
         try:
-            contract = load_contract(config.feed, policy.id)
+            contract = load_contract(
+                config.feed,
+                policy.id,
+                cache_dir=cache_dir,
+                offline=offline,
+                no_cache=no_cache,
+            )
         except ContractMissingError:
             findings.append(
                 _finding(
@@ -386,6 +537,86 @@ def evaluate_policy(
             _check_contract(config, policy, contract, today=current_day),
         )
     return findings
+
+
+def _find_model_line(config_path: Path | None, model_id: str) -> int:
+    if config_path is None or not config_path.exists():
+        return 1
+    try:
+        for line_no, line in enumerate(
+            config_path.read_text(encoding="utf-8").splitlines(),
+            start=1,
+        ):
+            if model_id in line:
+                return line_no
+    except OSError:
+        return 1
+    return 1
+
+
+def _sarif_artifact_uri(config_path: Path | None) -> str:
+    if config_path is None:
+        return "modelwatch.toml"
+    try:
+        return config_path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return config_path.as_posix()
+
+
+def format_findings_sarif(
+    findings: list[Finding],
+    *,
+    config_path: Path | None = None,
+    tool_version: str = "0.1.0",
+) -> dict[str, object]:
+    uri = _sarif_artifact_uri(config_path)
+    rule_ids = sorted({finding.code for finding in findings})
+    rules = [
+        {
+            "id": rule_id,
+            "name": rule_id,
+            "shortDescription": {"text": f"ModelWatch policy rule: {rule_id}"},
+        }
+        for rule_id in rule_ids
+    ]
+    results = [
+        {
+            "ruleId": finding.code,
+            "level": "error" if finding.severity == "fail" else "warning",
+            "message": {"text": f"{finding.model_id}: {finding.message}"},
+            "locations": [
+                {
+                    "physicalLocation": {
+                        "artifactLocation": {"uri": uri},
+                        "region": {
+                            "startLine": _find_model_line(
+                                config_path,
+                                finding.model_id,
+                            ),
+                        },
+                    },
+                },
+            ],
+        }
+        for finding in findings
+    ]
+    return {
+        "$schema": SARIF_SCHEMA,
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "modelwatch",
+                        "version": tool_version,
+                        "informationUri": SARIF_TOOL_URL,
+                        "rules": rules,
+                    },
+                },
+                "results": results,
+            },
+        ],
+    }
 
 
 def format_findings(findings: list[Finding], *, checked: int) -> str:

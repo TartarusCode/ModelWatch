@@ -203,3 +203,59 @@ def test_suppressed_ids_and_lifecycle_store_seen_registry() -> None:
     store = build_lifecycle_store([_snap()], previous=previous, now=now)
     assert "acme/model" in store.models
     assert store.seen_model_ids["acme/model"] == now
+
+
+def test_effective_floor_change_is_opt_in() -> None:
+    now = datetime(2026, 12, 26, 16, 2, tzinfo=UTC)
+    prev = _state(
+        [
+            _snap(
+                endpoints=[
+                    _endpoint(
+                        provider="Tinfoil",
+                        name="Tinfoil | acme/model",
+                        prompt="4.000000",
+                        completion="20.000000",
+                    ),
+                ],
+            ),
+        ],
+    )
+    current = _snap(
+        prompt="2.000000",
+        completion="10.000000",
+        endpoints=[
+            _endpoint(
+                provider="Tinfoil",
+                name="Tinfoil | acme/model",
+                prompt="4.000000",
+                completion="20.000000",
+            ),
+            _endpoint(
+                provider="Chutes",
+                name="Chutes | acme/model",
+                prompt="2.000000",
+                completion="10.000000",
+            ),
+        ],
+    )
+
+    default_events, _ = detect_lifecycle_events(prev, [current], now=now)
+    assert [e.event for e in default_events] == ["endpoint_added"]
+
+    floor_events, _ = detect_lifecycle_events(
+        prev,
+        [current],
+        now=now,
+        include_effective_floor_change=True,
+    )
+    floors = [e for e in floor_events if e.event == "effective_floor_change"]
+    assert {(e.field, e.old_value, e.new_value) for e in floors} == {
+        ("prompt", "4.000000", "2.000000"),
+        ("completion", "20.000000", "10.000000"),
+    }
+    for event in floors:
+        assert event.details["direction"] == "cut"
+        assert event.details["pct_change"] == -0.5
+        assert event.details["endpoint_count_old"] == 1
+        assert event.details["endpoint_count_new"] == 2

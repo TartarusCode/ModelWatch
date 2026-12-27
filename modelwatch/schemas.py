@@ -273,6 +273,7 @@ class BuildMeta(BaseModel):
     benchmark_errors: int
     benchmark_empty: int
     endpoint_errors: int = 0
+    previous_model_count: int | None = None
 
 
 class ModelsOutput(BaseModel):

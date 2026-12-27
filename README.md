@@ -33,17 +33,22 @@ Each build also publishes a compact versioned feed under `web/public/data/v1/`:
 - `v1/contracts/<encoded-id>.json` — pricing, capabilities, expiry, endpoints, active changes and recent events for one model
 - `v1/events/recent.jsonl` — lifecycle + price events from the last 90 days
 - `v1/events/active.json` — active price changes and recent lifecycle events
-- `v1/events/feed.atom` — Atom feed of recent events
+- `v1/events/feed.atom` — global Atom feed of recent events
+- `v1/events/providers/<provider>.atom` — per-provider Atom feeds
+- `v1/events/models/<encoded-id>.atom` — per-model Atom feeds
 
 Scan a repo for pinned model IDs and check them in CI:
 
 ```bash
 uv run modelwatch init --feed https://tartaruscode.github.io/ModelWatch/data/v1
 uv run modelwatch check --config modelwatch.toml
+uv run modelwatch check --config modelwatch.toml --format sarif
 uv run modelwatch diff --model anthropic/claude-sonnet-4.6
 ```
 
-`modelwatch check` exits `0` on pass (warnings allowed), `1` on policy failure, and `2` on config/feed errors. The reusable `action.yml` wraps the check for GitHub Actions.
+HTTP contract fetches support ETag / `Last-Modified` caching (`--cache-dir` / `MODELWATCH_CACHE_DIR`, `--offline`, `--no-cache`). `modelwatch check` exits `0` on pass (warnings allowed), `1` on policy failure, and `2` on config/feed errors. The reusable `action.yml` wraps the check for GitHub Actions, and the root `Dockerfile` runs `modelwatch` without a local Python install.
+
+See [docs/recipes.md](docs/recipes.md) for copy-paste CI, Slack webhook, and Atom feed subscription recipes.
 
 Feed base URL: `https://tartaruscode.github.io/ModelWatch/data/v1`.
 
@@ -100,8 +105,9 @@ uv run pytest
 
 The workflow:
 
-1. Fetches OpenRouter data and commits updates to `web/public/data/` and `data/snapshots/previous.json`
-2. Builds the Vite app and deploys `web/dist` to GitHub Pages
+1. Restores prior snapshot state from the rolling prerelease asset (`snapshot-latest` / `modelwatch-state.tar.gz`, bootstrapping from `main` on the first run)
+2. Fetches OpenRouter data, validates `meta.json` and the `v1/` feed schema, and overwrites the rolling `snapshot-latest` asset via `gh release upload --clobber` (no `data` branch; keeps `main` code-only)
+3. Builds the Vite app and deploys `web/dist` to GitHub Pages
 
 ## Project layout
 

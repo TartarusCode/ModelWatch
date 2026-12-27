@@ -203,39 +203,113 @@ def _atom_feed(
     events: list[LifecycleEventRecord],
     *,
     generated_at: datetime,
+    title: str = "ModelWatch events",
+    feed_id: str = "urn:modelwatch:events",
+    self_url: str | None = None,
+    link_url: str | None = None,
 ) -> str:
     updated = _iso_z(generated_at)
-    feed_url = f"{FEED_SITE_URL}/data/v1/events/feed.atom"
+    resolved_self = self_url or f"{FEED_SITE_URL}/data/v1/events/feed.atom"
+    resolved_link = link_url or f"{FEED_SITE_URL}/data/v1/events/recent.jsonl"
     lines = [
         '<?xml version="1.0" encoding="utf-8"?>',
         f'<feed xmlns="{ATOM_NAMESPACE}">',
-        "  <title>ModelWatch events</title>",
-        "  <id>urn:modelwatch:events</id>",
+        f"  <title>{escape(title)}</title>",
+        f"  <id>{escape(feed_id)}</id>",
         f"  <updated>{escape(updated)}</updated>",
-        f'  <link rel="self" href="{escape(feed_url)}"/>',
+        f'  <link rel="self" href="{escape(resolved_self)}"/>',
         "  <author><name>ModelWatch</name></author>",
     ]
     for event in events[:ATOM_ENTRY_LIMIT]:
-        title = f"{event.event}: {event.model_id}"
+        entry_title = f"{event.event}: {event.model_id}"
         if event.field:
-            title += f" ({event.field})"
+            entry_title += f" ({event.field})"
         event_json = dump_model_line(event)
         event_id = hashlib.sha256(event_json.encode("utf-8")).hexdigest()
-        body = event_json
         lines.extend(
             [
                 "  <entry>",
-                f"    <title>{escape(title)}</title>",
+                f"    <title>{escape(entry_title)}</title>",
                 f"    <id>urn:modelwatch:event:{event_id}</id>",
                 f"    <updated>{escape(_iso_z(event.detected_at))}</updated>",
-                "    <link href="
-                f'"{escape(FEED_SITE_URL)}/data/v1/events/recent.jsonl"/>',
-                f'    <content type="text">{escape(body)}</content>',
+                f'    <link href="{escape(resolved_link)}"/>',
+                f'    <content type="text">{escape(event_json)}</content>',
                 "  </entry>",
             ],
         )
     lines.append("</feed>")
     return "\n".join(lines) + "\n"
+
+
+def _provider_key(model_id: str) -> str | None:
+    if "/" not in model_id:
+        return None
+    prefix = model_id.split("/", 1)[0].strip()
+    return prefix or None
+
+
+def _write_scoped_atom_feeds(
+    events_dir: Path,
+    *,
+    generated_at: datetime,
+    model_ids: list[str],
+    recent_events: list[LifecycleEventRecord],
+    events_by_model: dict[str, list[LifecycleEventRecord]],
+) -> None:
+    providers_dir = events_dir / "providers"
+    models_dir = events_dir / "models"
+    providers_dir.mkdir(parents=True, exist_ok=True)
+    models_dir.mkdir(parents=True, exist_ok=True)
+
+    events_by_provider: dict[str, list[LifecycleEventRecord]] = defaultdict(list)
+    provider_keys: set[str] = set()
+    for model_id in model_ids:
+        key = _provider_key(model_id)
+        if key is not None:
+            provider_keys.add(key)
+    for event in recent_events:
+        key = _provider_key(event.model_id)
+        if key is not None:
+            provider_keys.add(key)
+            events_by_provider[key].append(event)
+
+    keep_providers: set[str] = set()
+    for provider in sorted(provider_keys):
+        filename = f"{encode_model_id(provider)}.atom"
+        keep_providers.add(filename)
+        (providers_dir / filename).write_text(
+            _atom_feed(
+                events_by_provider.get(provider, []),
+                generated_at=generated_at,
+                title=f"ModelWatch events: {provider}",
+                feed_id=f"urn:modelwatch:events:provider:{provider}",
+                self_url=f"{FEED_SITE_URL}/data/v1/events/providers/{filename}",
+            ),
+            encoding="utf-8",
+        )
+    for stale in providers_dir.glob("*.atom"):
+        if stale.name not in keep_providers:
+            stale.unlink()
+
+    keep_models: set[str] = set()
+    for model_id in sorted(model_ids):
+        encoded = encode_model_id(model_id)
+        filename = f"{encoded}.atom"
+        keep_models.add(filename)
+        (models_dir / filename).write_text(
+            _atom_feed(
+                events_by_model.get(model_id, []),
+                generated_at=generated_at,
+                title=f"ModelWatch events: {model_id}",
+                feed_id=f"urn:modelwatch:events:model:{model_id}",
+                self_url=f"{FEED_SITE_URL}/data/v1/events/models/{filename}",
+                link_url=f"{FEED_SITE_URL}/data/v1/contracts/{encoded}.json",
+            ),
+            encoding="utf-8",
+        )
+    for stale in models_dir.glob("*.atom"):
+        if stale.name not in keep_models:
+            stale.unlink()
 
 
 def write_v1_artifacts(
@@ -328,5 +402,12 @@ def write_v1_artifacts(
     (events_dir / "feed.atom").write_text(
         _atom_feed(recent_events, generated_at=generated_at),
         encoding="utf-8",
+    )
+    _write_scoped_atom_feeds(
+        events_dir,
+        generated_at=generated_at,
+        model_ids=[entry.model.id for entry in entries],
+        recent_events=recent_events,
+        events_by_model=events_by_model,
     )
     return v1_dir

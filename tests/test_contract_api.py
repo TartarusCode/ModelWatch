@@ -1,4 +1,5 @@
 import json
+import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -146,6 +147,37 @@ def test_write_v1_artifacts_emits_index_contracts_events_and_atom(
     assert '<feed xmlns="http://www.w3.org/2005/Atom">' in atom
     assert "endpoint_added" in atom
     assert "acme/demo" in atom
+    ET.fromstring(atom)
+
+    provider_atom = (v1_dir / "events" / "providers" / "acme.atom").read_text(
+        encoding="utf-8",
+    )
+    assert "ModelWatch events: acme" in provider_atom
+    assert "endpoint_added" in provider_atom
+    ET.fromstring(provider_atom)
+
+    model_atom = (
+        v1_dir / "events" / "models" / f"{encode_model_id('acme/demo')}.atom"
+    ).read_text(encoding="utf-8")
+    assert "ModelWatch events: acme/demo" in model_atom
+    assert "endpoint_added" in model_atom
+    ET.fromstring(model_atom)
+
+    # Stale scoped atom feeds are pruned on subsequent writes.
+    stale_provider = v1_dir / "events" / "providers" / "old.atom"
+    stale_model = v1_dir / "events" / "models" / "old__model.atom"
+    stale_provider.write_text("<feed/>", encoding="utf-8")
+    stale_model.write_text("<feed/>", encoding="utf-8")
+    write_v1_artifacts(
+        tmp_path,
+        generated_at=now,
+        enriched=[_enriched()],
+        active_changes=[active],
+        episodes=[active],
+        lifecycle_events_history=[lifecycle_event],
+    )
+    assert not stale_provider.exists()
+    assert not stale_model.exists()
 
 
 def test_build_feed_events_filters_old_events_and_sorts_newest_first() -> None:

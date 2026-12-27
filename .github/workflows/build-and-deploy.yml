@@ -89,29 +89,52 @@ jobs:
       - name: Sync Python dependencies
         run: uv sync --frozen --no-dev
 
+      - name: Restore snapshot state from rolling release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view snapshot-latest >/dev/null 2>&1; then
+            TMP_DIR="$(mktemp -d)"
+            trap 'rm -rf "$TMP_DIR"' EXIT
+            echo "Restoring snapshot state from release snapshot-latest"
+            gh release download snapshot-latest -p modelwatch-state.tar.gz -D "$TMP_DIR" --clobber
+            rm -rf web/public/data
+            tar -xzf "$TMP_DIR/modelwatch-state.tar.gz"
+          else
+            echo "No snapshot-latest release yet; bootstrapping from checkout"
+          fi
+
       - name: Build data
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: uv run python -m modelwatch.build
 
-      - name: Assert benchmark fetch health
+      - name: Assert build and v1 feed health
         run: uv run python -m modelwatch.check_build_health
 
-      - name: Commit and push data updates
+      - name: Publish snapshots to rolling release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add \
-            web/public/data/ \
+          set -euo pipefail
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          ARCHIVE="$TMP_DIR/modelwatch-state.tar.gz"
+          tar -czf "$ARCHIVE" \
+            web/public/data \
             data/snapshots/previous.json \
             data/snapshots/price-change-state.json \
             data/snapshots/lifecycle-state.json
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: refresh OpenRouter snapshot"
-            # Rebase onto anything pushed while the build ran; a plain push
-            # is rejected as non-fast-forward.
-            git pull --rebase
-            git push
+          if ! gh release view snapshot-latest >/dev/null 2>&1; then
+            gh release create snapshot-latest \
+              --target "${{ github.sha }}" \
+              --title "ModelWatch snapshot state (rolling)" \
+              --notes "Automated rolling snapshot archive used between build-and-deploy runs. Updated in place; not a versioned software release." \
+              --prerelease \
+              "$ARCHIVE"
+          else
+            gh release upload snapshot-latest "$ARCHIVE" --clobber
           fi
 
       - name: Setup Node
