@@ -116,6 +116,15 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: uv run python -m modelwatch.build
 
+      - name: Fetch direct provider catalogs (Tier 1)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        continue-on-error: true
+        run: uv run python -m modelwatch.providers.runner
+
       - name: Assert build and v1 feed health
         run: uv run python -m modelwatch.check_build_health
 
@@ -124,6 +133,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          mkdir -p data/snapshots/providers
           TMP_DIR="$(mktemp -d)"
           trap 'rm -rf "$TMP_DIR"' EXIT
           ARCHIVE="$TMP_DIR/modelwatch-state.tar.gz"
@@ -131,7 +141,8 @@ jobs:
             web/public/data \
             data/snapshots/previous.json \
             data/snapshots/price-change-state.json \
-            data/snapshots/lifecycle-state.json
+            data/snapshots/lifecycle-state.json \
+            data/snapshots/providers
           if ! gh release view snapshot-latest >/dev/null 2>&1; then
             gh release create snapshot-latest \
               --target "${{ github.sha }}" \
