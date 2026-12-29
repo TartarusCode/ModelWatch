@@ -116,7 +116,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: uv run python -m modelwatch.build
 
-      - name: Fetch direct provider catalogs (Tier 1)
+      - name: Fetch direct provider catalogs (Tier 1 + Tier 2)
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

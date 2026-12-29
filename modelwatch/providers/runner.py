@@ -13,7 +13,9 @@ import httpx
 
 from modelwatch.json_output import write_model_json
 from modelwatch.providers.anthropic import AnthropicAdapter
+from modelwatch.providers.azure import AzureAdapter
 from modelwatch.providers.base import ProviderAdapter, ProviderFetchResult
+from modelwatch.providers.bedrock import BedrockAdapter
 from modelwatch.providers.google import GoogleAdapter
 from modelwatch.providers.openai import OpenAIAdapter
 from modelwatch.providers.schemas import (
@@ -36,6 +38,7 @@ from modelwatch.providers.staging import (
     save_provider_state,
     save_staging_queue,
 )
+from modelwatch.providers.vertex import VertexAdapter
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_STATE_DIR = ROOT / "data" / "snapshots" / "providers"
@@ -46,6 +49,17 @@ TIER1_ADAPTERS: dict[ProviderName, ProviderAdapter] = {
     "openai": OpenAIAdapter(),
     "anthropic": AnthropicAdapter(),
     "google": GoogleAdapter(),
+}
+
+TIER2_ADAPTERS: dict[ProviderName, ProviderAdapter] = {
+    "bedrock": BedrockAdapter(),
+    "vertex": VertexAdapter(),
+    "azure": AzureAdapter(),
+}
+
+ALL_ADAPTERS: dict[ProviderName, ProviderAdapter] = {
+    **TIER1_ADAPTERS,
+    **TIER2_ADAPTERS,
 }
 
 
@@ -59,22 +73,24 @@ class ProviderRunOutcome:
     staged: bool
 
 
+def _doc_checksum_signature(docs: list[tuple[str, str]]) -> str | None:
+    if not docs:
+        return None
+    parts = [f"{url}={checksum}" for url, checksum in sorted(docs)]
+    return ";".join(parts)
+
+
 def _expected_schema_checksum(
     previous: ProviderSnapshotState | None,
     current: ProviderFetchResult,
 ) -> str | None:
     if previous is None or not previous.docs:
         return None
-    parts: list[str] = []
     curr_urls = {doc.url for doc in current.docs}
-    for doc in previous.docs:
-        if doc.url not in curr_urls:
-            continue
-        if "deprecation" in doc.url:
-            parts.append(f"dep={doc.schema_checksum}")
-        elif "pricing" in doc.url:
-            parts.append(f"price={doc.schema_checksum}")
-    return ";".join(sorted(parts)) if parts else None
+    matched = [
+        (doc.url, doc.schema_checksum) for doc in previous.docs if doc.url in curr_urls
+    ]
+    return _doc_checksum_signature(matched)
 
 
 def _actual_schema_checksum(
@@ -84,15 +100,10 @@ def _actual_schema_checksum(
     if previous is None or not previous.docs:
         return current.schema_checksum or None
     prev_urls = {doc.url for doc in previous.docs}
-    parts: list[str] = []
-    for doc in current.docs:
-        if doc.url not in prev_urls:
-            continue
-        if "deprecation" in doc.url:
-            parts.append(f"dep={doc.schema_checksum}")
-        elif "pricing" in doc.url:
-            parts.append(f"price={doc.schema_checksum}")
-    return ";".join(sorted(parts)) if parts else None
+    matched = [
+        (doc.url, doc.schema_checksum) for doc in current.docs if doc.url in prev_urls
+    ]
+    return _doc_checksum_signature(matched)
 
 
 def _combined_docs_hash(fetch: ProviderFetchResult) -> str | None:
@@ -277,12 +288,18 @@ async def run_providers(
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m modelwatch.providers.runner",
-        description="Fetch Tier 1 direct provider catalogs and stage risky diffs.",
+        description="Fetch direct provider catalogs and stage risky diffs.",
+    )
+    parser.add_argument(
+        "--tier",
+        choices=("1", "2", "all"),
+        default="all",
+        help="Provider tier to run when --providers is omitted (default: all).",
     )
     parser.add_argument(
         "--providers",
-        default=",".join(sorted(TIER1_ADAPTERS)),
-        help="Comma-separated provider names (default: all Tier 1 adapters).",
+        default=None,
+        help="Comma-separated provider names (overrides --tier).",
     )
     parser.add_argument("--state-dir", default=str(DEFAULT_STATE_DIR))
     parser.add_argument("--out-dir", default=str(DEFAULT_OUTPUT_DIR))
@@ -292,12 +309,21 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
-    names = [part.strip().lower() for part in args.providers.split(",") if part.strip()]
-    unknown = [name for name in names if name not in TIER1_ADAPTERS]
+    if args.providers is not None:
+        names = [
+            part.strip().lower() for part in args.providers.split(",") if part.strip()
+        ]
+    elif args.tier == "1":
+        names = sorted(TIER1_ADAPTERS)
+    elif args.tier == "2":
+        names = sorted(TIER2_ADAPTERS)
+    else:
+        names = sorted(ALL_ADAPTERS)
+    unknown = [name for name in names if name not in ALL_ADAPTERS]
     if unknown:
         print(f"error: unknown provider(s): {', '.join(unknown)}")
         return 2
-    selected = [TIER1_ADAPTERS[name] for name in names]
+    selected = [ALL_ADAPTERS[name] for name in names]
     outcomes = asyncio.run(
         run_providers(
             selected,

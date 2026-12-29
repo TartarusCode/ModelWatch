@@ -32,7 +32,8 @@ from modelwatch.providers.schemas import (
 
 DEFAULT_MAX_DROP_RATIO = 0.80
 DEFAULT_MIN_PRICE_PER_M = Decimal("0")
-DEFAULT_MAX_PRICE_PER_M = Decimal("500")
+# Frontier reasoning models (e.g. Azure o1-pro output at $600/M) exceed $500/M.
+DEFAULT_MAX_PRICE_PER_M = Decimal("1000")
 MAX_STAGING_CANDIDATES = 1000
 
 _TRACKED_PRICE_FIELDS = (
