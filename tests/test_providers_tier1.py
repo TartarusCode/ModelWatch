@@ -1,5 +1,8 @@
 # ruff: noqa: E501
+import asyncio
 from datetime import UTC, datetime
+
+import httpx
 
 from modelwatch.providers.anthropic import (
     anthropic_display_name_to_slug,
@@ -11,8 +14,14 @@ from modelwatch.providers.anthropic import (
 )
 from modelwatch.providers.base import parse_date_string, parse_usd_per_million
 from modelwatch.providers.google import (
+    CLOUD_BILLING_GEMINI_SKUS_URL,
+    GOOGLE_DEPRECATIONS_URL,
+    GOOGLE_MODELS_API_URL,
+    GOOGLE_PRICING_URL,
+    GoogleAdapter,
     google_family_key,
     merge_google_records,
+    parse_gemini_billing_skus,
     parse_google_deprecations_md,
     parse_google_models_api,
     parse_google_pricing_md,
@@ -348,3 +357,178 @@ def test_openrouter_snapshot_to_canonical_handles_router_variable_pricing() -> N
     assert record.capabilities.vision is True
     assert record.lifecycle_status == "sunset_scheduled"
     assert record.sunset_date == "2027-03-01"
+
+
+def test_google_cloud_billing_api_skips_docs_pricing(monkeypatch: object) -> None:
+    skus: list[dict[str, object]] = [
+        {
+            "description": "Generate content input token count gemini 4 argon text",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 4000}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "Generate content input token count gemini 4 argon text priority",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 7200}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "Generate content input token count gemini 4 argon text batch",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 2000}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "Generate content input token count gemini 4 argon text batch caching",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 100}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "Generate content cached input token count gemini 4 argon text",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 200}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "BatchGenerate_content text output token count for gemini 3 pro long",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 9000}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "BatchGenerate_content_output_token_count_gemini_3_pro_short_text",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 6000}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "Generate_content text input token count for gemini 3 pro short",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 2000}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "GenerateContent input token count for Gemini 1.5 Pro when input is up to 128k tokens",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 1250}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "GenerateContent input token count for Gemini 1.5 Pro when input is longer than 128k tokens",
+            "category": {"usageType": "OnDemand"},
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 2500}}],
+                    }
+                }
+            ],
+        },
+    ]
+    parsed = parse_gemini_billing_skus(skus)
+    assert parsed["gemini-4-argon"].prompt == "4.000000"
+    assert parsed["gemini-4-argon"].batch_prompt == "2.000000"
+    assert parsed["gemini-4-argon"].cache_read == "0.200000"
+    assert parsed["gemini-3-pro"].prompt == "2.000000"
+    assert parsed["gemini-3-pro"].batch_completion == "6.000000"
+    assert parsed["gemini-1.5-pro"].prompt == "1.250000"
+    assert parsed["gemini-1.5-pro"].long_context_tiers[0].min_prompt_tokens == 128_000
+    assert parsed["gemini-1.5-pro"].long_context_tiers[0].prompt == "2.500000"
+
+    monkeypatch.setenv("GCP_BILLING_API_KEY", "gcp-key")  # type: ignore[attr-defined]
+    seen_urls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        seen_urls.append(url)
+        if url.startswith(GOOGLE_MODELS_API_URL):
+            return httpx.Response(
+                200,
+                json={
+                    "models": [
+                        {
+                            "name": "models/gemini-3-pro-preview",
+                            "displayName": "Gemini 3 Pro Preview",
+                        }
+                    ]
+                },
+            )
+        if url.startswith(CLOUD_BILLING_GEMINI_SKUS_URL):
+            assert request.headers.get("x-goog-api-key") == "gcp-key"
+            return httpx.Response(200, json={"skus": skus})
+        if url == GOOGLE_DEPRECATIONS_URL:
+            return httpx.Response(200, text="# Deprecations\n")
+        if url == GOOGLE_PRICING_URL:
+            raise AssertionError(
+                "pricing.md should be skipped when Billing API succeeds"
+            )
+        return httpx.Response(404)
+
+    async def _run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            result = await GoogleAdapter().fetch(client, api_key="gem-key", now=NOW)
+            assert result.errors == []
+            by_id = {r.model_id: r for r in result.records}
+            assert by_id["gemini-3-pro-preview"].pricing.prompt == "2.000000"
+            assert by_id["gemini-3-pro-preview"].pricing.batch_completion == "6.000000"
+            assert by_id["gemini-4-argon"].source_kind == "public_api"
+
+    asyncio.run(_run())
+    assert GOOGLE_PRICING_URL not in seen_urls

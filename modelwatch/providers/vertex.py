@@ -366,7 +366,7 @@ def _scale_billing_rate_to_1m(price: Decimal, usage_desc: str) -> str | None:
     return None
 
 
-def _extract_sku_rate_1m(sku: dict[str, object]) -> str | None:
+def extract_sku_rate_1m(sku: dict[str, object]) -> str | None:
     pricing_info = sku.get("pricingInfo")
     if not isinstance(pricing_info, list) or not pricing_info:
         return None
@@ -391,6 +391,9 @@ def _extract_sku_rate_1m(sku: dict[str, object]) -> str | None:
         return None
     usage_desc = str(expr.get("usageUnitDescription") or expr.get("usageUnit") or "")
     return _scale_billing_rate_to_1m(unit_price, usage_desc)
+
+
+_extract_sku_rate_1m = extract_sku_rate_1m
 
 
 def _set_vertex_slot(
