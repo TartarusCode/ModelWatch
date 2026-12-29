@@ -79,7 +79,15 @@ def test_openai_parsers_and_merge() -> None:
 | --- | --- | --- | --- |
 | gpt-4.1 | $1.00 | $4.00 | $0.25 |
 """
-    api_ids = parse_openai_models_api({"data": [{"id": "gpt-5.4"}, {"id": "gpt-4.1"}]})
+    api_models = parse_openai_models_api(
+        {
+            "data": [
+                {"id": "gpt-5.4", "shutdown_date": "2027-04-01"},
+                {"id": "gpt-4.1"},
+                {"id": "gpt-old", "shutdown_date": "2026-11-01"},
+            ]
+        }
+    )
     deps, dep_checksum = parse_openai_deprecations_md(dep_md)
     pricing, price_checksum = parse_openai_pricing_md(price_md)
     assert dep_checksum and price_checksum
@@ -91,7 +99,7 @@ def test_openai_parsers_and_merge() -> None:
     records = {
         r.model_id: r
         for r in merge_openai_records(
-            api_model_ids=api_ids,
+            api_models=api_models,
             deprecations=deps,
             pricing=pricing,
             fetched_at=NOW,
@@ -105,6 +113,10 @@ def test_openai_parsers_and_merge() -> None:
     assert records["gpt-5.4"].pricing.long_context_tiers[0].min_prompt_tokens == 272_000
     assert records["gpt-5.4"].pricing.long_context_tiers[0].completion == "22.500000"
     assert records["gpt-5.4"].source_kind == "public_api"
+    assert records["gpt-5.4"].lifecycle_status == "sunset_scheduled"
+    assert records["gpt-5.4"].sunset_date == "2027-04-01"
+    assert records["gpt-old"].lifecycle_status == "delisted"
+    assert records["gpt-old"].sunset_date == "2026-11-01"
 
 
 def test_anthropic_parsers_and_merge() -> None:
@@ -152,7 +164,25 @@ def test_anthropic_parsers_and_merge() -> None:
     api_models = parse_anthropic_models_api(
         {
             "data": [
-                {"id": "claude-opus-4-5-20251101", "display_name": "Claude Opus 4.5"},
+                {
+                    "id": "claude-opus-4-5-20251101",
+                    "display_name": "Claude Opus 4.5",
+                    "lifecycle": "deprecated",
+                    "deprecated_at": "2026-11-23T00:00:00Z",
+                    "retires_at": "2027-01-22T00:00:00Z",
+                    "max_input_tokens": 200_000,
+                    "max_tokens": 64_000,
+                    "capabilities": {
+                        "structured_outputs": {"supported": True},
+                        "image_input": {"supported": True},
+                        "thinking": {"supported": True},
+                    },
+                },
+                {
+                    "id": "claude-3-haiku-20240307",
+                    "display_name": "Claude 3 Haiku",
+                    "lifecycle": "retired",
+                },
             ],
         },
     )
@@ -171,12 +201,18 @@ def test_anthropic_parsers_and_merge() -> None:
     }
     opus = records["claude-opus-4-5-20251101"]
     assert opus.lifecycle_status == "sunset_scheduled"
+    assert opus.deprecation_date == "2026-11-23"
     assert opus.sunset_date == "2027-01-22"
     assert opus.replacement_model_id == "claude-opus-5-6"
     assert opus.pricing.prompt == "5.000000"
     assert opus.pricing.cache_write_1h == "10.000000"
     assert opus.pricing.batch_prompt == "2.500000"
     assert opus.display_name == "Claude Opus 4.5"
+    assert opus.capabilities.context_length == 200_000
+    assert opus.capabilities.max_output_tokens == 64_000
+    assert opus.capabilities.structured_outputs is True
+    assert opus.capabilities.vision is True
+    assert opus.capabilities.reasoning is True
 
     haiku = records["claude-haiku-5-5"]
     assert haiku.pricing.prompt == "0.100000"
@@ -248,6 +284,7 @@ Priority
                     "displayName": "Gemini 3.1 Pro Preview",
                     "inputTokenLimit": 1_048_576,
                     "outputTokenLimit": 65_536,
+                    "thinking": True,
                 },
             ],
         },
@@ -277,6 +314,7 @@ Priority
     assert pro.pricing.long_context_tiers[0].prompt == "4.000000"
     assert pro.capabilities.context_length == 1_048_576
     assert pro.capabilities.max_output_tokens == 65_536
+    assert pro.capabilities.reasoning is True
 
     assert records["gemini-4-argon"].lifecycle_status == "delisted"
     assert records["gemini-future"].lifecycle_status == "sunset_scheduled"

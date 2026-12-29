@@ -10,6 +10,7 @@ from decimal import Decimal, InvalidOperation
 
 import httpx
 
+from modelwatch.providers.aws_sigv4 import sign_aws_request
 from modelwatch.providers.base import (
     USER_AGENT,
     ProviderFetchResult,
@@ -20,6 +21,7 @@ from modelwatch.providers.schemas import (
     CanonicalLongContextTier,
     CanonicalModelRecord,
     CanonicalPricing,
+    LifecycleStatus,
     ProviderName,
 )
 
@@ -263,15 +265,88 @@ def parse_bedrock_region_offer(
     return target
 
 
+@dataclass
+class BedrockLifecycleInfo:
+    region: str
+    model_id: str
+    display_name: str
+    lifecycle_status: LifecycleStatus
+    provider_label: str | None = None
+    canonical_model_id: str | None = None
+
+
+def parse_bedrock_foundation_models(
+    payload: dict[str, object],
+    *,
+    region: str,
+) -> list[BedrockLifecycleInfo]:
+    """Parse AWS Bedrock ``GET /foundation-models`` ``modelSummaries`` payload."""
+    summaries = payload.get("modelSummaries")
+    if not isinstance(summaries, list):
+        return []
+    out: list[BedrockLifecycleInfo] = []
+    for item in summaries:
+        if not isinstance(item, dict):
+            continue
+        model_id = item.get("modelId")
+        if not isinstance(model_id, str) or not model_id.strip():
+            continue
+        model_name = item.get("modelName")
+        provider_name = item.get("providerName")
+        display = (
+            model_name.strip()
+            if isinstance(model_name, str) and model_name.strip()
+            else model_id.strip()
+        )
+        provider_str = (
+            provider_name.strip()
+            if isinstance(provider_name, str) and provider_name.strip()
+            else None
+        )
+        lifecycle_obj = item.get("modelLifecycle")
+        raw_status = (
+            lifecycle_obj.get("status") if isinstance(lifecycle_obj, dict) else None
+        )
+        status: LifecycleStatus = "active"
+        if isinstance(raw_status, str):
+            norm = raw_status.strip().upper()
+            if norm == "LEGACY":
+                status = "deprecated"
+            elif norm in {"EOL", "END_OF_LIFE", "DEPRECATED", "RETIRED"}:
+                status = "delisted"
+        out.append(
+            BedrockLifecycleInfo(
+                region=region,
+                model_id=model_id.strip(),
+                display_name=display,
+                lifecycle_status=status,
+                provider_label=provider_str,
+                canonical_model_id=bedrock_model_id(provider_str, display),
+            ),
+        )
+    return out
+
+
 def entries_to_bedrock_records(
     entries: dict[tuple[str, str], _BedrockEntry],
     *,
     fetched_at: datetime,
+    lifecycles: list[BedrockLifecycleInfo] | None = None,
 ) -> list[CanonicalModelRecord]:
+    lifecycle_by_key: dict[tuple[str, str], BedrockLifecycleInfo] = {}
+    for lc in lifecycles or ():
+        lifecycle_by_key[(lc.region, lc.model_id.lower())] = lc
+        if lc.canonical_model_id:
+            lifecycle_by_key.setdefault((lc.region, lc.canonical_model_id), lc)
+
     records: list[CanonicalModelRecord] = []
+    matched_lc_keys: set[tuple[str, str]] = set()
     for key in sorted(entries):
         entry = entries[key]
         slots = entry.slots
+        lifecycle = lifecycle_by_key.get(key)
+        if lifecycle is not None:
+            matched_lc_keys.add((lifecycle.region, lifecycle.model_id.lower()))
         long_tiers: list[CanonicalLongContextTier] = []
         if "long_prompt" in slots or "long_completion" in slots:
             long_tiers.append(
@@ -320,13 +395,41 @@ def entries_to_bedrock_records(
                     long_context_tiers=long_tiers,
                 ),
                 capabilities=CanonicalCapabilities(),
-                lifecycle_status="active",
+                lifecycle_status=(
+                    lifecycle.lifecycle_status if lifecycle is not None else "active"
+                ),
                 source_url=source_url,
                 source_kind="public_api",
                 fetched_at=fetched_at,
             ),
         )
-    return records
+
+    existing_keys = set(entries)
+    for lc in lifecycles or ():
+        lc_id_key = (lc.region, lc.model_id.lower())
+        if lc_id_key in matched_lc_keys or lc_id_key in existing_keys:
+            continue
+        if (
+            lc.canonical_model_id
+            and (lc.region, lc.canonical_model_id) in existing_keys
+        ):
+            continue
+        records.append(
+            CanonicalModelRecord(
+                provider="bedrock",
+                model_id=lc.model_id,
+                family_key=bedrock_family_key(lc.model_id),
+                display_name=lc.display_name,
+                region=lc.region,
+                pricing=CanonicalPricing(),
+                capabilities=CanonicalCapabilities(),
+                lifecycle_status=lc.lifecycle_status,
+                source_url=f"https://bedrock.{lc.region}.amazonaws.com/foundation-models",
+                source_kind="public_api",
+                fetched_at=fetched_at,
+            ),
+        )
+    return sorted(records, key=lambda r: r.canonical_key())
 
 
 class BedrockAdapter:
@@ -351,7 +454,46 @@ class BedrockAdapter:
         )
         headers = {"User-Agent": USER_AGENT}
         errors: list[str] = []
+        skipped: list[str] = []
         entries: dict[tuple[str, str], _BedrockEntry] = {}
+        lifecycles: list[BedrockLifecycleInfo] = []
+
+        aws_access_key = os.environ.get("AWS_ACCESS_KEY_ID", "").strip()
+        aws_secret_key = os.environ.get("AWS_SECRET_ACCESS_KEY", "").strip()
+        aws_session_token = os.environ.get("AWS_SESSION_TOKEN", "").strip() or None
+        if aws_access_key and aws_secret_key:
+            for region in regions:
+                fm_url = f"https://bedrock.{region}.amazonaws.com/foundation-models"
+                try:
+                    sig_headers = sign_aws_request(
+                        method="GET",
+                        url=fm_url,
+                        region=region,
+                        service="bedrock",
+                        access_key=aws_access_key,
+                        secret_key=aws_secret_key,
+                        session_token=aws_session_token,
+                        now=fetched_at,
+                    )
+                    fm_resp = await client.get(
+                        fm_url,
+                        headers={**headers, **sig_headers},
+                    )
+                    fm_resp.raise_for_status()
+                    fm_payload = fm_resp.json()
+                    if isinstance(fm_payload, dict):
+                        lifecycles.extend(
+                            parse_bedrock_foundation_models(
+                                fm_payload,
+                                region=region,
+                            )
+                        )
+                except Exception as exc:
+                    errors.append(f"bedrock_list_foundation_models_{region}: {exc}")
+        else:
+            skipped.append(
+                "bedrock_lifecycle: AWS credentials not set (set OIDC role or AWS keys)"
+            )
 
         for offer in BEDROCK_OFFERS:
             idx_url = (
@@ -395,12 +537,17 @@ class BedrockAdapter:
                 except Exception as exc:
                     errors.append(f"bedrock_{offer}_{region}: {exc}")
 
-        records = entries_to_bedrock_records(entries, fetched_at=fetched_at)
+        records = entries_to_bedrock_records(
+            entries,
+            fetched_at=fetched_at,
+            lifecycles=lifecycles,
+        )
         return ProviderFetchResult(
             provider="bedrock",
             parser_version=self.parser_version,
             fetched_at=fetched_at,
             records=records,
             errors=errors,
+            skipped_sources=skipped,
             source_kinds=["public_api"] if records else [],
         )

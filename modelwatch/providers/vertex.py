@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from decimal import Decimal
 
 import httpx
 
@@ -12,6 +14,7 @@ from modelwatch.providers.base import (
     USER_AGENT,
     ProviderFetchResult,
     content_sha256,
+    format_decimal_6,
     normalize_table_header,
     parse_date_string,
     parse_html_tables,
@@ -33,7 +36,26 @@ VERTEX_VERSIONS_URL = (
     "https://docs.cloud.google.com/gemini/platform/models/model-versions"
 )
 VERTEX_PRICING_URL = "https://cloud.google.com/model-garden/pricing"
+CLOUD_BILLING_SERVICES_URL = "https://cloudbilling.googleapis.com/v1/services"
+VERTEX_BILLING_SERVICE_NAME = "services/C7E2-9256-1C43"
 VERTEX_PARSER_VERSION = "vertex-html-v1"
+_CLOUD_BILLING_MAX_PAGES = 10
+_GCP_GEMINI_DESC_RE = re.compile(
+    r"^(?P<model>Gemini\s+.+?)"
+    r"(?:\s+(?P<scope>Global|Regional))?"
+    r"\s+(?P<modality>Text|Image|Video|Audio)"
+    r"\s+(?P<kind>Input\s+Caching|Input|Output)"
+    r"(?:\s+(?P<qualifier>Priority|Flex|Batch|Off-Peak|Long\s+Context))?"
+    r"(?:\s*-\s*(?P<suffix>.+))?$",
+    re.IGNORECASE,
+)
+_GCP_CLAUDE_DESC_RE = re.compile(
+    r"^(?P<model>Claude\s+[^—]+?)\s*—\s*(?P<metric>[^—]+?)"
+    r"\s*—\s*(?P<scope>global|us|eu|regional)\b"
+    r"(?:\s*—\s*(?P<tail>.+))?$",
+    re.IGNORECASE,
+)
+_GCP_CTX_RANGE_RE = re.compile(r"from\s+([\d,]+)\s+to\s+([\d,]+)", re.IGNORECASE)
 
 _TAB_LABEL_RE = re.compile(
     r'role="tab"[^>]*\bid="([^"]+)"[^>]*track-metadata-eventdetail="([^"]+)"',
@@ -296,11 +318,271 @@ def parse_vertex_pricing_html(
     return pricing_by_key, checksum
 
 
+def find_vertex_billing_service_name(payload: dict[str, object]) -> str | None:
+    """Return the Cloud Billing ``services/<id>`` resource name for Vertex AI."""
+    services = payload.get("services")
+    if not isinstance(services, list):
+        return None
+    for service in services:
+        if not isinstance(service, dict):
+            continue
+        display_name = service.get("displayName")
+        name = service.get("name")
+        if (
+            isinstance(display_name, str)
+            and isinstance(name, str)
+            and display_name.strip().lower() == "vertex ai"
+        ):
+            return name
+    return None
+
+
+def _money_to_decimal(money: object) -> Decimal | None:
+    if not isinstance(money, dict):
+        return None
+    units_raw = money.get("units", "0")
+    nanos_raw = money.get("nanos", 0)
+    try:
+        units = Decimal(str(units_raw))
+        nanos = Decimal(str(nanos_raw)) / Decimal("1000000000")
+    except Exception:
+        return None
+    total = units + nanos
+    if not total.is_finite() or total <= 0:
+        return None
+    return total
+
+
+def _scale_billing_rate_to_1m(price: Decimal, usage_desc: str) -> str | None:
+    low = usage_desc.lower()
+    if "hour" in low or "second" in low or "minute" in low or "byte" in low:
+        return None
+    if "million" in low or "1m" in low or "1000000" in low.replace(",", ""):
+        return format_decimal_6(price)
+    if "thousand" in low or "1k" in low or "1000" in low.replace(",", ""):
+        return format_decimal_6(price * Decimal("1000"))
+    if "count" in low or "token" in low:
+        return format_decimal_6(price * Decimal("1000000"))
+    return None
+
+
+def _extract_sku_rate_1m(sku: dict[str, object]) -> str | None:
+    pricing_info = sku.get("pricingInfo")
+    if not isinstance(pricing_info, list) or not pricing_info:
+        return None
+    first_info = pricing_info[0]
+    if not isinstance(first_info, dict):
+        return None
+    expr = first_info.get("pricingExpression")
+    if not isinstance(expr, dict):
+        return None
+    tiered = expr.get("tieredRates")
+    if not isinstance(tiered, list) or not tiered:
+        return None
+    # Use the first positive tier rate (tieredRates[0] can be $0 free tier).
+    unit_price: Decimal | None = None
+    for rate_entry in tiered:
+        if isinstance(rate_entry, dict):
+            candidate = _money_to_decimal(rate_entry.get("unitPrice"))
+            if candidate is not None:
+                unit_price = candidate
+                break
+    if unit_price is None:
+        return None
+    usage_desc = str(expr.get("usageUnitDescription") or expr.get("usageUnit") or "")
+    return _scale_billing_rate_to_1m(unit_price, usage_desc)
+
+
+def _set_vertex_slot(
+    info: VertexPricingInfo,
+    *,
+    slot: str,
+    rate: str,
+    long_threshold: int | None = None,
+) -> None:
+    if long_threshold is not None and slot in {"prompt", "completion"}:
+        for idx, tier in enumerate(info.long_context_tiers):
+            if tier.min_prompt_tokens == long_threshold:
+                if slot == "prompt" and tier.prompt is None:
+                    info.long_context_tiers[idx] = tier.model_copy(
+                        update={"prompt": rate}
+                    )
+                elif slot == "completion" and tier.completion is None:
+                    info.long_context_tiers[idx] = tier.model_copy(
+                        update={"completion": rate}
+                    )
+                return
+        info.long_context_tiers.append(
+            CanonicalLongContextTier(
+                min_prompt_tokens=long_threshold,
+                prompt=rate if slot == "prompt" else None,
+                completion=rate if slot == "completion" else None,
+            )
+        )
+        return
+    if slot == "cache_read" and info.cache_read is None:
+        info.cache_read = rate
+    elif slot == "cache_write" and info.cache_write is None:
+        info.cache_write = rate
+    elif slot == "prompt" and info.prompt is None:
+        info.prompt = rate
+    elif slot == "completion" and info.completion is None:
+        info.completion = rate
+    elif slot == "batch_prompt" and info.batch_prompt is None:
+        info.batch_prompt = rate
+    elif slot == "batch_completion" and info.batch_completion is None:
+        info.batch_completion = rate
+
+
+def parse_vertex_billing_skus(
+    skus: list[dict[str, object]],
+    *,
+    target: dict[tuple[str, str], VertexPricingInfo] | None = None,
+) -> dict[tuple[str, str], VertexPricingInfo]:
+    """Parse Cloud Billing Catalog ``Sku`` records into ``VertexPricingInfo``."""
+    pricing_by_key = target if target is not None else {}
+    for sku in skus:
+        category = sku.get("category")
+        if not isinstance(category, dict):
+            continue
+        usage_type = str(category.get("usageType", "")).lower()
+        if usage_type and usage_type not in {"ondemand", "on_demand"}:
+            continue
+        raw_desc = sku.get("description")
+        if not isinstance(raw_desc, str) or not raw_desc.strip():
+            continue
+        desc = raw_desc.strip()
+        desc_low = desc.lower()
+        if any(
+            skip in desc_low
+            for skip in (
+                "priority",
+                "provisioned",
+                "training",
+                "cache storage",
+                "flex",
+                "off-peak",
+                "tuned",
+                "codemender",
+                "(fast)",
+                "grounding",
+                "search",
+            )
+        ):
+            continue
+
+        # 1) Claude em-dash SKU format on Vertex AI.
+        claude_match = _GCP_CLAUDE_DESC_RE.match(desc)
+        if claude_match is not None:
+            rate = _extract_sku_rate_1m(sku)
+            if rate is None:
+                continue
+            model_name = claude_match.group("model").strip()
+            # Normalize "Claude Opus 5 5" -> "claude-opus-5-5".
+            model_slug = vertex_model_slug(model_name)
+            metric_low = claude_match.group("metric").strip().lower()
+            scope = _normalize_region(claude_match.group("scope"))
+            tail = (claude_match.group("tail") or "").strip()
+            long_threshold: int | None = None
+            range_match = _GCP_CTX_RANGE_RE.search(tail)
+            if range_match is not None:
+                low_bound = int(range_match.group(1).replace(",", ""))
+                if low_bound > 0:
+                    long_threshold = low_bound - 1
+            if "ttl 3600" in metric_low:
+                continue
+            is_batch = "batch" in metric_low
+            if "cache read" in metric_low:
+                if is_batch:
+                    continue
+                slot = "cache_read"
+            elif "cache write" in metric_low:
+                if is_batch:
+                    continue
+                slot = "cache_write"
+            elif "input" in metric_low:
+                slot = "batch_prompt" if is_batch else "prompt"
+            elif "output" in metric_low:
+                slot = "batch_completion" if is_batch else "completion"
+            else:
+                continue
+            key = (scope, model_slug)
+            info = pricing_by_key.get(key)
+            if info is None:
+                info = VertexPricingInfo(
+                    model_id=model_slug,
+                    display_name=model_name,
+                    region=scope,
+                )
+                pricing_by_key[key] = info
+            _set_vertex_slot(
+                info,
+                slot=slot,
+                rate=rate,
+                long_threshold=long_threshold,
+            )
+            continue
+
+        # 2) Gemini SKU format on Vertex AI.
+        gem_match = _GCP_GEMINI_DESC_RE.match(desc)
+        if gem_match is None:
+            continue
+        modality = gem_match.group("modality").lower()
+        if modality != "text":
+            continue
+        suffix = (gem_match.group("suffix") or "").strip()
+        qualifier = (gem_match.group("qualifier") or "").strip().lower()
+        rate = _extract_sku_rate_1m(sku)
+        if rate is None:
+            continue
+        model_name = gem_match.group("model").strip()
+        model_slug = vertex_model_slug(model_name)
+        if not model_slug:
+            continue
+        scope_raw = (gem_match.group("scope") or "global").strip().lower()
+        region = (
+            "non-global" if scope_raw == "regional" else _normalize_region(scope_raw)
+        )
+        kind_low = " ".join(gem_match.group("kind").strip().lower().split())
+        is_batch = qualifier == "batch" or "batch" in suffix.lower()
+        gem_long_threshold: int | None = None
+        if qualifier == "long context" or "long" in suffix.lower():
+            gem_long_threshold = 200_000
+        if "caching" in kind_low:
+            if is_batch:
+                continue
+            slot = "cache_read"
+        elif kind_low == "input":
+            slot = "batch_prompt" if is_batch else "prompt"
+        elif kind_low == "output":
+            slot = "batch_completion" if is_batch else "completion"
+        else:
+            continue
+        key = (region, model_slug)
+        info = pricing_by_key.get(key)
+        if info is None:
+            info = VertexPricingInfo(
+                model_id=model_slug,
+                display_name=model_name,
+                region=region,
+            )
+            pricing_by_key[key] = info
+        _set_vertex_slot(
+            info,
+            slot=slot,
+            rate=rate,
+            long_threshold=gem_long_threshold,
+        )
+    return pricing_by_key
+
+
 def merge_vertex_records(
     *,
     versions: dict[str, VertexLifecycleInfo],
     pricing: dict[tuple[str, str], VertexPricingInfo],
     fetched_at: datetime,
+    pricing_source_url: str = VERTEX_PRICING_URL,
+    pricing_source_kind: SourceKind = "official_docs_page",
 ) -> list[CanonicalModelRecord]:
     records: list[CanonicalModelRecord] = []
     priced_ids: set[str] = set()
@@ -332,8 +614,8 @@ def merge_vertex_records(
                 replacement_model_id=(
                     dep.replacement_model_id if dep is not None else None
                 ),
-                source_url=VERTEX_PRICING_URL,
-                source_kind="official_docs_page",
+                source_url=pricing_source_url,
+                source_kind=pricing_source_kind,
                 fetched_at=fetched_at,
             ),
         )
@@ -364,6 +646,91 @@ class VertexAdapter:
     tier = 2
     parser_version = VERTEX_PARSER_VERSION
 
+    async def _fetch_billing_pricing(
+        self,
+        client: httpx.AsyncClient,
+        *,
+        billing_key: str,
+        headers: dict[str, str],
+    ) -> tuple[dict[tuple[str, str], VertexPricingInfo], str]:
+        req_headers = {**headers, "x-goog-api-key": billing_key}
+        service_name: str | None = VERTEX_BILLING_SERVICE_NAME
+        skus_url = f"https://cloudbilling.googleapis.com/v1/{service_name}/skus"
+        pricing: dict[tuple[str, str], VertexPricingInfo] = {}
+        sku_probe = await client.get(
+            skus_url,
+            params={"currencyCode": "USD", "pageSize": "5000"},
+            headers=req_headers,
+        )
+        if sku_probe.status_code == 404:
+            service_name = None
+            svc_token: str | None = None
+            for _ in range(_CLOUD_BILLING_MAX_PAGES):
+                svc_params: dict[str, str] = {"pageSize": "5000"}
+                if svc_token is not None:
+                    svc_params["pageToken"] = svc_token
+                svc_resp = await client.get(
+                    CLOUD_BILLING_SERVICES_URL,
+                    params=svc_params,
+                    headers=req_headers,
+                )
+                svc_resp.raise_for_status()
+                svc_payload = svc_resp.json()
+                if not isinstance(svc_payload, dict):
+                    break
+                found = find_vertex_billing_service_name(svc_payload)
+                if found is not None:
+                    service_name = found
+                    break
+                raw_svc_next = svc_payload.get("nextPageToken")
+                if not isinstance(raw_svc_next, str) or not raw_svc_next:
+                    break
+                svc_token = raw_svc_next
+            if service_name is None:
+                raise ValueError("Vertex AI service not found in Cloud Billing catalog")
+            skus_url = f"https://cloudbilling.googleapis.com/v1/{service_name}/skus"
+            sku_resp = await client.get(
+                skus_url,
+                params={"currencyCode": "USD", "pageSize": "5000"},
+                headers=req_headers,
+            )
+            sku_resp.raise_for_status()
+            first_payload = sku_resp.json()
+        else:
+            sku_probe.raise_for_status()
+            first_payload = sku_probe.json()
+
+        page_payload: object = first_payload
+        page_token: str | None = None
+        for page_idx in range(_CLOUD_BILLING_MAX_PAGES):
+            if page_idx > 0:
+                if not isinstance(page_token, str) or not page_token:
+                    break
+                sku_resp = await client.get(
+                    skus_url,
+                    params={
+                        "currencyCode": "USD",
+                        "pageSize": "5000",
+                        "pageToken": page_token,
+                    },
+                    headers=req_headers,
+                )
+                sku_resp.raise_for_status()
+                page_payload = sku_resp.json()
+            if not isinstance(page_payload, dict):
+                break
+            raw_skus = page_payload.get("skus")
+            if isinstance(raw_skus, list):
+                parse_vertex_billing_skus(
+                    [item for item in raw_skus if isinstance(item, dict)],
+                    target=pricing,
+                )
+            raw_next = page_payload.get("nextPageToken")
+            page_token = raw_next if isinstance(raw_next, str) and raw_next else None
+            if page_token is None:
+                break
+        return pricing, skus_url
+
     async def fetch(
         self,
         client: httpx.AsyncClient,
@@ -371,15 +738,21 @@ class VertexAdapter:
         api_key: str | None = None,
         now: datetime | None = None,
     ) -> ProviderFetchResult:
-        del api_key
         fetched_at = now or datetime.now(UTC)
         today_iso = fetched_at.date().isoformat()
+        resolved_key = (
+            api_key if api_key is not None else os.environ.get("GCP_BILLING_API_KEY")
+        )
         headers = {"User-Agent": USER_AGENT}
         errors: list[str] = []
+        skipped: list[str] = []
         docs: list[ProviderDocsMeta] = []
         versions: dict[str, VertexLifecycleInfo] = {}
         pricing: dict[tuple[str, str], VertexPricingInfo] = {}
+        source_kinds: list[SourceKind] = []
         checksum_parts: list[str] = []
+        pricing_source_url = VERTEX_PRICING_URL
+        pricing_source_kind: SourceKind = "official_docs_page"
 
         try:
             ver_resp = await client.get(VERTEX_VERSIONS_URL, headers=headers)
@@ -398,32 +771,59 @@ class VertexAdapter:
                 ),
             )
             checksum_parts.append(f"versions={ver_checksum}")
+            source_kinds.append("official_docs_page")
         except Exception as exc:
             errors.append(f"vertex_versions: {exc}")
 
-        try:
-            price_resp = await client.get(VERTEX_PRICING_URL, headers=headers)
-            price_resp.raise_for_status()
-            price_text = price_resp.text
-            pricing, price_checksum = parse_vertex_pricing_html(price_text)
-            docs.append(
-                ProviderDocsMeta(
-                    url=VERTEX_PRICING_URL,
-                    content_sha256=content_sha256(price_text),
-                    schema_checksum=price_checksum,
-                    parser_version=self.parser_version,
-                ),
-            )
-            checksum_parts.append(f"pricing={price_checksum}")
-        except Exception as exc:
-            errors.append(f"vertex_pricing: {exc}")
+        if resolved_key:
+            try:
+                api_pricing, skus_url = await self._fetch_billing_pricing(
+                    client,
+                    billing_key=resolved_key,
+                    headers=headers,
+                )
+                if api_pricing:
+                    pricing = api_pricing
+                    pricing_source_url = skus_url
+                    pricing_source_kind = "public_api"
+                    source_kinds.append("public_api")
+                else:
+                    errors.append(
+                        "vertex_billing_api: returned 0 matched generative SKUs; "
+                        "falling back to HTML pricing"
+                    )
+            except Exception as exc:
+                errors.append(f"vertex_billing_api: {exc}")
+        else:
+            skipped.append("vertex_billing_api: GCP_BILLING_API_KEY not set")
+
+        if not pricing:
+            try:
+                price_resp = await client.get(VERTEX_PRICING_URL, headers=headers)
+                price_resp.raise_for_status()
+                price_text = price_resp.text
+                pricing, price_checksum = parse_vertex_pricing_html(price_text)
+                docs.append(
+                    ProviderDocsMeta(
+                        url=VERTEX_PRICING_URL,
+                        content_sha256=content_sha256(price_text),
+                        schema_checksum=price_checksum,
+                        parser_version=self.parser_version,
+                    ),
+                )
+                checksum_parts.append(f"pricing={price_checksum}")
+                if "official_docs_page" not in source_kinds:
+                    source_kinds.append("official_docs_page")
+            except Exception as exc:
+                errors.append(f"vertex_pricing: {exc}")
 
         records = merge_vertex_records(
             versions=versions,
             pricing=pricing,
             fetched_at=fetched_at,
+            pricing_source_url=pricing_source_url,
+            pricing_source_kind=pricing_source_kind,
         )
-        source_kinds: list[SourceKind] = ["official_docs_page"] if docs else []
         return ProviderFetchResult(
             provider="vertex",
             parser_version=self.parser_version,
@@ -431,6 +831,7 @@ class VertexAdapter:
             records=records,
             docs=docs,
             errors=errors,
+            skipped_sources=skipped,
             source_kinds=source_kinds,
             schema_checksum=";".join(sorted(checksum_parts)),
         )

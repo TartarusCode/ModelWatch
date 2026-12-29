@@ -64,6 +64,7 @@ class GoogleApiModel:
     display_name: str | None = None
     context_length: int | None = None
     max_output_tokens: int | None = None
+    reasoning: bool | None = None
 
 
 @dataclass
@@ -104,6 +105,7 @@ def parse_google_models_api(
         display_name = item.get("displayName")
         in_limit = item.get("inputTokenLimit")
         out_limit = item.get("outputTokenLimit")
+        thinking = item.get("thinking")
         models[model_id] = GoogleApiModel(
             model_id=model_id,
             display_name=(
@@ -113,6 +115,7 @@ def parse_google_models_api(
             ),
             context_length=int(in_limit) if isinstance(in_limit, int) else None,
             max_output_tokens=int(out_limit) if isinstance(out_limit, int) else None,
+            reasoning=thinking if isinstance(thinking, bool) else None,
         )
     return [models[key] for key in sorted(models)]
 
@@ -358,6 +361,7 @@ def merge_google_records(
                 display_name=api_item.display_name if api_item is not None else None,
                 pricing=pricing_obj,
                 capabilities=CanonicalCapabilities(
+                    reasoning=api_item.reasoning if api_item is not None else None,
                     context_length=(
                         api_item.context_length if api_item is not None else None
                     ),
@@ -408,18 +412,29 @@ class GoogleAdapter:
 
         if resolved_key:
             try:
-                # Pass key in header so it never leaks into URLs or error logs.
-                resp = await client.get(
-                    GOOGLE_MODELS_API_URL,
-                    headers={**headers, "x-goog-api-key": resolved_key},
-                )
-                resp.raise_for_status()
-                payload = resp.json()
-                if isinstance(payload, dict):
-                    api_models = parse_google_models_api(payload)
-                    source_kinds.append("public_api")
-                else:
-                    errors.append("google_api: unexpected non-object response")
+                api_by_id: dict[str, GoogleApiModel] = {}
+                page_token: str | None = None
+                for _ in range(10):
+                    params = {"pageToken": page_token} if page_token else None
+                    # Pass key in header so it never leaks into URLs or error logs.
+                    resp = await client.get(
+                        GOOGLE_MODELS_API_URL,
+                        params=params,
+                        headers={**headers, "x-goog-api-key": resolved_key},
+                    )
+                    resp.raise_for_status()
+                    payload = resp.json()
+                    if not isinstance(payload, dict):
+                        errors.append("google_api: unexpected non-object response")
+                        break
+                    for parsed_model in parse_google_models_api(payload):
+                        api_by_id[parsed_model.model_id] = parsed_model
+                    raw_next = payload.get("nextPageToken")
+                    if not isinstance(raw_next, str) or not raw_next:
+                        break
+                    page_token = raw_next
+                api_models = [api_by_id[k] for k in sorted(api_by_id)]
+                source_kinds.append("public_api")
             except Exception as exc:
                 errors.append(f"google_api: {exc}")
         else:

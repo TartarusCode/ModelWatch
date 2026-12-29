@@ -5,6 +5,7 @@ from pathlib import Path
 
 import httpx
 
+from modelwatch.providers.aws_sigv4 import sign_aws_request
 from modelwatch.providers.azure import (
     AZURE_RETAIL_PRICES_URL,
     AZURE_RETIREMENTS_URL,
@@ -18,6 +19,7 @@ from modelwatch.providers.bedrock import (
     BedrockAdapter,
     bedrock_model_id,
     entries_to_bedrock_records,
+    parse_bedrock_foundation_models,
     parse_bedrock_region_offer,
 )
 from modelwatch.providers.runner import (
@@ -26,7 +28,13 @@ from modelwatch.providers.runner import (
 )
 from modelwatch.providers.staging import evaluate_scrape_sanity
 from modelwatch.providers.vertex import (
+    CLOUD_BILLING_SERVICES_URL,
+    VERTEX_PRICING_URL,
+    VERTEX_VERSIONS_URL,
+    VertexAdapter,
+    find_vertex_billing_service_name,
     merge_vertex_records,
+    parse_vertex_billing_skus,
     parse_vertex_pricing_html,
     parse_vertex_versions_html,
 )
@@ -368,3 +376,199 @@ def test_tier2_runner_stages_azure_retirements_schema_drift(tmp_path: Path) -> N
     asyncio.run(_run())
     assert set(TIER2_ADAPTERS) == {"bedrock", "vertex", "azure"}
     assert BedrockAdapter().tier == 2
+
+
+def test_bedrock_lifecycle_and_sigv4_headers() -> None:
+    sig = sign_aws_request(
+        method="GET",
+        url="https://bedrock.us-east-1.amazonaws.com/foundation-models",
+        region="us-east-1",
+        service="bedrock",
+        access_key="AKIAEXAMPLE",
+        secret_key="secret",
+        session_token="token123",
+        now=NOW,
+    )
+    assert sig["Authorization"].startswith(
+        "AWS4-HMAC-SHA256 Credential=AKIAEXAMPLE/20261228/us-east-1/bedrock/aws4_request"
+    )
+    assert sig["x-amz-security-token"] == "token123"
+    assert "x-amz-content-sha256" in sig
+
+    lifecycles = parse_bedrock_foundation_models(
+        {
+            "modelSummaries": [
+                {
+                    "modelId": "anthropic.claude-3-sonnet-20240229-v1:0",
+                    "modelName": "Claude 3 Sonnet",
+                    "providerName": "Anthropic",
+                    "modelLifecycle": {"status": "LEGACY"},
+                },
+                {
+                    "modelId": "amazon.titan-text-express-v1",
+                    "modelName": "Titan Text Express",
+                    "providerName": "Amazon",
+                    "modelLifecycle": {"status": "EOL"},
+                },
+            ]
+        },
+        region="us-east-1",
+    )
+    entries = parse_bedrock_region_offer(
+        {
+            "products": {
+                "sku-c3": {
+                    "attributes": {
+                        "model": "Claude 3 Sonnet",
+                        "provider": "Anthropic",
+                        "inferenceType": "Input tokens",
+                        "usagetype": "USE1-input-tokens",
+                    }
+                }
+            },
+            "terms": {
+                "OnDemand": {
+                    "sku-c3": {
+                        "t": {
+                            "priceDimensions": {
+                                "d": {
+                                    "unit": "1M tokens",
+                                    "pricePerUnit": {"USD": "3.00"},
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+        },
+        region="us-east-1",
+    )
+    records = {
+        r.canonical_key(): r
+        for r in entries_to_bedrock_records(
+            entries,
+            fetched_at=NOW,
+            lifecycles=lifecycles,
+        )
+    }
+    assert (
+        records["bedrock:us-east-1:anthropic.claude-3-sonnet"].lifecycle_status
+        == "deprecated"
+    )
+    assert (
+        records["bedrock:us-east-1:amazon.titan-text-express-v1"].lifecycle_status
+        == "delisted"
+    )
+
+
+def test_vertex_cloud_billing_api_skips_html_pricing() -> None:
+    svc_payload: dict[str, object] = {
+        "services": [
+            {"name": "services/C7E2-9256-1C43", "displayName": "Vertex AI"},
+            {"name": "services/OTHER", "displayName": "Cloud Storage"},
+        ]
+    }
+    assert find_vertex_billing_service_name(svc_payload) == "services/C7E2-9256-1C43"
+
+    skus: list[dict[str, object]] = [
+        {
+            "description": "Gemini 2.5 Pro Global Text Input - Online Predictions",
+            "category": {"usageType": "OnDemand"},
+            "serviceRegions": ["global"],
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 1250}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "Gemini 2.5 Pro Global Text Output - Online Predictions",
+            "category": {"usageType": "OnDemand"},
+            "serviceRegions": ["global"],
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 10000}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": "Gemini 2.5 Pro Global Text Input Priority - Predictions",
+            "category": {"usageType": "OnDemand"},
+            "serviceRegions": ["global"],
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 99000}}],
+                    }
+                }
+            ],
+        },
+        {
+            "description": (
+                "Claude Opus 5 5 — Output Tokens — global — "
+                "Context Window Size from 200001 to 1000000 Tokens"
+            ),
+            "category": {"usageType": "OnDemand"},
+            "serviceRegions": ["global"],
+            "pricingInfo": [
+                {
+                    "pricingExpression": {
+                        "usageUnitDescription": "count",
+                        "tieredRates": [{"unitPrice": {"units": "0", "nanos": 40000}}],
+                    }
+                }
+            ],
+        },
+    ]
+    skus_payload: dict[str, object] = {"skus": skus}
+    parsed = parse_vertex_billing_skus(skus)
+    pro = parsed[("global", "gemini-2.5-pro")]
+    assert pro.prompt == "1.250000"
+    assert pro.completion == "10.000000"
+    opus = parsed[("global", "claude-opus-5-5")]
+    assert opus.long_context_tiers[0].min_prompt_tokens == 200_000
+    assert opus.long_context_tiers[0].completion == "40.000000"
+
+    seen_urls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        seen_urls.append(url)
+        if url.startswith(CLOUD_BILLING_SERVICES_URL) and "/skus" not in url:
+            assert request.headers.get("x-goog-api-key") == "gcp-key"
+            return httpx.Response(200, json=svc_payload)
+        if "/skus" in url:
+            return httpx.Response(200, json=skus_payload)
+        if url == VERTEX_VERSIONS_URL:
+            return httpx.Response(200, text="<html></html>")
+        if url == VERTEX_PRICING_URL:
+            raise AssertionError(
+                "HTML pricing should be skipped when Billing API succeeds"
+            )
+        return httpx.Response(404)
+
+    async def _run() -> None:
+        transport = httpx.MockTransport(handler)
+        async with httpx.AsyncClient(transport=transport) as client:
+            result = await VertexAdapter().fetch(client, api_key="gcp-key", now=NOW)
+            assert result.errors == []
+            assert "public_api" in result.source_kinds
+            by_key = {r.canonical_key(): r for r in result.records}
+            assert by_key["vertex:global:gemini-2.5-pro"].pricing.prompt == "1.250000"
+            assert by_key["vertex:global:gemini-2.5-pro"].source_kind == "public_api"
+            assert (
+                by_key["vertex:global:claude-opus-5-5"]
+                .pricing.long_context_tiers[0]
+                .completion
+                == "40.000000"
+            )
+
+    asyncio.run(_run())
+    assert all(VERTEX_PRICING_URL not in u for u in seen_urls)

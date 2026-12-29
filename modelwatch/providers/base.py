@@ -26,7 +26,7 @@ _HTML_TAG_RE = re.compile(r"<[^>]+>")
 _BACKTICK_RE = re.compile(r"`([^`]+)`")
 _WS_RE = re.compile(r"\s+")
 _PRICE_RE = re.compile(r"\$\s*([0-9]+(?:\.[0-9]+)?)")
-_ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+_ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})(?=$|\D)")
 _NATURAL_DATE_RE = re.compile(
     r"\b("
     r"Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"

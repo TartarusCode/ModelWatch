@@ -69,6 +69,14 @@ def anthropic_display_name_to_slug(display_name: str) -> tuple[str, int | None]:
 class AnthropicApiModel:
     model_id: str
     display_name: str | None = None
+    lifecycle_status: LifecycleStatus | None = None
+    deprecation_date: str | None = None
+    sunset_date: str | None = None
+    context_length: int | None = None
+    max_output_tokens: int | None = None
+    structured_outputs: bool | None = None
+    vision: bool | None = None
+    reasoning: bool | None = None
 
 
 @dataclass
@@ -93,6 +101,16 @@ class AnthropicPricingInfo:
     long_context_tiers: list[CanonicalLongContextTier] = field(default_factory=list)
 
 
+def _capability_supported(caps: object, key: str) -> bool | None:
+    if not isinstance(caps, dict):
+        return None
+    entry = caps.get(key)
+    if not isinstance(entry, dict):
+        return None
+    supported = entry.get("supported")
+    return supported if isinstance(supported, bool) else None
+
+
 def parse_anthropic_models_api(
     payload: dict[str, object],
 ) -> list[AnthropicApiModel]:
@@ -107,6 +125,23 @@ def parse_anthropic_models_api(
         if not isinstance(model_id, str) or not model_id.strip():
             continue
         display_name = item.get("display_name")
+        raw_dep = item.get("deprecated_at")
+        raw_ret = item.get("retires_at")
+        dep_date = parse_date_string(raw_dep) if isinstance(raw_dep, str) else None
+        sunset_date = parse_date_string(raw_ret) if isinstance(raw_ret, str) else None
+        raw_lifecycle = item.get("lifecycle")
+        lifecycle_status: LifecycleStatus | None = None
+        if isinstance(raw_lifecycle, str):
+            lc_low = raw_lifecycle.strip().lower()
+            if lc_low == "retired":
+                lifecycle_status = "delisted"
+            elif lc_low == "deprecated":
+                lifecycle_status = "sunset_scheduled" if sunset_date else "deprecated"
+            elif lc_low == "active":
+                lifecycle_status = "active"
+        max_in = item.get("max_input_tokens")
+        max_out = item.get("max_tokens")
+        caps = item.get("capabilities")
         models[model_id.strip()] = AnthropicApiModel(
             model_id=model_id.strip(),
             display_name=(
@@ -114,6 +149,22 @@ def parse_anthropic_models_api(
                 if isinstance(display_name, str) and display_name.strip()
                 else None
             ),
+            lifecycle_status=lifecycle_status,
+            deprecation_date=dep_date,
+            sunset_date=sunset_date,
+            context_length=(
+                int(max_in)
+                if isinstance(max_in, int) and not isinstance(max_in, bool)
+                else None
+            ),
+            max_output_tokens=(
+                int(max_out)
+                if isinstance(max_out, int) and not isinstance(max_out, bool)
+                else None
+            ),
+            structured_outputs=_capability_supported(caps, "structured_outputs"),
+            vision=_capability_supported(caps, "image_input"),
+            reasoning=_capability_supported(caps, "thinking"),
         )
     return [models[key] for key in sorted(models)]
 
@@ -293,6 +344,21 @@ def merge_anthropic_records(
             if price is not None
             else CanonicalPricing()
         )
+        lifecycle_status: LifecycleStatus = (
+            api_item.lifecycle_status
+            if api_item is not None and api_item.lifecycle_status is not None
+            else (dep.lifecycle_status if dep is not None else "active")
+        )
+        deprecation_date = (
+            api_item.deprecation_date
+            if api_item is not None and api_item.deprecation_date is not None
+            else (dep.deprecation_date if dep is not None else None)
+        )
+        sunset_date = (
+            api_item.sunset_date
+            if api_item is not None and api_item.sunset_date is not None
+            else (dep.sunset_date if dep is not None else None)
+        )
         records.append(
             CanonicalModelRecord(
                 provider="anthropic",
@@ -300,10 +366,22 @@ def merge_anthropic_records(
                 family_key=family,
                 display_name=api_item.display_name if api_item is not None else None,
                 pricing=pricing_obj,
-                capabilities=CanonicalCapabilities(),
-                lifecycle_status=dep.lifecycle_status if dep is not None else "active",
-                deprecation_date=dep.deprecation_date if dep is not None else None,
-                sunset_date=dep.sunset_date if dep is not None else None,
+                capabilities=CanonicalCapabilities(
+                    structured_outputs=(
+                        api_item.structured_outputs if api_item is not None else None
+                    ),
+                    vision=api_item.vision if api_item is not None else None,
+                    reasoning=api_item.reasoning if api_item is not None else None,
+                    context_length=(
+                        api_item.context_length if api_item is not None else None
+                    ),
+                    max_output_tokens=(
+                        api_item.max_output_tokens if api_item is not None else None
+                    ),
+                ),
+                lifecycle_status=lifecycle_status,
+                deprecation_date=deprecation_date,
+                sunset_date=sunset_date,
                 replacement_model_id=(
                     dep.replacement_model_id if dep is not None else None
                 ),
@@ -343,21 +421,41 @@ class AnthropicAdapter:
 
         if resolved_key:
             try:
-                resp = await client.get(
-                    ANTHROPIC_MODELS_API_URL,
-                    headers={
-                        **headers,
-                        "x-api-key": resolved_key,
-                        "anthropic-version": ANTHROPIC_API_VERSION,
-                    },
-                )
-                resp.raise_for_status()
-                payload = resp.json()
-                if isinstance(payload, dict):
-                    api_models = parse_anthropic_models_api(payload)
-                    source_kinds.append("public_api")
-                else:
-                    errors.append("anthropic_api: unexpected non-object response")
+                api_by_id: dict[str, AnthropicApiModel] = {}
+                after_id: str | None = None
+                for _ in range(10):
+                    params: list[tuple[str, str | int | float | bool | None]] = [
+                        ("lifecycle[]", "active"),
+                        ("lifecycle[]", "deprecated"),
+                        ("lifecycle[]", "retired"),
+                        ("limit", "100"),
+                    ]
+                    if after_id is not None:
+                        params.append(("after_id", after_id))
+                    resp = await client.get(
+                        ANTHROPIC_MODELS_API_URL,
+                        params=params,
+                        headers={
+                            **headers,
+                            "x-api-key": resolved_key,
+                            "anthropic-version": ANTHROPIC_API_VERSION,
+                        },
+                    )
+                    resp.raise_for_status()
+                    payload = resp.json()
+                    if not isinstance(payload, dict):
+                        errors.append("anthropic_api: unexpected non-object response")
+                        break
+                    for parsed_model in parse_anthropic_models_api(payload):
+                        api_by_id[parsed_model.model_id] = parsed_model
+                    if not payload.get("has_more"):
+                        break
+                    last_id = payload.get("last_id")
+                    if not isinstance(last_id, str) or not last_id:
+                        break
+                    after_id = last_id
+                api_models = [api_by_id[k] for k in sorted(api_by_id)]
+                source_kinds.append("public_api")
             except Exception as exc:
                 errors.append(f"anthropic_api: {exc}")
         else:

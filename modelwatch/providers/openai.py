@@ -62,6 +62,12 @@ def _clean_pricing_model_cell(raw: str) -> tuple[str, int | None]:
 
 
 @dataclass
+class OpenAIApiModel:
+    model_id: str
+    shutdown_date: str | None = None
+
+
+@dataclass
 class OpenAIDeprecationInfo:
     model_id: str
     lifecycle_status: LifecycleStatus
@@ -85,18 +91,27 @@ class OpenAIPricingInfo:
 
 def parse_openai_models_api(
     payload: dict[str, object],
-) -> list[str]:
+) -> list[OpenAIApiModel]:
     data = payload.get("data")
     if not isinstance(data, list):
         return []
-    model_ids: list[str] = []
+    models: dict[str, OpenAIApiModel] = {}
     for item in data:
         if not isinstance(item, dict):
             continue
         model_id = item.get("id")
-        if isinstance(model_id, str) and model_id.strip():
-            model_ids.append(model_id.strip())
-    return sorted(set(model_ids))
+        if not isinstance(model_id, str) or not model_id.strip():
+            continue
+        raw_shutdown = item.get("shutdown_date")
+        shutdown_date = (
+            parse_date_string(raw_shutdown) if isinstance(raw_shutdown, str) else None
+        )
+        clean_id = model_id.strip()
+        models[clean_id] = OpenAIApiModel(
+            model_id=clean_id,
+            shutdown_date=shutdown_date,
+        )
+    return [models[key] for key in sorted(models)]
 
 
 def parse_openai_deprecations_md(
@@ -279,29 +294,45 @@ def parse_openai_pricing_md(
 
 def merge_openai_records(
     *,
-    api_model_ids: list[str],
+    api_models: list[OpenAIApiModel],
     deprecations: dict[str, OpenAIDeprecationInfo],
     pricing: dict[str, OpenAIPricingInfo],
     fetched_at: datetime,
 ) -> list[CanonicalModelRecord]:
-    all_ids = sorted(set(api_model_ids) | set(deprecations) | set(pricing))
-    api_set = set(api_model_ids)
+    today_iso = fetched_at.date().isoformat()
+    api_by_id = {item.model_id: item for item in api_models}
+    all_ids = sorted(set(api_by_id) | set(deprecations) | set(pricing))
     records: list[CanonicalModelRecord] = []
 
     for model_id in all_ids:
         family = openai_family_key(model_id)
+        api_item = api_by_id.get(model_id)
         dep = deprecations.get(model_id)
         price = pricing.get(model_id) or pricing.get(family)
 
         source_kind: SourceKind = (
-            "public_api" if model_id in api_set else "official_docs_page"
+            "public_api" if api_item is not None else "official_docs_page"
         )
-        if model_id in api_set:
+        if api_item is not None:
             source_url = OPENAI_MODELS_API_URL
         elif model_id in pricing:
             source_url = OPENAI_PRICING_URL
         else:
             source_url = OPENAI_DEPRECATIONS_URL
+
+        sunset_date = (
+            api_item.shutdown_date
+            if api_item is not None and api_item.shutdown_date is not None
+            else (dep.sunset_date if dep is not None else None)
+        )
+        if api_item is not None and api_item.shutdown_date is not None:
+            lifecycle_status: LifecycleStatus = (
+                "delisted" if api_item.shutdown_date < today_iso else "sunset_scheduled"
+            )
+        elif dep is not None:
+            lifecycle_status = dep.lifecycle_status
+        else:
+            lifecycle_status = "active"
 
         pricing_obj = (
             CanonicalPricing(
@@ -324,9 +355,9 @@ def merge_openai_records(
                 family_key=family,
                 pricing=pricing_obj,
                 capabilities=CanonicalCapabilities(),
-                lifecycle_status=dep.lifecycle_status if dep is not None else "active",
+                lifecycle_status=lifecycle_status,
                 deprecation_date=dep.deprecation_date if dep is not None else None,
-                sunset_date=dep.sunset_date if dep is not None else None,
+                sunset_date=sunset_date,
                 replacement_model_id=(
                     dep.replacement_model_id if dep is not None else None
                 ),
@@ -359,7 +390,7 @@ class OpenAIAdapter:
         skipped: list[str] = []
         source_kinds: list[SourceKind] = []
         docs: list[ProviderDocsMeta] = []
-        api_model_ids: list[str] = []
+        api_models: list[OpenAIApiModel] = []
         deprecations: dict[str, OpenAIDeprecationInfo] = {}
         pricing: dict[str, OpenAIPricingInfo] = {}
         checksum_parts: list[str] = []
@@ -373,7 +404,7 @@ class OpenAIAdapter:
                 resp.raise_for_status()
                 payload = resp.json()
                 if isinstance(payload, dict):
-                    api_model_ids = parse_openai_models_api(payload)
+                    api_models = parse_openai_models_api(payload)
                     source_kinds.append("public_api")
                 else:
                     errors.append("openai_api: unexpected non-object response")
@@ -421,7 +452,7 @@ class OpenAIAdapter:
             errors.append(f"openai_pricing: {exc}")
 
         records = merge_openai_records(
-            api_model_ids=api_model_ids,
+            api_models=api_models,
             deprecations=deprecations,
             pricing=pricing,
             fetched_at=fetched_at,
