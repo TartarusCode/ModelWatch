@@ -50,7 +50,7 @@ _MONTH_MAP = {
     "dec": 12,
 }
 _THRESHOLD_TOKENS_RE = re.compile(r"(\d[\d,]*)\s*(k|m)?\s*tokens?", re.IGNORECASE)
-_TABLE_SEP_RE = re.compile(r"^:?-{2,}:?$")
+_TABLE_SEP_RE = re.compile(r"^:?-{1,}:?$")
 
 
 @dataclass(frozen=True)

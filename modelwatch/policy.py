@@ -33,6 +33,22 @@ DEFAULT_WARN_ON: tuple[str, ...] = (
     "low_uptime",
     "price_hike_pct",
 )
+DIRECT_PROVIDERS: frozenset[str] = frozenset(
+    {
+        "openai",
+        "anthropic",
+        "google",
+        "bedrock",
+        "vertex",
+        "azure",
+        "together",
+        "fireworks",
+        "deepinfra",
+    },
+)
+_CAPABILITY_FIELDS: frozenset[str] = frozenset(
+    {"tools", "structured_outputs", "vision", "reasoning"},
+)
 
 Severity = Literal["fail", "warn"]
 
@@ -504,6 +520,211 @@ def _check_contract(
     return findings
 
 
+def load_provider_catalog(
+    feed: str,
+    provider: str,
+    *,
+    cache_dir: Path | None = None,
+    offline: bool = False,
+    no_cache: bool = False,
+) -> list[dict[str, object]]:
+    relative = f"providers/{provider}.json"
+    text = _read_feed_text(
+        feed,
+        relative,
+        cache_dir=cache_dir,
+        offline=offline,
+        no_cache=no_cache,
+    )
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise FeedError(f"invalid provider catalog for {provider}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise FeedError(f"invalid provider catalog for {provider}: expected object")
+    models = payload.get("models")
+    if not isinstance(models, list):
+        raise FeedError(f"invalid provider catalog for {provider}: missing models")
+    return [item for item in models if isinstance(item, dict)]
+
+
+def parse_direct_provider_ref(model_id: str) -> tuple[str, str] | None:
+    """Return ``(provider, rest)`` for ``<provider>:<id>`` refs, else ``None``."""
+    if ":" not in model_id:
+        return None
+    provider, rest = model_id.split(":", 1)
+    norm_provider = provider.strip().lower()
+    if norm_provider not in DIRECT_PROVIDERS or not rest.strip():
+        return None
+    return norm_provider, rest.strip()
+
+
+def _provider_canonical_key(record: dict[str, object]) -> str:
+    provider = str(record.get("provider") or "").strip().lower()
+    model_id = str(record.get("model_id") or "").strip()
+    region = record.get("region")
+    if isinstance(region, str) and region.strip():
+        return f"{provider}:{region.strip()}:{model_id}"
+    return f"{provider}:{model_id}"
+
+
+def _match_provider_records(
+    policy_id: str,
+    rest: str,
+    models: list[dict[str, object]],
+) -> list[dict[str, object]]:
+    # 1) Exact canonical key match (supports region-qualified & colon-bearing IDs).
+    exact = [m for m in models if _provider_canonical_key(m) == policy_id]
+    if exact:
+        return exact
+    # 2) Match bare model_id across regions when caller omitted region.
+    by_id = [m for m in models if str(m.get("model_id") or "").strip() == rest]
+    if by_id:
+        return by_id
+    return []
+
+
+def _check_provider_record(
+    config: PolicyConfig,
+    policy: ModelPolicy,
+    record: dict[str, object],
+    *,
+    all_models: list[dict[str, object]],
+    today: date,
+    label_prefix: str = "",
+) -> list[Finding]:
+    findings: list[Finding] = []
+    prefix = f"{label_prefix}: " if label_prefix else ""
+
+    pricing = record.get("pricing")
+    if isinstance(pricing, dict):
+        prompt = _parse_decimal(pricing.get("prompt"))
+        completion = _parse_decimal(pricing.get("completion"))
+        if (
+            policy.max_prompt_per_m is not None
+            and prompt is not None
+            and prompt > policy.max_prompt_per_m
+        ):
+            findings.append(
+                _finding(
+                    config,
+                    code="price_ceiling",
+                    model_id=policy.id,
+                    message=(
+                        f"{prefix}prompt ${prompt}/M exceeds ceiling "
+                        f"${policy.max_prompt_per_m}/M"
+                    ),
+                ),
+            )
+        if (
+            policy.max_completion_per_m is not None
+            and completion is not None
+            and completion > policy.max_completion_per_m
+        ):
+            findings.append(
+                _finding(
+                    config,
+                    code="price_ceiling",
+                    model_id=policy.id,
+                    message=(
+                        f"{prefix}completion ${completion}/M exceeds ceiling "
+                        f"${policy.max_completion_per_m}/M"
+                    ),
+                ),
+            )
+
+    if policy.require_parameters:
+        caps = record.get("capabilities")
+        caps_dict = caps if isinstance(caps, dict) else {}
+        missing: list[str] = []
+        for param in sorted(set(policy.require_parameters)):
+            if param in _CAPABILITY_FIELDS:
+                if caps_dict.get(param) is not True:
+                    missing.append(param)
+            else:
+                missing.append(param)
+        if missing:
+            findings.append(
+                _finding(
+                    config,
+                    code="missing_parameter",
+                    model_id=policy.id,
+                    message=(
+                        f"{prefix}missing required capabilities: {', '.join(missing)}"
+                    ),
+                ),
+            )
+
+    status = str(record.get("lifecycle_status") or "active").lower()
+    sunset = _parse_date(record.get("sunset_date"))
+    replacement = record.get("replacement_model_id")
+    repl_note = (
+        f" (replacement: {replacement})"
+        if isinstance(replacement, str) and replacement.strip()
+        else ""
+    )
+    region = record.get("region")
+    model_id_val = str(record.get("model_id") or "")
+    parity_note = ""
+    if (
+        isinstance(region, str)
+        and region.strip()
+        and status in {"delisted", "sunset_scheduled", "deprecated"}
+    ):
+        active_regions = sorted(
+            {
+                str(other.get("region")).strip()
+                for other in all_models
+                if str(other.get("model_id") or "") == model_id_val
+                and isinstance(other.get("region"), str)
+                and str(other.get("region")).strip() != region.strip()
+                and str(other.get("lifecycle_status") or "active").lower() == "active"
+            },
+        )
+        if active_regions:
+            parity_note = f"; still active in: {', '.join(active_regions)}"
+
+    if status == "delisted" or (sunset is not None and sunset < today):
+        when = f" on {sunset.isoformat()}" if sunset is not None else ""
+        findings.append(
+            _finding(
+                config,
+                code="expired",
+                model_id=policy.id,
+                message=f"{prefix}delisted{when}{repl_note}{parity_note}",
+            ),
+        )
+    elif sunset is not None and sunset <= today + timedelta(
+        days=policy.warn_expiration_days
+    ):
+        findings.append(
+            _finding(
+                config,
+                code="expiration_soon",
+                model_id=policy.id,
+                message=(
+                    f"{prefix}sunset scheduled on {sunset.isoformat()} "
+                    f"({(sunset - today).days} days){repl_note}{parity_note}"
+                ),
+            ),
+        )
+    elif status in {"deprecated", "sunset_scheduled"}:
+        detail = (
+            f"sunset on {sunset.isoformat()}"
+            if sunset is not None
+            else f"status={status}"
+        )
+        findings.append(
+            _finding(
+                config,
+                code="expiration_soon",
+                model_id=policy.id,
+                message=f"{prefix}{detail}{repl_note}{parity_note}",
+            ),
+        )
+    return findings
+
+
 def evaluate_policy(
     config: PolicyConfig,
     *,
@@ -514,7 +735,67 @@ def evaluate_policy(
 ) -> list[Finding]:
     current_day = today or datetime.now(UTC).date()
     findings: list[Finding] = []
+    provider_cache: dict[str, list[dict[str, object]] | None] = {}
+
     for policy in config.models:
+        direct_ref = parse_direct_provider_ref(policy.id)
+        if direct_ref is not None:
+            provider, rest = direct_ref
+            if provider not in provider_cache:
+                try:
+                    provider_cache[provider] = load_provider_catalog(
+                        config.feed,
+                        provider,
+                        cache_dir=cache_dir,
+                        offline=offline,
+                        no_cache=no_cache,
+                    )
+                except ContractMissingError:
+                    provider_cache[provider] = None
+            models = provider_cache[provider]
+            if models is None:
+                findings.append(
+                    _finding(
+                        config,
+                        code="model_missing",
+                        model_id=policy.id,
+                        message=(
+                            f"provider catalog not found: providers/{provider}.json"
+                        ),
+                    ),
+                )
+                continue
+            matched = _match_provider_records(policy.id, rest, models)
+            if not matched:
+                findings.append(
+                    _finding(
+                        config,
+                        code="model_missing",
+                        model_id=policy.id,
+                        message=f"not present in providers/{provider}.json",
+                    ),
+                )
+                continue
+            multi_region = len(matched) > 1
+            for record in matched:
+                region = record.get("region")
+                prefix = (
+                    f"region={region}"
+                    if multi_region and isinstance(region, str) and region.strip()
+                    else ""
+                )
+                findings.extend(
+                    _check_provider_record(
+                        config,
+                        policy,
+                        record,
+                        all_models=models,
+                        today=current_day,
+                        label_prefix=prefix,
+                    ),
+                )
+            continue
+
         try:
             contract = load_contract(
                 config.feed,

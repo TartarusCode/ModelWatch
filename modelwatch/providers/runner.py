@@ -16,6 +16,8 @@ from modelwatch.providers.anthropic import AnthropicAdapter
 from modelwatch.providers.azure import AzureAdapter
 from modelwatch.providers.base import ProviderAdapter, ProviderFetchResult
 from modelwatch.providers.bedrock import BedrockAdapter
+from modelwatch.providers.deepinfra import DeepInfraAdapter
+from modelwatch.providers.fireworks import FireworksAdapter
 from modelwatch.providers.google import GoogleAdapter
 from modelwatch.providers.openai import OpenAIAdapter
 from modelwatch.providers.schemas import (
@@ -38,6 +40,7 @@ from modelwatch.providers.staging import (
     save_provider_state,
     save_staging_queue,
 )
+from modelwatch.providers.together import TogetherAdapter
 from modelwatch.providers.vertex import VertexAdapter
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -57,9 +60,16 @@ TIER2_ADAPTERS: dict[ProviderName, ProviderAdapter] = {
     "azure": AzureAdapter(),
 }
 
+TIER3_ADAPTERS: dict[ProviderName, ProviderAdapter] = {
+    "together": TogetherAdapter(),
+    "fireworks": FireworksAdapter(),
+    "deepinfra": DeepInfraAdapter(),
+}
+
 ALL_ADAPTERS: dict[ProviderName, ProviderAdapter] = {
     **TIER1_ADAPTERS,
     **TIER2_ADAPTERS,
+    **TIER3_ADAPTERS,
 }
 
 
@@ -292,7 +302,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--tier",
-        choices=("1", "2", "all"),
+        choices=("1", "2", "3", "all"),
         default="all",
         help="Provider tier to run when --providers is omitted (default: all).",
     )
@@ -317,6 +327,8 @@ def main(argv: list[str] | None = None) -> int:
         names = sorted(TIER1_ADAPTERS)
     elif args.tier == "2":
         names = sorted(TIER2_ADAPTERS)
+    elif args.tier == "3":
+        names = sorted(TIER3_ADAPTERS)
     else:
         names = sorted(ALL_ADAPTERS)
     unknown = [name for name in names if name not in ALL_ADAPTERS]
