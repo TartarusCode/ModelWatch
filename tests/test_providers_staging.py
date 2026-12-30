@@ -80,6 +80,21 @@ def test_sanity_flags_catalog_drop_over_80_pct() -> None:
     assert any("catalog_drop_exceeds_limit" in r for r in result.reasons)
 
 
+def test_sanity_flags_fetch_errors() -> None:
+    prev = [_record(model_id=f"m{i}") for i in range(3)]
+    curr = [_record(model_id="m0")]
+    result = evaluate_scrape_sanity(
+        prev,
+        curr,
+        fetch_errors=["azure_region_westus3: 503 Service Unavailable"],
+    )
+    assert not result.ok
+    assert any(r.startswith("fetch_errors:1:") for r in result.reasons)
+
+    ok_result = evaluate_scrape_sanity(prev, prev, fetch_errors=[])
+    assert ok_result.ok
+
+
 def test_sanity_flags_empty_catalog() -> None:
     prev = [_record(model_id="m0")]
     result = evaluate_scrape_sanity(prev, [])

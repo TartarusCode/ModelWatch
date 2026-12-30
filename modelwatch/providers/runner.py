@@ -205,6 +205,7 @@ def evaluate_and_update_provider(
         actual_schema_checksum=actual_checksum,
         previous_parser_version=previous.parser_version if previous else None,
         current_parser_version=fetch.parser_version,
+        fetch_errors=fetch.errors,
     )
     primary_source_url = (
         fetch.docs[0].url

@@ -7,6 +7,7 @@ import httpx
 
 from modelwatch.contract_api import _atom_feed
 from modelwatch.json_output import dump_model_line
+from modelwatch.providers.base import ProviderFetchResult
 from modelwatch.providers.google import (
     GOOGLE_MODELS_API_URL,
     GoogleAdapter,
@@ -17,6 +18,12 @@ from modelwatch.providers.openai import (
     OpenAIAdapter,
 )
 from modelwatch.providers.runner import run_providers
+from modelwatch.providers.schemas import (
+    CanonicalCapabilities,
+    CanonicalModelRecord,
+    CanonicalPricing,
+    ProviderName,
+)
 from modelwatch.schemas import LifecycleEventRecord
 
 NOW = datetime(2026, 12, 27, 12, 0, tzinfo=UTC)
@@ -132,6 +139,114 @@ def test_google_adapter_sends_api_key_in_header_not_query() -> None:
     asyncio.run(_run())
     assert all("super-secret-key" not in url for url in seen_urls)
     assert seen_headers.get("x-goog-api-key") == "super-secret-key"
+
+
+def test_partial_fetch_errors_stage_and_keep_verified_baseline(
+    tmp_path: Path,
+) -> None:
+    state_dir = tmp_path / "state"
+    out_dir = tmp_path / "out"
+    mode = {"partial": False, "n": 3}
+
+    class _StubAdapter:
+        name: ProviderName = "azure"
+        tier = 2
+        parser_version = "stub-v1"
+
+        async def fetch(
+            self,
+            client: httpx.AsyncClient,
+            *,
+            api_key: str | None = None,
+            now: datetime | None = None,
+        ) -> ProviderFetchResult:
+            del client, api_key
+            fetched = now or NOW
+            records = [
+                CanonicalModelRecord(
+                    provider="azure",
+                    model_id=f"az-gpt-{i}",
+                    region="eastus2",
+                    pricing=CanonicalPricing(prompt="1.000000", completion="2.000000"),
+                    capabilities=CanonicalCapabilities(),
+                    lifecycle_status="active",
+                    source_url="https://example.test/azure",
+                    source_kind="public_api",
+                    fetched_at=fetched,
+                )
+                for i in range(mode["n"])
+            ]
+            return ProviderFetchResult(
+                provider="azure",
+                parser_version=self.parser_version,
+                fetched_at=fetched,
+                records=records,
+                errors=(
+                    ["azure_region_westus3: 503 Service Unavailable"]
+                    if mode["partial"]
+                    else []
+                ),
+                source_kinds=["public_api"],
+            )
+
+    async def _run() -> None:
+        async with httpx.AsyncClient() as client:
+            # Baseline run: 3 verified records.
+            first = await run_providers(
+                [_StubAdapter()],
+                state_dir=state_dir,
+                output_dir=out_dir,
+                client=client,
+                now=NOW,
+            )
+            assert not first[0].staged
+            assert len(first[0].state.records) == 3
+
+            # Partial regional failure: 1 record + 1 error must stage, not verify.
+            mode["partial"] = True
+            mode["n"] = 1
+            t2 = NOW + timedelta(minutes=30)
+            second = await run_providers(
+                [_StubAdapter()],
+                state_dir=state_dir,
+                output_dir=out_dir,
+                client=client,
+                now=t2,
+            )
+            assert second[0].staged
+            assert any("fetch_errors:1:" in r for r in second[0].sanity.reasons)
+            assert all(diff.status == "pending" for diff in second[0].diffs)
+            # Verified baseline stays at the 3 previous records.
+            assert len(second[0].state.records) == 3
+
+            # Recovery: both expected records return → no bogus diffs/events.
+            mode["partial"] = False
+            mode["n"] = 3
+            t3 = NOW + timedelta(minutes=60)
+            third = await run_providers(
+                [_StubAdapter()],
+                state_dir=state_dir,
+                output_dir=out_dir,
+                client=client,
+                now=t3,
+            )
+            assert not third[0].staged
+            assert third[0].diffs == []
+            events_log = state_dir / "events.jsonl"
+            if events_log.exists():
+                assert not events_log.read_text(encoding="utf-8").strip()
+            events_dir = out_dir.parent / "events"
+            assert not events_dir.exists()
+
+    asyncio.run(_run())
+
+    index = json.loads((out_dir / "index.json").read_text(encoding="utf-8"))
+    assert index["providers"][0]["status"] == "ok"
+    assert index["providers"][0]["model_count"] == 3
+    # The partial run's pending diffs remain queued for review.
+    staging = json.loads((out_dir / "staging.json").read_text(encoding="utf-8"))
+    assert staging["candidates"]
+    assert all(item["status"] == "pending" for item in staging["candidates"])
 
 
 def test_runner_merges_verified_diffs_into_recent_jsonl_and_feed_atom(

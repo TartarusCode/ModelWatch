@@ -76,12 +76,17 @@ def evaluate_scrape_sanity(
     actual_schema_checksum: str | None = None,
     previous_parser_version: str | None = None,
     current_parser_version: str | None = None,
+    fetch_errors: list[str] | None = None,
     max_drop_ratio: float = DEFAULT_MAX_DROP_RATIO,
     min_price_per_m: Decimal = DEFAULT_MIN_PRICE_PER_M,
     max_price_per_m: Decimal = DEFAULT_MAX_PRICE_PER_M,
 ) -> SanityCheckResult:
     """Validate a provider scrape against deterministic alert-safety guards."""
     reasons: list[str] = []
+
+    if fetch_errors:
+        sample = "; ".join(fetch_errors[:3])
+        reasons.append(f"fetch_errors:{len(fetch_errors)}:{sample}"[:300])
 
     if (
         previous_parser_version is not None
