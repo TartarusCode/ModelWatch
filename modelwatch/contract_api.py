@@ -241,11 +241,120 @@ def _atom_feed(
     return "\n".join(lines) + "\n"
 
 
+_DIRECT_PROVIDER_PREFIXES: frozenset[str] = frozenset(
+    {
+        "openai",
+        "anthropic",
+        "google",
+        "bedrock",
+        "vertex",
+        "azure",
+        "together",
+        "fireworks",
+        "deepinfra",
+    },
+)
+
+
 def _provider_key(model_id: str) -> str | None:
+    if ":" in model_id:
+        prefix = model_id.split(":", 1)[0].strip().lower()
+        if prefix in _DIRECT_PROVIDER_PREFIXES:
+            return prefix
     if "/" not in model_id:
         return None
     prefix = model_id.split("/", 1)[0].strip()
     return prefix or None
+
+
+def _event_dedupe_key(
+    event: LifecycleEventRecord,
+) -> tuple[str, str, str, str | None, str | None, str | None]:
+    return (
+        _iso_z(event.detected_at),
+        event.model_id,
+        event.event,
+        event.field,
+        event.old_value,
+        event.new_value,
+    )
+
+
+def merge_provider_events_into_v1_feed(
+    events_dir: Path,
+    provider_events: list[LifecycleEventRecord],
+    *,
+    generated_at: datetime,
+    lookback_days: int = FEED_LOOKBACK_DAYS,
+) -> int:
+    """Merge verified direct-provider events into ``recent.jsonl`` and Atom feeds."""
+    recent_path = events_dir / "recent.jsonl"
+    cutoff = generated_at - timedelta(days=lookback_days)
+    existing: list[LifecycleEventRecord] = []
+    if recent_path.exists():
+        for raw_line in recent_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            event = LifecycleEventRecord.model_validate_json(line)
+            if event.detected_at >= cutoff:
+                existing.append(event)
+
+    seen: set[tuple[str, str, str, str | None, str | None, str | None]] = set()
+    merged: list[LifecycleEventRecord] = []
+    for event in [*existing, *provider_events]:
+        if event.detected_at < cutoff:
+            continue
+        key = _event_dedupe_key(event)
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(event)
+
+    merged.sort(
+        key=lambda event: (
+            -event.detected_at.timestamp(),
+            event.model_id,
+            event.event,
+            event.field or "",
+        ),
+    )
+
+    events_dir.mkdir(parents=True, exist_ok=True)
+    recent_path.write_text(
+        "".join(dump_model_line(event) + "\n" for event in merged),
+        encoding="utf-8",
+    )
+    (events_dir / "feed.atom").write_text(
+        _atom_feed(merged, generated_at=generated_at),
+        encoding="utf-8",
+    )
+
+    providers_dir = events_dir / "providers"
+    providers_dir.mkdir(parents=True, exist_ok=True)
+    touched_providers = sorted(
+        {
+            p
+            for event in provider_events
+            if (p := _provider_key(event.model_id)) is not None
+        },
+    )
+    for provider in touched_providers:
+        provider_events_all = [
+            event for event in merged if _provider_key(event.model_id) == provider
+        ]
+        filename = f"{encode_model_id(provider)}.atom"
+        (providers_dir / filename).write_text(
+            _atom_feed(
+                provider_events_all,
+                generated_at=generated_at,
+                title=f"ModelWatch events: {provider}",
+                feed_id=f"urn:modelwatch:events:provider:{provider}",
+                self_url=f"{FEED_SITE_URL}/data/v1/events/providers/{filename}",
+            ),
+            encoding="utf-8",
+        )
+    return len(merged)
 
 
 def _write_scoped_atom_feeds(

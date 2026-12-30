@@ -5,13 +5,17 @@ from __future__ import annotations
 import argparse
 import asyncio
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
 import httpx
 
-from modelwatch.json_output import write_model_json
+from modelwatch.contract_api import (
+    FEED_LOOKBACK_DAYS,
+    merge_provider_events_into_v1_feed,
+)
+from modelwatch.json_output import dump_model_line, write_model_json
 from modelwatch.providers.anthropic import AnthropicAdapter
 from modelwatch.providers.azure import AzureAdapter
 from modelwatch.providers.base import ProviderAdapter, ProviderFetchResult
@@ -42,6 +46,7 @@ from modelwatch.providers.staging import (
 )
 from modelwatch.providers.together import TogetherAdapter
 from modelwatch.providers.vertex import VertexAdapter
+from modelwatch.schemas import LifecycleEventRecord
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_STATE_DIR = ROOT / "data" / "snapshots" / "providers"
@@ -81,6 +86,65 @@ class ProviderRunOutcome:
     diffs: list[CandidateDiff]
     state: ProviderSnapshotState
     staged: bool
+    had_previous: bool = False
+
+
+def candidate_diff_to_lifecycle_event(diff: CandidateDiff) -> LifecycleEventRecord:
+    """Convert a verified provider ``CandidateDiff`` into a v1 feed event."""
+    if diff.kind == "model_removed":
+        event_name = "model_delisted"
+    elif diff.kind == "price_changed":
+        event_name = "price_change"
+    elif diff.kind == "sunset_changed":
+        event_name = "expiration_set" if diff.new_value else "expiration_cleared"
+    else:
+        event_name = diff.kind
+    details: dict[str, object] = {
+        "provider": diff.provider,
+        "source_kind": diff.source_kind,
+        "source_url": diff.source_url,
+        "parser_version": diff.parser_version,
+    }
+    if diff.content_sha256:
+        details["content_sha256"] = diff.content_sha256
+    return LifecycleEventRecord(
+        detected_at=diff.detected_at,
+        event=event_name,
+        model_id=diff.canonical_key,
+        field=diff.field,
+        old_value=diff.old_value,
+        new_value=diff.new_value,
+        details=details,
+    )
+
+
+def _load_provider_events_log(
+    path: Path,
+    *,
+    cutoff: datetime,
+) -> list[LifecycleEventRecord]:
+    if not path.exists():
+        return []
+    events: list[LifecycleEventRecord] = []
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        event = LifecycleEventRecord.model_validate_json(line)
+        if event.detected_at >= cutoff:
+            events.append(event)
+    return events
+
+
+def _save_provider_events_log(
+    path: Path,
+    events: list[LifecycleEventRecord],
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "".join(dump_model_line(event) + "\n" for event in events),
+        encoding="utf-8",
+    )
 
 
 def _doc_checksum_signature(docs: list[tuple[str, str]]) -> str | None:
@@ -183,6 +247,7 @@ def evaluate_and_update_provider(
         diffs=diffs,
         state=next_state,
         staged=staged,
+        had_previous=previous is not None,
     )
 
 
@@ -201,6 +266,7 @@ def write_provider_artifacts(
     existing_queue = load_staging_queue(staging_path)
     all_candidates = list(existing_queue.candidates) if existing_queue else []
     new_pending: list[CandidateDiff] = []
+    new_verified_events: list[LifecycleEventRecord] = []
     index_entries: list[ProviderIndexEntry] = []
 
     for outcome in sorted(outcomes, key=lambda o: o.provider):
@@ -209,6 +275,11 @@ def write_provider_artifacts(
             diff for diff in outcome.diffs if diff.status == "pending"
         ]
         new_pending.extend(pending_for_provider)
+        # Skip initial baseline (no previous state) and staged/pending diffs.
+        if outcome.had_previous and not outcome.staged:
+            for diff in outcome.diffs:
+                if diff.status == "auto_verified":
+                    new_verified_events.append(candidate_diff_to_lifecycle_event(diff))
 
         catalog = ProviderCatalogOutput(
             provider=outcome.provider,
@@ -252,6 +323,44 @@ def write_provider_artifacts(
     )
     index_output = ProviderIndexOutput(generated_at=now, providers=index_entries)
     write_model_json(output_dir / "index.json", index_output)
+
+    cutoff = now - timedelta(days=FEED_LOOKBACK_DAYS)
+    events_log_path = state_dir / "events.jsonl"
+    prior_events = _load_provider_events_log(events_log_path, cutoff=cutoff)
+    seen_events: set[tuple[str, str, str, str | None, str | None, str | None]] = set()
+    persisted_events: list[LifecycleEventRecord] = []
+    for event in [*prior_events, *new_verified_events]:
+        if event.detected_at < cutoff:
+            continue
+        key = (
+            event.detected_at.astimezone(UTC).isoformat().replace("+00:00", "Z"),
+            event.model_id,
+            event.event,
+            event.field,
+            event.old_value,
+            event.new_value,
+        )
+        if key in seen_events:
+            continue
+        seen_events.add(key)
+        persisted_events.append(event)
+    persisted_events.sort(
+        key=lambda event: (
+            -event.detected_at.timestamp(),
+            event.model_id,
+            event.event,
+            event.field or "",
+        ),
+    )
+    _save_provider_events_log(events_log_path, persisted_events)
+
+    v1_events_dir = output_dir.parent / "events"
+    if persisted_events and v1_events_dir.exists():
+        merge_provider_events_into_v1_feed(
+            v1_events_dir,
+            persisted_events,
+            generated_at=now,
+        )
     return output_dir
 
 

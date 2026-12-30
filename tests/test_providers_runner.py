@@ -1,10 +1,12 @@
 import asyncio
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
 
+from modelwatch.contract_api import _atom_feed
+from modelwatch.json_output import dump_model_line
 from modelwatch.providers.google import (
     GOOGLE_MODELS_API_URL,
     GoogleAdapter,
@@ -15,6 +17,7 @@ from modelwatch.providers.openai import (
     OpenAIAdapter,
 )
 from modelwatch.providers.runner import run_providers
+from modelwatch.schemas import LifecycleEventRecord
 
 NOW = datetime(2026, 12, 27, 12, 0, tzinfo=UTC)
 
@@ -129,3 +132,112 @@ def test_google_adapter_sends_api_key_in_header_not_query() -> None:
     asyncio.run(_run())
     assert all("super-secret-key" not in url for url in seen_urls)
     assert seen_headers.get("x-goog-api-key") == "super-secret-key"
+
+
+def test_runner_merges_verified_diffs_into_recent_jsonl_and_feed_atom(
+    tmp_path: Path,
+) -> None:
+    state_dir = tmp_path / "state"
+    v1_dir = tmp_path / "v1"
+    events_dir = v1_dir / "events"
+    events_dir.mkdir(parents=True)
+    out_dir = v1_dir / "providers"
+
+    openrouter_event = LifecycleEventRecord(
+        detected_at=NOW,
+        event="price_change",
+        model_id="openai/gpt-4o",
+        field="prompt",
+        old_value="2.500000",
+        new_value="3.000000",
+    )
+    (events_dir / "recent.jsonl").write_text(
+        dump_model_line(openrouter_event) + "\n",
+        encoding="utf-8",
+    )
+    (events_dir / "feed.atom").write_text(
+        _atom_feed([openrouter_event], generated_at=NOW),
+        encoding="utf-8",
+    )
+
+    price_v2 = OPENAI_PRICE_V1.replace("$2.50", "$3.25")
+    mode = {"v2": False, "drift": False}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url == OPENAI_DEPRECATIONS_URL:
+            return httpx.Response(200, text=OPENAI_DEP_V1)
+        if url == OPENAI_PRICING_URL:
+            if mode["drift"]:
+                return httpx.Response(200, text=OPENAI_PRICE_DRIFTED_SCHEMA)
+            return httpx.Response(200, text=price_v2 if mode["v2"] else OPENAI_PRICE_V1)
+        return httpx.Response(404)
+
+    async def _run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            # Run 1: baseline — must NOT emit initial model_added flood.
+            await run_providers(
+                [OpenAIAdapter()],
+                state_dir=state_dir,
+                output_dir=out_dir,
+                client=client,
+                now=NOW,
+            )
+            assert not (state_dir / "events.jsonl").read_text(encoding="utf-8").strip()
+
+            # Run 2: real verified price change — emitted & merged.
+            mode["v2"] = True
+            t2 = NOW + timedelta(minutes=30)
+            await run_providers(
+                [OpenAIAdapter()],
+                state_dir=state_dir,
+                output_dir=out_dir,
+                client=client,
+                now=t2,
+            )
+
+            # Run 3: schema drift (staged) — must NOT leak into recent.jsonl / Atom.
+            mode["drift"] = True
+            t3 = NOW + timedelta(minutes=60)
+            await run_providers(
+                [OpenAIAdapter()],
+                state_dir=state_dir,
+                output_dir=out_dir,
+                client=client,
+                now=t3,
+            )
+
+            # Run 4: replay identical verified run — idempotent, no duplicates.
+            mode["drift"] = False
+            await run_providers(
+                [OpenAIAdapter()],
+                state_dir=state_dir,
+                output_dir=out_dir,
+                client=client,
+                now=t3,
+            )
+
+    asyncio.run(_run())
+
+    recent_text = (events_dir / "recent.jsonl").read_text(encoding="utf-8")
+    recent_lines = [
+        json.loads(line) for line in recent_text.splitlines() if line.strip()
+    ]
+    assert len(recent_lines) == 2
+    ids = {row["model_id"] for row in recent_lines}
+    assert ids == {"openai/gpt-4o", "openai:gpt-5.4"}
+    direct = next(row for row in recent_lines if row["model_id"] == "openai:gpt-5.4")
+    assert direct["event"] == "price_change"
+    assert direct["old_value"] == "2.500000"
+    assert direct["new_value"] == "3.250000"
+    assert direct["details"]["provider"] == "openai"
+
+    atom_xml = (events_dir / "feed.atom").read_text(encoding="utf-8")
+    assert "openai:gpt-5.4" in atom_xml
+    assert "openai/gpt-4o" in atom_xml
+
+    provider_atom = (events_dir / "providers" / "openai.atom").read_text(
+        encoding="utf-8"
+    )
+    assert "openai:gpt-5.4" in provider_atom
+    assert "openai/gpt-4o" in provider_atom
